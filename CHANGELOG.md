@@ -6,6 +6,13 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
 
 ## Unreleased
 
+### Changed
+
+- **.NET packages brought up to date in one step.** `Npgsql` 9.0.5 to 11.0.0, `Microsoft.Data.SqlClient`
+  7.1.1 to 8.0.0 with `System.Security.Cryptography.Pkcs` 10.0.16, and the minor and patch updates
+  Dependabot had grouped. They all edit the same lines, so as separate pull requests each one put the
+  others in conflict.
+
 ### Security
 
 - **`Microsoft.Bcl.Cryptography` pinned to 10.0.16 in both APIs.** Their dependencies resolved
