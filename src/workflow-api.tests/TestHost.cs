@@ -25,10 +25,27 @@ internal sealed class TestAuthHandler(
     public const string SchemeName = "Test";
     public const string CallerId = "test-caller";
 
+    /// <summary>The tenant every test caller holds unless a test names another.</summary>
+    public const string DefaultTenantId = "tenant_test_alpha";
+
+    /// <summary>
+    /// Lets a test act as a caller of another tenant, or (with <see cref="NoTenant"/>) as one whose
+    /// token carries no tenant. Read only by this test scheme; the service never reads it.
+    /// </summary>
+    public const string TenantHeader = "X-Test-Tenant-Id";
+
+    public const string NoTenant = "-";
+
     protected override Task<AuthenticateResult> HandleAuthenticateAsync()
     {
-        var identity = new ClaimsIdentity(
-            [new Claim(ClaimTypes.NameIdentifier, CallerId)], SchemeName);
+        var tenant = Request.Headers[TenantHeader].ToString();
+        var claims = new List<Claim> { new(ClaimTypes.NameIdentifier, CallerId) };
+        if (tenant != NoTenant)
+        {
+            claims.Add(new Claim(WorkflowTenant.ClaimType, tenant.Length > 0 ? tenant : DefaultTenantId));
+        }
+
+        var identity = new ClaimsIdentity(claims, SchemeName);
         var ticket = new AuthenticationTicket(new ClaimsPrincipal(identity), SchemeName);
         return Task.FromResult(AuthenticateResult.Success(ticket));
     }
@@ -41,6 +58,7 @@ internal static class TestHost
     // than reaching something.
     public const string Audience = "api://lapluma-tests";
     public const string Issuer = "https://login.example.invalid/tenant/v2.0";
+    public const string JwksUri = "https://login.example.invalid/.well-known/jwks.json";
 
     /// <summary>
     /// Select the fixture store explicitly. There is no default source at all — the registration
@@ -53,11 +71,15 @@ internal static class TestHost
         return builder;
     }
 
-    /// <summary>Supply an audience and issuer, so the policy is configured rather than failing closed.</summary>
+    /// <summary>
+    /// Supply an audience, issuer, and key-set address, so the policy is configured rather than
+    /// failing closed. Nothing here fetches the key set unless a test sends a bearer token.
+    /// </summary>
     public static IWebHostBuilder WithAuthenticationConfigured(this IWebHostBuilder builder)
     {
         builder.UseSetting(WorkflowAuthentication.AudienceSetting, Audience);
         builder.UseSetting(WorkflowAuthentication.IssuerSetting, Issuer);
+        builder.UseSetting(WorkflowAuthentication.JwksUriSetting, JwksUri);
         return builder;
     }
 

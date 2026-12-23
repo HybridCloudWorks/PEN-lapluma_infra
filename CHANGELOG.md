@@ -1,9 +1,96 @@
 # Changelog
 
-Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human decision live in
-`REVIEW.md`.
+Completed work only. Planned work lives on the private LaPluma project boards; blockers awaiting a
+human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers from the former
+`TODO.md`.
 
 ## Unreleased
+
+### Security
+
+- **`Microsoft.Bcl.Cryptography` pinned to 10.0.16 in both APIs.** Their dependencies resolved
+  10.0.2, which [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) (high)
+  covers, so NuGet audit stopped every .NET build and scan. The pin can go once the packages that
+  pull it in ask for a patched version themselves. The .NET base images move to the current 10.0
+  digests (runtime 10.0.16, SDK 10.0.405), because the image scan refuses 10.0.13 for six fixable
+  high-severity flaws in .NET and Ubuntu.
+
+- **Native-app sign-in no longer depends on a token in a URL (INT-22).** The app waited for a
+  `lapluma://…?token=` redirect while the SAML consumer answered with JSON, so no sign-in could
+  finish. The contract is now PKCE: `GET /auth/saml/login` takes a registered `redirect_uri`
+  (default `lapluma://auth/callback`, overridable with `SignIn__RedirectUris__<n>`), an S256
+  `code_challenge`, and the app's `state`, sealed into an HMAC-signed `RelayState` with a 10-minute
+  expiry; the AuthnRequest ID is derived from it, and the consumer requires the assertion's
+  `InResponseTo` to match, so IdP-initiated and spliced responses are refused. The consumer checks
+  `RelayState` before the assertion and answers `302` to `redirect_uri?code=…&state=…` (or
+  `error=access_denied`), where the code is AES-256-GCM ciphertext valid for 60 seconds and
+  single-use per instance. The new anonymous `POST /auth/token` exchanges code and `code_verifier`
+  for the one-hour session JWT and is added to the gateway with `security: []`. Both keys are
+  derived from the session signing key with HKDF, so nothing new is provisioned and any instance can
+  finish any sign-in. The runbook documents the contract, the replay window, a manual token
+  procedure, and the App Review reviewer account.
+
+- **Upload URLs are signed, workflow data is tenant-scoped, Cloud SQL is private, and the worker
+  receives its events (INF-25 to INF-28).** Upload sessions had returned URLs whose
+  `X-Goog-Signature` was a bare SHA-256 of a hand-built string, which Cloud Storage rejects; they
+  are now real V4 signed `PUT` URLs, built by `Google.Cloud.Storage.V1`'s `UrlSigner` and signed
+  with the workflow API's own service account through the IAM Credentials `signBlob` API
+  (`roles/iam.serviceAccountTokenCreator` on that account only). `Workflow__GcsSignerServiceAccount`
+  is now required with `Workflow__GcsQuarantineBucket`, and Terraform sets both. Every workflow
+  query is filtered by the caller's tenant, taken from the session token's `tenant_id` claim; a
+  token without exactly one valid `tenant_id` gets 403, client creation no longer hardcodes
+  `tenant_clinic_alpha`, idempotency keys and replay caches are tenant-scoped, and CI runs the
+  isolation tests against PostgreSQL 16 built from `infra/sql`. Cloud SQL loses its public IPv4
+  address and accepts encrypted connections only (`ENCRYPTED_ONLY`); the core API, the workflow
+  API and the migration job reach its private address over Direct VPC egress, and both APIs force
+  `SslMode=Require` on PostgreSQL connection strings. Staging's push subscription now delivers to
+  the processing worker with an OIDC token for `lp-ps-invoker-<env>`, its only invoker, and the
+  quarantine bucket publishes upload events; the worker keeps internal ingress, which same-project
+  Pub/Sub push reaches. Apply order and checks:
+  `docs/runbooks/private-database-signed-uploads-and-worker-push.md`.
+
+- **Authentication now rests on verified signatures alone (INF-21 to INF-24).** Both APIs accepted
+  development-only credentials in every environment, did not check the signature of the JWTs they
+  read, and issued an unsigned session token; the SAML consumer checked only that a signature
+  element was present, against placeholder certificates. All of that is removed. A SAML assertion is
+  now accepted only if `SignedXml` verifies it against the IdP certificate pinned in configuration,
+  with exactly one Assertion whose ID the signature's single Reference names, RSA with SHA-256 or
+  stronger (SHA-1 refused), current `NotBefore`/`NotOnOrAfter`, this service provider as Audience,
+  the tenant's consumer URL as Recipient, and no earlier use. A successful sign-in returns a
+  one-hour RS256 session JWT (`tenant_id`, `email`, `role`) signed with a key from Secret Manager
+  and published at `/.well-known/jwks.json`. Both APIs validate it with the standard JWT bearer
+  handler only, reading it from `X-Forwarded-Authorization` when it arrives through API Gateway, and
+  API Gateway now requires it on every route except health, readiness, the key set, and the SAML
+  endpoints. Test authentication lives only in the test projects; tests generate their own keys
+  and certificates. New settings: `SessionTokens__SigningKeyPem` and `Saml__IdentityProvidersJson`
+  (Secret Manager, `lp-session-signing-key-<env>` and `lp-saml-idps-<env>`),
+  `Authentication__JwksUri`, and the Terraform variables `session_token_issuer`,
+  `session_token_audience`, and `session_token_jwks_uri`, which replace `oidc_issuer` and
+  `oidc_audience`. `deploy-gcp.yml` now passes `--update-env-vars`, so a deploy no longer erases the
+  Terraform-managed settings. Staging and dev stay offline until the steps in
+  `docs/runbooks/session-tokens-and-saml-identity-providers.md` are complete.
+
+- **Staging can be restored after the authentication fix without side effects.** Terraform no longer
+  manages Cloud SQL's power state (`ignore_changes` on `activation_policy`), so an apply no longer
+  starts the deliberately stopped instance (INF-27). `deploy-gcp.yml` takes each environment's
+  project, region, workload identity provider and deployer account from `GCP_*_<ENV>` repository
+  variables, fails naming any that is missing, and deploys from `main` only; it had pointed staging
+  at the deleted `lapluma-staging-gcp`. The GitHub provider is pinned to the repository's immutable
+  `repository_id` and `repository_owner_id` and to `main`, and the new
+  `infra/scripts/setup-deploy-identity.ps1` applies that pin and the deployer's least-privilege roles
+  once per environment. SAML sign-in now sends a valid HTTP-Redirect request: the AuthnRequest is
+  raw-DEFLATE compressed before Base64, and `SAMLRequest` joins an SSO URL's existing query (Google's
+  `?idpid=`) with `&`. Migration 007 drops `library.institution_idp_configuration`, which nothing
+  read and which 006 seeded with placeholder certificates.
+
+- **The .NET images and the core API restore are clean again.** The `core-api` and `workflow-api`
+  images now start from the `mcr.microsoft.com/dotnet/sdk:10.0` and `aspnet:10.0` digests that carry
+  .NET 10.0.13 (SDK 10.0.402, built 2026-10-13), which fixes the ASP.NET Core and .NET runtime
+  CVEs the image scan reported against 10.0.12 (code-scanning alerts #45–#56), and replace the
+  2026-09-11 Ubuntu base behind CVE-2026-84782 in openssl (alerts #43, #44) with the 2026-10-13 one. `core-api` pins
+  `System.Security.Cryptography.Pkcs` 9.0.21: Microsoft.Data.SqlClient 7.0.2 resolved 9.0.13,
+  which is inside GHSA-846f-f764-76mx, and NuGet audit failed the restore under
+  `TreatWarningsAsErrors`.
 
 ### Added
 
@@ -21,7 +108,7 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
   relay endpoints are deliberately not mapped at all pending their own security review. The
   store is an explicitly named in-memory fixture — `Workflow:Source` has no default, so a
   deployment that fails to name one refuses to start. ADR 0007 records why this is a second
-  core-zone service rather than a Core API extension or a new zone; `TODO.md` 5.8 and 5.9 carry
+  core-zone service rather than a Core API extension or a new zone; backlog items 5.8 and 5.9 carry
   the durable store and the live-fire work.
 
 - **The workflow contracts are adopted into `contracts/openapi/`.** `workforce-workflow.yaml` is a
@@ -47,6 +134,17 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
 
 ### Changed
 
+- **The wiki pages publish as a documentation site.** The staged `wiki/` pages moved to
+  `docs/wiki/`, with wiki-style links converted to relative `.md` links, and
+  `.github/workflows/pages.yml` publishes them to GitHub Pages. The tools that read those pages
+  follow the new path. Wiki write access (`REVIEW.md` **R-17**) is no longer needed.
+- **Licence: all rights reserved.** `LICENSE` replaces the Apache License 2.0, and `NOTICE`, which
+  carried no third-party attributions, is removed.
+- **Related Dependabot bumps arrive together.** The four .NET projects share one grouped
+  configuration, and the CodeQL sub-actions move as one pull request.
+- **The README describes the GCP platform.** It now names the dev deployment, the Terraform
+  layout and its requirements, and points to the private project boards in place of `TODO.md`.
+
 - **The progress-language invariant is enforced instead of assumed.** The app's architecture
   handoff prohibits percentages and completion scores on every surface, and the DevSecOps invariant
   gate lists "percentage key present" among the failures whose override authority is *none* — an
@@ -65,7 +163,7 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
 
   Each half carries a test that plants a percentage and proves the check fails — the lesson the
   image-scan gate taught this repository, where a gate that could never fire looked exactly like
-  protection. This is the slice of `TODO.md` **3.2** that needed neither a provisioned environment
+  protection. This is the slice of backlog item **3.2** that needed neither a provisioned environment
   nor **R-06**; the authorization-boundary invariants are recorded there as still gated.
 
 - **The navigational and architectural documentation caught up with the Workflow API, and the
@@ -77,7 +175,7 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
   upload grant; the Configuration Contract documents the `Workflow__*` settings, and the `Catalog__*`
   settings it had always omitted, on a page that promises every non-secret configuration input.
 
-  The drifted counts: `REVIEW.md` **R-17** and `TODO.md` **6.1** described fifteen staged wiki pages
+  The drifted counts: `REVIEW.md` **R-17** and backlog item **6.1** described fifteen staged wiki pages
   and five architecture decision records when the directory holds twenty-two and seven.
   `infra/modules/compute.bicep`'s header still described the three-service `azure.yaml` it was
   written against and said nothing about why two apps now share the core environment.
@@ -125,7 +223,7 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
   East US 2 on 2026-08-02 and has not been re-checked. There is currently no region evidence behind
   the templates at all — only an assumption carried over from a region the pilot is no longer
   deploying to. R-03's capability check also gained a row for availability zones, since the
-  resilience settings under `TODO.md` 3.1 assume they exist.
+  resilience settings under backlog item 3.1 assume they exist.
 
 - **Three deployment decisions recorded that do not depend on knowing the tenant or subscription.**
   All three environments share **one subscription**, separated by resource group, which is what
@@ -170,7 +268,7 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
 
   The address plan is `10.42.0.0/16` with the five existing subnets unchanged and a sixth,
   `snet-apim` at `10.42.8.0/24`, reserved for the API Management edge with its own NSG and a
-  `apimSubnetId` output. That is the half of `TODO.md` 1.1 the address decision was blocking; the
+  `apimSubnetId` output. That is the half of backlog item 1.1 the address decision was blocking; the
   resource itself still needs R-03, R-06 and R-07. The subnet's delegation is deliberately unset,
   because API Management's v2 tiers integrate through a delegated subnet and the classic tiers in
   internal mode do not — and unlike `snet-functions`, this subnet is empty, so the value can be set
@@ -186,7 +284,7 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
   Firewall: with four subnets needing nothing and one needing four hosts, it would add a continuously
   billing resource and a second policy surface to express a list the NSGs already hold.
 
-  The functions row cannot be implemented as approved, and `TODO.md` 2.2 now records why rather than
+  The functions row cannot be implemented as approved, and backlog item 2.2 now records why rather than
   leaving it to be rediscovered: **NSG rules match IP prefixes and service tags, not hostnames.** The
   four authority publication hosts are CDN-backed, so their ranges change and cannot be pinned in a
   rule. Nothing needs that egress today — the acquisition adapter performs no upstream fetch — so the
@@ -292,7 +390,7 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
   Dockerfile builds on `dotnet/sdk:10.0` and runs on `dotnet/aspnet:10.0`, and CI installs the
   10.0.x SDK. .NET 9 is a Standard Term Support release whose support window has closed; .NET 10 is
   the current Long Term Support release, which suits a pilot that must stay patchable. The README,
-  `TODO.md` item 5.1, and the Architecture Overview and Azure Deployment Plan wiki pages were
+  backlog item 5.1, and the Architecture Overview and Azure Deployment Plan wiki pages were
   updated to match, so the stated stack and the built stack agree.
 - Pinned all three container base images by digest: `mcr.microsoft.com/dotnet/sdk:10.0` and
   `mcr.microsoft.com/dotnet/aspnet:10.0` in `src/core-api/Dockerfile`, and `python:3.12-slim` in
@@ -301,7 +399,7 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
 - Removed the `main` and `codex/**` branch filter from the foundation validation workflow's `push`
   trigger, so every branch gets push validation rather than only two prefixes.
 - Consolidated repository documentation into a single model: `README.md` for repository purpose,
-  `CHANGELOG.md` for completed work, `REVIEW.md` for human-resolvable blockers, `TODO.md` for the
+  `CHANGELOG.md` for completed work, `REVIEW.md` for human-resolvable blockers, `TODO.md` (now the private LaPluma project boards) for the
   engineering work queue, and the GitHub Wiki for everything else.
 - Rewrote `README.md` so it covers only repository purpose, layout, requirements, quick start,
   configuration overview, conventions, and navigation.
@@ -428,7 +526,7 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
   identifiers, content-free telemetry, no processing-zone database route, no automated activation,
   `enableProvisioning` still `false`, and new dependencies pinned. `.github/SECURITY.md` routes
   reports to GitHub's private advisory flow and names the guarantee classes worth reporting, while
-  scoping out the gaps `REVIEW.md` and `TODO.md` already track. `.github/CONTRIBUTING.md` covers
+  scoping out the gaps `REVIEW.md` and the backlog already track. `.github/CONTRIBUTING.md` covers
   where work is tracked, the commands CI runs, and the two conventions that are easy to miss —
   verify a fix by breaking it, and record a finding rather than absorbing it into the current
   change.
@@ -463,7 +561,7 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
 
   **None of the SQL or Cosmos code has ever executed a query.** No environment has been provisioned,
   so it compiles, it is reviewed, and that is the whole of the assurance behind it. The types say so
-  in their own documentation, and `TODO.md` 5.2 is now the integration test that will be its first
+  in their own documentation, and backlog item 5.2 is now the integration test that will be its first
   real exercise. What *is* tested is everything that does not need a database: which source a
   configuration selects, that SQL is the default, that a missing server fails at startup, that the
   connection string carries no password and authenticates with Entra, and the whole wire-name map.
@@ -664,7 +762,7 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
   The four parameter groups are named for the decision that gates their values — retention, capacity,
   resilience, messaging — rather than for the module that consumes them, so what unblocks a change is
   visible from the parameter list. The values themselves remain pending `REVIEW.md` **R-03** and
-  **R-11** and `TODO.md` item 3.2, which is now a decision about numbers rather than a code change.
+  **R-11** and backlog item 3.2, which is now a decision about numbers rather than a code change.
 
   Five values deliberately stayed literals, recorded with reasons on the Configuration Contract wiki
   page: blob versioning, Key Vault and HSM purge protection, Cosmos `Session` consistency, the
@@ -877,7 +975,7 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
   Bicep compiles to, plus a weekly schedule so a newly published advisory surfaces without waiting
   for the next commit. Every action is pinned by commit SHA. Both Trivy jobs report to code scanning
   without failing the build until their baseline is triaged; that threshold, and the secret-scanning
-  and push-protection repository settings, remain open under `TODO.md` item **2.5**.
+  and push-protection repository settings, remain open under backlog item **2.5**.
 - `bicepconfig.json`, setting twenty security-relevant linter rules to `error`, including
   `no-hardcoded-location`, `secure-parameter-default`, and `no-unused-params`. The Bicep CI step now
   fails on any diagnostic, so a rule left at warning level cannot pass silently. CI pins the Bicep
@@ -891,7 +989,8 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
 - `.env.example`, listing every environment variable `infra/main.parameters.json` substitutes, with
   no values and a short comment each. `tools/validate_foundation.py` now fails if the file drifts
   from the parameter file in either direction, or if any variable is committed carrying a value.
-- `CHANGELOG.md`, `REVIEW.md`, and `TODO.md`.
+- `CHANGELOG.md`, `REVIEW.md`, and `TODO.md` (since retired; open work is now on the private LaPluma
+  project boards).
 - Nine GitHub Wiki pages staged under `wiki/`: an index plus the architecture, deployment plan,
   environment and release path, configuration contract, security policy, pilot and compliance gates,
   Azure research record, and documentation standards migrated out of `.azure/plan.md` and
@@ -901,7 +1000,8 @@ Completed work only. Planned work lives in `TODO.md`; blockers awaiting a human 
 
 - `.azure/plan.md`. Documentation does not belong in a dot-prefixed configuration folder, and
   `.azure/` is AZD's own environment directory. Its content was validated against the repository and
-  split across `CHANGELOG.md`, `REVIEW.md`, `TODO.md`, and the staged wiki pages.
+  split across `CHANGELOG.md`, `REVIEW.md`, `TODO.md` (now the private LaPluma project boards), and
+  the staged wiki pages.
 - `IMPLEMENTATION_LEDGER.md`. Its configuration contract moved to the Configuration Contract wiki
   page, its pilot policy values to the Pilot Policy and Compliance Gates wiki page, its
   secret-exclusion policy to the Security and Data Protection wiki page, and its missing decisions
