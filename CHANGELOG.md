@@ -11,7 +11,9 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
 - **`Microsoft.Bcl.Cryptography` pinned to 10.0.16 in both APIs.** Their dependencies resolved
   10.0.2, which [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) (high)
   covers, so NuGet audit stopped every .NET build and scan. The pin can go once the packages that
-  pull it in ask for a patched version themselves.
+  pull it in ask for a patched version themselves. The .NET base images move to the current 10.0
+  digests (runtime 10.0.16, SDK 10.0.405), because the image scan refuses 10.0.13 for six fixable
+  high-severity flaws in .NET and Ubuntu.
 
 - **Native-app sign-in no longer depends on a token in a URL (INT-22).** The app waited for a
   `lapluma://…?token=` redirect while the SAML consumer answered with JSON, so no sign-in could
