@@ -45,12 +45,32 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # Both projects target net10.0 (the long-term support release), so an 11.0 build or runtime
+      # image cannot be correct on its own: the major version moves with TargetFramework and the
+      # NuGet packages, in one change. Digest and patch refreshes of the 10.0 images still come through.
+      - dependency-name: dotnet/sdk
+        update-types:
+          - version-update:semver-major
+      - dependency-name: dotnet/aspnet
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: docker
     directory: /src/workflow-api
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # Both projects target net10.0 (the long-term support release), so an 11.0 build or runtime
+      # image cannot be correct on its own: the major version moves with TargetFramework and the
+      # NuGet packages, in one change. Digest and patch refreshes of the 10.0 images still come through.
+      - dependency-name: dotnet/sdk
+        update-types:
+          - version-update:semver-major
+      - dependency-name: dotnet/aspnet
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: docker
     directory: /src/document-processing
