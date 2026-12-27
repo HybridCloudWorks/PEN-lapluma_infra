@@ -8,6 +8,10 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
 
 ### Added
 
+- **An organization's own form.** `tools/blueprint_extension.py` combines a standard form with a short
+  `extension.json` that says only what is different: added questions, wording, what is left out, what is
+  required and the order. It refuses anything that would change what a standard question means. A
+  made-up clinic is worked through in `blueprints/institutional/example-clinic-intake/`.
 - **The first health forms, as a preview.** `contracts/modules/health.json` and three Blueprints under
   `blueprints/standard/health/`: patient intake (from USCDI Version 7), medicine list (from Form FDA 3664)
   and records release (from 45 CFR 164.508(c)). Every blank cites its source. `SHARED_STANDARD` is the new

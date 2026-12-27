@@ -141,7 +141,7 @@ class BlueprintValidator:
 
         # Check allowed top-level keys
         allowed_keys = {
-            "$schema", "namespace", "blueprintId", "moduleId", "revision", "title", "issuer",
+            "$schema", "namespace", "blueprintId", "moduleId", "revision", "extends", "title", "issuer",
             "officialEditionDate", "preparationMode", "artifactType", "accessScope",
             "source", "sources", "sections", "fields", "validationRules", "evidenceRequirements", "syntheticFixtures"
         }

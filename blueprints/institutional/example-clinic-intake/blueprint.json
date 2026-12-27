@@ -1,0 +1,516 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "namespace": "example_clinic",
+  "blueprintId": "new-patient",
+  "moduleId": "health",
+  "revision": 1,
+  "extends": {
+    "blueprint": "health/patient-intake",
+    "revision": 1
+  },
+  "title": "New patient form",
+  "issuer": "Example Riverside Clinic (made up)",
+  "preparationMode": "STATIC_ASSISTED",
+  "artifactType": "AUTHORED_TEMPLATE",
+  "accessScope": "INSTITUTION_PRIVATE",
+  "sources": [
+    {
+      "sourceId": "uscdi",
+      "authority": "HHS, Assistant Secretary for Technology Policy",
+      "title": "United States Core Data for Interoperability (USCDI), Version 7",
+      "url": "https://isp.healthit.gov/sites/default/files/2026-07/USCDI-Version-7-July-2026.pdf",
+      "edition": "Version 7, July 2026",
+      "reuse": "AUTHORED_FROM_STANDARD"
+    },
+    {
+      "sourceId": "fda-3664",
+      "authority": "U.S. Food and Drug Administration",
+      "title": "My Medicine Record (Form FDA 3664)",
+      "url": "https://www.fda.gov/media/73856/download",
+      "edition": "03/11",
+      "reuse": "US_GOVERNMENT_WORK"
+    },
+    {
+      "sourceId": "clinic-form",
+      "authority": "Example Riverside Clinic (made up)",
+      "title": "New patient form, one page",
+      "url": "https://example.org/new-patient-form",
+      "reuse": "ORGANIZATION_OWNED"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": "visit",
+      "title": "Reason for the visit"
+    },
+    {
+      "sectionId": "patient",
+      "title": "Patient"
+    },
+    {
+      "sectionId": "contact",
+      "title": "How to reach the patient"
+    },
+    {
+      "sectionId": "related",
+      "title": "Person to contact"
+    },
+    {
+      "sectionId": "insurance",
+      "title": "Health insurance"
+    },
+    {
+      "sectionId": "medicines",
+      "title": "Medicines",
+      "isRepeatable": true,
+      "maxOccurs": 30,
+      "overflowStrategy": "ATTACHMENT_ADDENDUM"
+    },
+    {
+      "sectionId": "allergies",
+      "title": "Allergies and intolerances",
+      "isRepeatable": true,
+      "maxOccurs": 30,
+      "overflowStrategy": "ATTACHMENT_ADDENDUM"
+    },
+    {
+      "sectionId": "conditions",
+      "title": "Health conditions",
+      "isRepeatable": true,
+      "maxOccurs": 20,
+      "overflowStrategy": "ATTACHMENT_ADDENDUM"
+    },
+    {
+      "sectionId": "clinic",
+      "title": "For our office"
+    }
+  ],
+  "fields": [
+    {
+      "canonicalPath": "health.visit.reason",
+      "sectionId": "visit",
+      "type": "string",
+      "label": "What brings you in today?",
+      "required": true,
+      "maxLength": 1000,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Problems: Problem",
+        "reason": "Condition, diagnosis, or reason for seeking medical attention."
+      },
+      "standardLabel": "Reason for the visit"
+    },
+    {
+      "canonicalPath": "person.name.family",
+      "sectionId": "patient",
+      "type": "string",
+      "label": "Last name",
+      "required": true,
+      "maxLength": 80,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Last Name"
+      }
+    },
+    {
+      "canonicalPath": "person.name.given",
+      "sectionId": "patient",
+      "type": "string",
+      "label": "First name",
+      "required": true,
+      "maxLength": 80,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: First Name"
+      }
+    },
+    {
+      "canonicalPath": "person.name.middle",
+      "sectionId": "patient",
+      "type": "string",
+      "label": "Middle name or initial",
+      "required": false,
+      "maxLength": 80,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Middle Name (Including middle initial)"
+      }
+    },
+    {
+      "canonicalPath": "person.birth.date",
+      "sectionId": "patient",
+      "type": "date",
+      "label": "Date of birth",
+      "required": true,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Date of Birth"
+      }
+    },
+    {
+      "canonicalPath": "person.sex",
+      "sectionId": "patient",
+      "type": "string",
+      "label": "Sex",
+      "required": false,
+      "maxLength": 40,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Sex"
+      }
+    },
+    {
+      "canonicalPath": "person.language.preferred",
+      "sectionId": "patient",
+      "type": "string",
+      "label": "Preferred language",
+      "required": false,
+      "maxLength": 60,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Preferred Language"
+      }
+    },
+    {
+      "canonicalPath": "person.language.interpreter",
+      "sectionId": "patient",
+      "type": "boolean",
+      "label": "Interpreter needed",
+      "required": false,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Interpreter Needed",
+        "reason": "Indicates whether a person needs language interpretation services."
+      }
+    },
+    {
+      "canonicalPath": "person.accommodation",
+      "sectionId": "patient",
+      "type": "string",
+      "label": "Support needed for the visit",
+      "required": false,
+      "maxLength": 300,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Accommodation",
+        "reason": "Supports and services necessary to access care."
+      }
+    },
+    {
+      "canonicalPath": "person.address.current",
+      "sectionId": "contact",
+      "type": "string",
+      "label": "Current address",
+      "required": false,
+      "maxLength": 300,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Current Address",
+        "reason": "Where the person is located or may be contacted."
+      }
+    },
+    {
+      "canonicalPath": "person.contact.phone",
+      "sectionId": "contact",
+      "type": "string",
+      "label": "Best phone number",
+      "required": true,
+      "maxLength": 40,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Phone Number"
+      },
+      "standardLabel": "Phone number"
+    },
+    {
+      "canonicalPath": "person.contact.email",
+      "sectionId": "contact",
+      "type": "string",
+      "label": "Email address",
+      "required": false,
+      "maxLength": 254,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Email Address"
+      }
+    },
+    {
+      "canonicalPath": "org.voicemail_ok",
+      "sectionId": "contact",
+      "type": "boolean",
+      "label": "May we leave a voicemail?",
+      "required": true,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "clinic-form",
+        "location": "Line 6"
+      }
+    },
+    {
+      "canonicalPath": "person.related.name",
+      "sectionId": "related",
+      "type": "string",
+      "label": "Emergency contact",
+      "required": false,
+      "maxLength": 160,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Related Person's Name"
+      },
+      "standardLabel": "Name of the person to contact"
+    },
+    {
+      "canonicalPath": "person.related.relationship",
+      "sectionId": "related",
+      "type": "string",
+      "label": "Relationship to the patient",
+      "required": false,
+      "maxLength": 80,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Relationship Type"
+      }
+    },
+    {
+      "canonicalPath": "person.related.contact",
+      "sectionId": "related",
+      "type": "string",
+      "label": "How to reach them",
+      "required": false,
+      "maxLength": 160,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "My Personal Contacts: Emergency Contact, Contact Information"
+      }
+    },
+    {
+      "canonicalPath": "health.insurance.status",
+      "sectionId": "insurance",
+      "type": "boolean",
+      "label": "Has health insurance",
+      "required": false,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Health Insurance Information: Health Insurance Coverage Status",
+        "reason": "Presence or absence of health care insurance."
+      }
+    },
+    {
+      "canonicalPath": "health.insurance.payer",
+      "sectionId": "insurance",
+      "type": "string",
+      "label": "Insurance company",
+      "required": false,
+      "maxLength": 160,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Health Insurance Information: Health Insurance Payer"
+      },
+      "condition": {
+        "field": "health.insurance.status",
+        "operator": "equals",
+        "value": true
+      }
+    },
+    {
+      "canonicalPath": "health.insurance.member",
+      "sectionId": "insurance",
+      "type": "string",
+      "label": "Member ID",
+      "required": false,
+      "maxLength": 60,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Health Insurance Information: Health Insurance Member Identifier"
+      },
+      "condition": {
+        "field": "health.insurance.status",
+        "operator": "equals",
+        "value": true
+      }
+    },
+    {
+      "canonicalPath": "health.insurance.group",
+      "sectionId": "insurance",
+      "type": "string",
+      "label": "Group number",
+      "required": false,
+      "maxLength": 60,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Health Insurance Information: Health Insurance Group Identifier"
+      },
+      "condition": {
+        "field": "health.insurance.status",
+        "operator": "equals",
+        "value": true
+      }
+    },
+    {
+      "canonicalPath": "health.medicines[].name",
+      "sectionId": "medicines",
+      "type": "string",
+      "label": "Medicine",
+      "required": false,
+      "maxLength": 200,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Medications: Medication"
+      }
+    },
+    {
+      "canonicalPath": "health.medicines[].amount",
+      "sectionId": "medicines",
+      "type": "string",
+      "label": "How much",
+      "required": false,
+      "maxLength": 80,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Medications: Dose and Dose Unit of Measure"
+      }
+    },
+    {
+      "canonicalPath": "health.medicines[].directions",
+      "sectionId": "medicines",
+      "type": "string",
+      "label": "How and when it is taken",
+      "required": false,
+      "maxLength": 300,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Medications: Medication Instructions"
+      }
+    },
+    {
+      "canonicalPath": "health.allergies[].substance",
+      "sectionId": "allergies",
+      "type": "string",
+      "label": "Medicine, food or other substance",
+      "required": false,
+      "maxLength": 200,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Allergies and Intolerances: Medication and Non-Medication Allergy Intolerance"
+      }
+    },
+    {
+      "canonicalPath": "health.allergies[].reaction",
+      "sectionId": "allergies",
+      "type": "string",
+      "label": "What happened",
+      "required": false,
+      "maxLength": 300,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Allergies and Intolerances: Reaction"
+      }
+    },
+    {
+      "canonicalPath": "health.conditions[].name",
+      "sectionId": "conditions",
+      "type": "string",
+      "label": "Condition",
+      "required": false,
+      "maxLength": 200,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Problems: Problem"
+      }
+    },
+    {
+      "canonicalPath": "org.appointment_time",
+      "sectionId": "clinic",
+      "type": "choice",
+      "label": "Best time for appointments",
+      "required": false,
+      "choices": [
+        "Morning",
+        "Afternoon",
+        "Evening"
+      ],
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "clinic-form",
+        "location": "Line 14"
+      }
+    },
+    {
+      "canonicalPath": "org.heard_about_us",
+      "sectionId": "clinic",
+      "type": "string",
+      "label": "How did you hear about us?",
+      "required": false,
+      "maxLength": 200,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "clinic-form",
+        "location": "Line 15"
+      }
+    }
+  ],
+  "validationRules": [],
+  "evidenceRequirements": [
+    {
+      "code": "INSURANCE_CARD",
+      "title": "Front and back of the insurance card",
+      "attributedRole": "PATIENT",
+      "isConditional": true,
+      "acceptedMimeTypes": [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ]
+    }
+  ],
+  "syntheticFixtures": [
+    {
+      "fixtureName": "made_up_person",
+      "expectedValid": true,
+      "inputValues": {
+        "person.name.family": "Sample",
+        "person.name.given": "Alex",
+        "person.birth.date": "1980-01-02",
+        "person.contact.phone": "555-0100",
+        "org.voicemail_ok": false,
+        "health.visit.reason": "Made-up reason: yearly check-up"
+      }
+    },
+    {
+      "fixtureName": "missing_the_clinics_required_phone",
+      "expectedValid": false,
+      "inputValues": {
+        "person.name.family": "Sample",
+        "person.name.given": "Alex",
+        "person.birth.date": "1980-01-02",
+        "org.voicemail_ok": false,
+        "health.visit.reason": "Made-up reason: yearly check-up"
+      }
+    }
+  ]
+}
