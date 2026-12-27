@@ -6,13 +6,6 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
 
 ## Unreleased
 
-### Added
-
-- **A cleanup tool for the demo cloud resources** (`tools/cleanup_cloud.py`, runbook
-  `docs/runbooks/clean-up-cloud-demos.md`). It lists what this product has in the Google Cloud
-  projects and Azure subscriptions it is allowed to look in, and deletes only the exact list the owner
-  confirms. It never touches Microsoft Entra, and reports what outlives a delete.
-
 ### Changed
 
 - **The product is now Foliocliq.** Docs, contract titles, .NET projects and namespaces
@@ -27,6 +20,11 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
   7.1.1 to 8.0.0 with `System.Security.Cryptography.Pkcs` 10.0.16, and the minor and patch updates
   Dependabot had grouped. They all edit the same lines, so as separate pull requests each one put the
   others in conflict.
+
+- **A cleanup tool for the demo cloud resources** (`tools/cleanup_cloud.py`, runbook
+  `docs/runbooks/clean-up-cloud-demos.md`). It lists what this product has in the Google Cloud
+  projects and Azure subscriptions it is allowed to look in, and deletes only the exact list the owner
+  confirms. It never touches Microsoft Entra, and reports what outlives a delete.
 
 ### Security
 
