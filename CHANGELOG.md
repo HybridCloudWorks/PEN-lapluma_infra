@@ -6,6 +6,17 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
 
 ## Unreleased
 
+### Added
+
+- **Form modules.** `contracts/modules/immigration.json` holds what used to be written into the app:
+  the roles, starter questions, scanner rules and sources for its immigration packages.
+  `contracts/schemas/form-module.schema.json` describes the format and `tools/form_modules.py` checks
+  every module in CI. The app ships the same bytes and both repositories pin the digest. The design is
+  ADR-021 in the app repository.
+- **Fields can cite their source.** A Blueprint may declare `moduleId` and `sources`; once it declares
+  sources, every field has to say which one it comes from and where. A document with no right to reuse
+  cannot be listed. Existing Blueprints declare none and are unaffected.
+
 ### Changed
 
 - **The product is now Foliocliq.** Docs, contract titles, .NET projects and namespaces

@@ -32,6 +32,11 @@ is marked rather than left to be inferred.
 | [ADR 0006](ADR-0006-Federated-deployment-identity.md) | Federated deployment identity, no stored secret | Accepted, not yet implemented |
 | [ADR 0007](ADR-0007-Workflow-API-as-second-core-service.md) | Workflow API as a second core-zone service, not a Core API extension or a new zone | Accepted, partly gated |
 
+Decisions that span both repositories are recorded once, in the app repository.
+[ADR-021](https://github.com/HybridCloudWorks/PEN-lapluma_app/blob/main/docs/wiki/adr/ADR-021-shared-tools-and-form-modules.md)
+(shared form tools, with one module per subject) governs `contracts/modules/` and the source rules in
+`tools/blueprint_cli.py`.
+
 ## Writing a new record
 
 Keep them short. A record that takes twenty minutes to read does not get read at the moment it

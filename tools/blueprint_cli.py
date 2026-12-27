@@ -34,6 +34,7 @@ VALID_FIELD_TYPES = frozenset({"string", "date", "boolean", "choice", "signature
 VALID_RULE_TYPES = frozenset({"regex", "range", "cross_field", "custom_bounded", "conditional_required"})
 VALID_OVERFLOW_STRATEGIES = frozenset({"ATTACHMENT_ADDENDUM", "TRUNCATE_ERROR", "SPLIT_PAGES"})
 VALID_CONDITION_OPERATORS = frozenset({"equals", "not_equals", "is_set", "is_not_set", "in"})
+VALID_REUSE = frozenset({"US_GOVERNMENT_WORK", "AUTHORED_FROM_STANDARD", "ORGANIZATION_OWNED"})
 VALID_CHARACTER_SETS = frozenset({"ASCII", "UNICODE_STANDARD", "NUMERIC", "ALPHA_NUMERIC"})
 
 EXECUTABLE_CODE_PATTERN = re.compile(
@@ -136,9 +137,9 @@ class BlueprintValidator:
 
         # Check allowed top-level keys
         allowed_keys = {
-            "$schema", "namespace", "blueprintId", "revision", "title", "issuer",
+            "$schema", "namespace", "blueprintId", "moduleId", "revision", "title", "issuer",
             "officialEditionDate", "preparationMode", "artifactType", "accessScope",
-            "source", "sections", "fields", "validationRules", "evidenceRequirements", "syntheticFixtures"
+            "source", "sources", "sections", "fields", "validationRules", "evidenceRequirements", "syntheticFixtures"
         }
         for key in data:
             if key not in allowed_keys:
@@ -307,6 +308,8 @@ class BlueprintValidator:
                 if fcond is not None:
                     failures.extend(self._validate_condition(fcond, f"fields[{idx}].condition", src))
 
+        failures.extend(self._source_checks(data, src))
+
         # Validate validation rules reference existing fields and adhere to strict DSL
         rules = data.get("validationRules", [])
         if isinstance(rules, list):
@@ -342,6 +345,40 @@ class BlueprintValidator:
                     if not (expr.startswith("when:") and ":then_required:" in expr):
                         failures.append(f"{src}: validationRules[{idx}] conditional_required expression must be 'when:path==val:then_required:targetPath'")
 
+        return failures
+
+    def _source_checks(self, data: dict[str, Any], src: str) -> list[str]:
+        """Every blank says where it comes from, once a blueprint declares its sources (ADR-021)."""
+        failures: list[str] = []
+        sources = data.get("sources")
+        if sources is None:
+            return failures
+        if not isinstance(sources, list) or not all(isinstance(s, dict) for s in sources):
+            return [f"{src}: 'sources' must be a list of objects"]
+        known: set[str] = set()
+        for idx, source in enumerate(sources):
+            for key in ("sourceId", "authority", "title", "url"):
+                if not isinstance(source.get(key), str) or not source[key]:
+                    failures.append(f"{src}: sources[{idx}].{key} must be a non-empty string")
+            if source.get("reuse") not in VALID_REUSE:
+                failures.append(
+                    f"{src}: sources[{idx}].reuse must be one of {sorted(VALID_REUSE)}; "
+                    "a document that may not be reused cannot be a source"
+                )
+            if not str(source.get("url", "")).startswith("https://"):
+                failures.append(f"{src}: sources[{idx}].url must use https")
+            if source.get("sourceId") in known:
+                failures.append(f"{src}: Duplicate sourceId '{source.get('sourceId')}'")
+            known.add(source.get("sourceId"))
+        for idx, field in enumerate(data.get("fields") or []):
+            if not isinstance(field, dict):
+                continue
+            cited = field.get("source")
+            path = field.get("canonicalPath")
+            if not isinstance(cited, dict) or not cited.get("location"):
+                failures.append(f"{src}: field '{path}' does not say where on its source it comes from")
+            elif cited.get("sourceId") not in known:
+                failures.append(f"{src}: field '{path}' cites unknown source {cited.get('sourceId')!r}")
         return failures
 
     def _evaluate_synthetic_fixtures(self, data: dict[str, Any], src: str) -> list[str]:

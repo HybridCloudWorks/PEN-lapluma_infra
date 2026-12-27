@@ -1,0 +1,477 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FormModule",
+  "description": "One subject area of forms, as data: its roles, questions, recognized documents and the published source of every blank. PEN-lapluma_app ADR-021.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "moduleId",
+    "revision",
+    "title",
+    "status",
+    "dataClass",
+    "namespaces",
+    "sources",
+    "roles",
+    "relationships",
+    "documentTypes",
+    "identifiers",
+    "recognizers",
+    "packages"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "moduleId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "status": {
+      "enum": [
+        "ACTIVE",
+        "PREVIEW"
+      ]
+    },
+    "dataClass": {
+      "enum": [
+        "PERSONAL",
+        "HEALTH"
+      ],
+      "description": "HEALTH modules stay PREVIEW until the requirements in ADR-021 exist."
+    },
+    "namespaces": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+      },
+      "minItems": 1,
+      "description": "Blueprint namespaces the module owns."
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 1
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/role"
+      },
+      "minItems": 1
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    },
+    "documentTypes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/documentType"
+      }
+    },
+    "identifiers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/identifier"
+      }
+    },
+    "recognizers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/recognizer"
+      }
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/package"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "es"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "es": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "authority",
+        "title",
+        "url",
+        "reuse"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "edition": {
+          "type": "string"
+        },
+        "reuse": {
+          "enum": [
+            "US_GOVERNMENT_WORK",
+            "AUTHORED_FROM_STANDARD"
+          ],
+          "description": "Why Foliocliq may use this document. A copyrighted form has no value here, so it cannot be added."
+        }
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "label",
+        "whenUnclear"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "matchesRelationship": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+        },
+        "whenUnclear": {
+          "enum": [
+            "ASK",
+            "FIRST_PERSON"
+          ]
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "label"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "inverse": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+        }
+      }
+    },
+    "documentType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "label",
+        "handling"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "handling": {
+          "enum": [
+            "READ",
+            "DO_NOT_READ",
+            "SEALED"
+          ]
+        }
+      }
+    },
+    "identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "label",
+        "pattern",
+        "ignoresCase"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pattern": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "ignoresCase": {
+          "type": "boolean"
+        },
+        "masked": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "prefix",
+            "keepLast"
+          ],
+          "properties": {
+            "prefix": {
+              "type": "string",
+              "minLength": 1
+            },
+            "keepLast": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            }
+          }
+        }
+      }
+    },
+    "recognizer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recognizerId",
+        "documentType",
+        "title",
+        "score"
+      ],
+      "properties": {
+        "recognizerId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+        },
+        "documentType": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "anyText": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2
+          },
+          "minItems": 1
+        },
+        "anyIdentifier": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+          },
+          "minItems": 1
+        },
+        "mrzDocumentCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]$"
+          },
+          "minItems": 1
+        },
+        "score": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packageCode"
+      ],
+      "properties": {
+        "packageCode": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+        },
+        "starter": {
+          "$ref": "#/$defs/starter"
+        }
+      }
+    },
+    "starter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "requiredRoles",
+        "evidenceFallbackRole",
+        "fields",
+        "questions"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+        },
+        "requiredRoles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+          },
+          "minItems": 1
+        },
+        "evidenceFallbackRole": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          },
+          "minItems": 1
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "field": {
+      "description": "What the blank is (label), where it goes (formReference) and why it is asked (source and reason).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "canonicalPath",
+        "label",
+        "formReference"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+        },
+        "canonicalPath": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9_]*(\\.[a-z][A-Za-z0-9_]*)+$"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "formReference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questionId",
+        "canonicalPath",
+        "inputKind",
+        "prompt"
+      ],
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "pattern": "^q_[a-z0-9_]+$"
+        },
+        "canonicalPath": {
+          "type": "string"
+        },
+        "inputKind": {
+          "enum": [
+            "TEXT",
+            "DATE",
+            "NUMBER",
+            "CHOICE",
+            "ADDRESS",
+            "YES_NO"
+          ]
+        },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2
+        },
+        "prompt": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  }
+}
