@@ -233,6 +233,10 @@
             "DO_NOT_READ",
             "SEALED"
           ]
+        },
+        "notice": {
+          "$ref": "#/$defs/text",
+          "description": "Shown with a document that is not read, to say why and what to do."
         }
       }
     },
@@ -348,6 +352,11 @@
         },
         "starter": {
           "$ref": "#/$defs/starter"
+        },
+        "blueprint": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{2,64}/[a-z0-9_-]{2,64}$",
+          "description": "The Blueprint this package fills, as namespace/blueprintId. Its starter may only ask for blanks that Blueprint has."
         }
       }
     },

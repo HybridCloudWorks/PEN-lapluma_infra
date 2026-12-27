@@ -126,7 +126,11 @@
         "en": "Opened I-693 medical exam",
         "es": "Examen médico I-693 abierto"
       },
-      "handling": "DO_NOT_READ"
+      "handling": "DO_NOT_READ",
+      "notice": {
+        "en": "This appears to be an opened I-693. We will not read or extract it. Ask the civil surgeon what to do next.",
+        "es": "Parece ser un I-693 abierto. No lo leeremos ni extraeremos información. Pregunte al cirujano civil qué debe hacer."
+      }
     },
     {
       "code": "SEALED_MEDICAL",
@@ -134,7 +138,11 @@
         "en": "Sealed medical exam",
         "es": "Examen médico sellado"
       },
-      "handling": "SEALED"
+      "handling": "SEALED",
+      "notice": {
+        "en": "This looks like a sealed medical exam. We store it but we never open, read, or analyse it. Do not open the envelope — the agency requires it to arrive sealed.",
+        "es": "Esto parece un examen médico sellado. Lo guardamos pero nunca lo abrimos, leemos ni analizamos. No abra el sobre — la agencia lo requiere sellado."
+      }
     }
   ],
   "identifiers": [

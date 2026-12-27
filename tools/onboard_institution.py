@@ -23,6 +23,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
+try:
+    from blueprint_cli import RESERVED_NAMESPACES
+except ImportError:
+    from tools.blueprint_cli import RESERVED_NAMESPACES
+
 ROOT = Path(__file__).resolve().parents[1]
 
 TENANT_ID_PATTERN = re.compile(r"^[a-z0-9_-]{2,64}$")
@@ -74,6 +79,8 @@ class InstitutionOnboardingManager:
             errors.append("tenantId is required")
         elif not TENANT_ID_PATTERN.match(tenant_id):
             errors.append(f"tenantId '{tenant_id}' is invalid: must match pattern ^[a-z0-9_-]{{2,64}}$")
+        elif tenant_id in RESERVED_NAMESPACES:
+            errors.append(f"tenantId '{tenant_id}' is reserved for shared documents")
 
         # 2. Display name validation
         display_name = request.get("displayName", "").strip()

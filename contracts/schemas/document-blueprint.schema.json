@@ -65,7 +65,8 @@
     },
     "accessScope": {
       "type": "string",
-      "enum": ["SHARED_OFFICIAL", "INSTITUTION_PRIVATE"]
+      "enum": ["SHARED_OFFICIAL", "SHARED_STANDARD", "INSTITUTION_PRIVATE"],
+      "description": "SHARED_STANDARD is a form Foliocliq wrote from published sources. An institution sees one only when it is granted"
     },
     "source": {
       "type": "object",

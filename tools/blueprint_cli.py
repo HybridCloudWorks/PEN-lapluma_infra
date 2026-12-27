@@ -29,7 +29,7 @@ DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 VALID_PREPARATION_MODES = frozenset({"FILLABLE_PDF", "STATIC_ASSISTED", "EXTERNAL_REFERENCE"})
 VALID_ARTIFACT_TYPES = frozenset({"OFFICIAL_PDF", "XFA", "FLAT", "EXTERNAL_LINK", "AUTHORED_TEMPLATE"})
-VALID_ACCESS_SCOPES = frozenset({"SHARED_OFFICIAL", "INSTITUTION_PRIVATE"})
+VALID_ACCESS_SCOPES = frozenset({"SHARED_OFFICIAL", "SHARED_STANDARD", "INSTITUTION_PRIVATE"})
 VALID_FIELD_TYPES = frozenset({"string", "date", "boolean", "choice", "signature", "number"})
 VALID_RULE_TYPES = frozenset({"regex", "range", "cross_field", "custom_bounded", "conditional_required"})
 VALID_OVERFLOW_STRATEGIES = frozenset({"ATTACHMENT_ADDENDUM", "TRUNCATE_ERROR", "SPLIT_PAGES"})
@@ -46,6 +46,10 @@ UNSAFE_HOST_PATTERN = re.compile(
     re.IGNORECASE,
 )
 OFFICIAL_NAMESPACES = frozenset({"uscis", "irs", "dos", "eoir", "dhs", "cbp", "ice"})
+# Standard forms written by Foliocliq. Not official, but no institution may take the name: a tenant
+# owns every Blueprint in the namespace that matches its ID.
+STANDARD_NAMESPACES = frozenset({"health"})
+RESERVED_NAMESPACES = OFFICIAL_NAMESPACES | STANDARD_NAMESPACES
 
 
 class BlueprintValidationError(Exception):
@@ -226,10 +230,13 @@ class BlueprintValidator:
         # Institutional scope invariant: cannot customize official namespaces
         if data.get("accessScope") == "INSTITUTION_PRIVATE":
             ns = data.get("namespace", "")
-            if ns in OFFICIAL_NAMESPACES:
+            if ns in RESERVED_NAMESPACES:
+                kind = "official agency" if ns in OFFICIAL_NAMESPACES else "standard form"
                 failures.append(
-                    f"{src}: INSTITUTION_PRIVATE blueprint cannot redefine reserved official agency namespace '{ns}'"
+                    f"{src}: INSTITUTION_PRIVATE blueprint cannot redefine reserved {kind} namespace '{ns}'"
                 )
+        if data.get("accessScope") == "SHARED_STANDARD" and not (data.get("moduleId") and data.get("sources")):
+            failures.append(f"{src}: a SHARED_STANDARD blueprint must name its module and its sources")
 
         # Validate sections if defined
         sections = data.get("sections", [])
@@ -891,7 +898,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_init.add_argument("--issuer", required=True, help="Issuing agency or organization")
     p_init.add_argument("--mode", choices=["FILLABLE_PDF", "STATIC_ASSISTED", "EXTERNAL_REFERENCE"], default="FILLABLE_PDF")
     p_init.add_argument("--artifact-type", choices=["OFFICIAL_PDF", "XFA", "FLAT", "EXTERNAL_LINK", "AUTHORED_TEMPLATE"], default="OFFICIAL_PDF")
-    p_init.add_argument("--access-scope", choices=["SHARED_OFFICIAL", "INSTITUTION_PRIVATE"], default="SHARED_OFFICIAL")
+    p_init.add_argument("--access-scope", choices=sorted(VALID_ACCESS_SCOPES), default="SHARED_OFFICIAL")
     p_init.add_argument("--revision", type=int, default=1)
     p_init.add_argument("--edition-date", help="Official edition date (YYYY-MM-DD)")
     p_init.add_argument("--source-url", help="Official source download URL")
