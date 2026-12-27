@@ -159,7 +159,7 @@ class TestScopedStorageAndProcessing(unittest.TestCase):
         now = datetime.datetime.now(datetime.timezone.utc)
         initial_grant = {
             "packageId": "pkg_123",
-            "downloadUrl": "https://storage.googleapis.com/lapluma-documents-pilot/packages/pkg_123.pdf?sig=old",
+            "downloadUrl": "https://storage.googleapis.com/foliocliq-documents-pilot/packages/pkg_123.pdf?sig=old",
             "expiresAt": now - datetime.timedelta(minutes=1),  # Expired
             "contentSha256": "sha256_abc",
         }
@@ -172,7 +172,7 @@ class TestScopedStorageAndProcessing(unittest.TestCase):
         # Re-issue grant
         reissued_grant = {
             "packageId": initial_grant["packageId"],
-            "downloadUrl": "https://storage.googleapis.com/lapluma-documents-pilot/packages/pkg_123.pdf?sig=new",
+            "downloadUrl": "https://storage.googleapis.com/foliocliq-documents-pilot/packages/pkg_123.pdf?sig=new",
             "expiresAt": now + datetime.timedelta(minutes=15),
             "contentSha256": initial_grant["contentSha256"],
         }

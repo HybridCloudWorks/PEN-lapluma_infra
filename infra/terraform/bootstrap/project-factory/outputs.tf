@@ -34,7 +34,7 @@ output "tfc_deployer_service_account_email" {
 }
 
 output "tfc_workspace_variables" {
-  description = "Environment variables to configure in Terraform Cloud workspace (hcw/lapluma-<env>)"
+  description = "Environment variables to configure in Terraform Cloud workspace (hcw/foliocliq-<env>)"
   value = {
     TFC_GCP_PROVIDER_AUTH          = "true"
     TFC_GCP_WORKLOAD_PROVIDER_NAME = google_iam_workload_identity_pool_provider.tfc_provider.name

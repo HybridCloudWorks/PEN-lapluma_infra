@@ -40,8 +40,10 @@ public sealed class SamlServiceProvider : ISamlServiceProvider
     public const string SpAcsBaseUrlSetting = "Saml:SpAcsBaseUrl";
     public const string IdentityProvidersSetting = "Saml:IdentityProvidersJson";
 
-    public const string DefaultSpEntityId = "https://api.lapluma.app/auth/saml/metadata";
-    public const string DefaultSpAcsBaseUrl = "https://api.lapluma.app/auth/saml/acs";
+    // Placeholders on a reserved name nobody can register. A deployment always sets both from its
+    // session-token issuer (modules/compute), the one place the public address or domain is set.
+    public const string DefaultSpEntityId = "https://api.foliocliq.example/auth/saml/metadata";
+    public const string DefaultSpAcsBaseUrl = "https://api.foliocliq.example/auth/saml/acs";
 
     private const string ProtocolNamespace = "urn:oasis:names:tc:SAML:2.0:protocol";
     private const string AssertionNamespace = "urn:oasis:names:tc:SAML:2.0:assertion";

@@ -12,6 +12,10 @@
     resume - Starts the Cloud SQL instance and verifies readiness.
     status - Inspects current state of Cloud SQL, Cloud Run, and API Gateway.
 
+.PARAMETER SqlInstance
+    The Cloud SQL instance. Found by its name prefix when omitted, because Terraform ends the name in
+    random characters.
+
 .EXAMPLE
     .\manage-environment.ps1 -Action status
     .\manage-environment.ps1 -Action pause
@@ -25,16 +29,24 @@ param(
     [string]$Action,
 
     [Parameter(Mandatory = $false)]
-    [string]$ProjectId = "project-27d49bcd-4a1d-4d7a-8a7",
+    [string]$ProjectId = "foliocliq-staging",
 
     [Parameter(Mandatory = $false)]
-    [string]$SqlInstance = "lp-postgres-staging-9f5d4205",
+    [string]$SqlInstance,
 
     [Parameter(Mandatory = $false)]
     [string]$Region = "us-central1"
 )
 
 $ErrorActionPreference = "Stop"
+
+if (-not $SqlInstance) {
+    $found = @(gcloud sql instances list --project=$ProjectId --filter="name~^fc-postgres-staging-" --format="value(name)" | Where-Object { $_ })
+    if ($found.Count -ne 1) {
+        throw "Expected one Cloud SQL instance named fc-postgres-staging-* in $ProjectId, found $($found.Count). Pass -SqlInstance."
+    }
+    $SqlInstance = $found[0]
+}
 
 function Get-SqlStatus {
     try {
@@ -52,7 +64,7 @@ function Get-SqlStatus {
 }
 
 function Get-CloudRunStatus {
-    $services = @("lp-core-api-staging", "lp-wf-api-staging", "lp-proc-worker-staging")
+    $services = @("fc-core-api-staging", "fc-wf-api-staging", "fc-proc-worker-staging")
     $results = @()
     foreach ($svc in $services) {
         $ready = gcloud run services describe $svc --region=$Region --project=$ProjectId --format="value(status.conditions[0].status)" 2>$null
@@ -88,7 +100,7 @@ switch ($Action) {
         }
 
         Write-Host "`nAPI Gateway:"
-        $gwHost = gcloud api-gateway gateways describe lp-gateway-staging --location=$Region --project=$ProjectId --format="value(defaultHostname)" 2>$null
+        $gwHost = gcloud api-gateway gateways describe fc-gateway-staging --location=$Region --project=$ProjectId --format="value(defaultHostname)" 2>$null
         if ($gwHost) {
             Write-Host "  Hostname: https://$gwHost" -ForegroundColor Green
         }

@@ -9,7 +9,7 @@ title: "Security and data protection"
 
 ## Governing constraints
 
-These constraints are architectural invariants for the `lapluma-app-0.2` supervised pilot. They are
+These constraints are architectural invariants for the `foliocliq-app-0.2` supervised pilot. They are
 not negotiable against cost or schedule.
 
 - Treat all pilot data as sensitive production PII. Development uses synthetic data only; staging

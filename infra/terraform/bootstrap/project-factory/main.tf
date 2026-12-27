@@ -57,8 +57,8 @@ resource "google_project_service" "services" {
 resource "google_artifact_registry_repository" "services" {
   project       = google_project.env_project.project_id
   location      = var.region
-  repository_id = "lapluma-services-${var.environment}"
-  description   = "Container images for LaPluma microservices (${var.environment})"
+  repository_id = "foliocliq-services-${var.environment}"
+  description   = "Container images for Foliocliq microservices (${var.environment})"
   format        = "DOCKER"
 
   depends_on = [
@@ -107,8 +107,8 @@ resource "google_iam_workload_identity_pool_provider" "github_provider" {
 
 resource "google_service_account" "github_deployer_sa" {
   project      = google_project.env_project.project_id
-  account_id   = "lp-deployer-${var.environment}"
-  display_name = "LaPluma Deployment SA (${var.environment})"
+  account_id   = "fc-deployer-${var.environment}"
+  display_name = "Foliocliq Deployment SA (${var.environment})"
   description  = "CI/CD deployment runner authenticated via GitHub OIDC federation"
 
   depends_on = [
@@ -119,7 +119,7 @@ resource "google_service_account" "github_deployer_sa" {
 resource "google_service_account_iam_member" "github_deployer_wif" {
   service_account_id = google_service_account.github_deployer_sa.name
   role               = "roles/iam.workloadIdentityUser"
-  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github_pool.name}/attribute.repository/${var.github_repository}"
+  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github_pool.name}/attribute.repository_id/${var.github_repository_id}"
 }
 
 resource "google_project_iam_member" "github_deployer_run_admin" {

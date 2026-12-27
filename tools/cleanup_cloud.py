@@ -601,7 +601,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     look = commands.add_parser("preview", help="list what would be deleted; changes nothing")
-    look.add_argument("--target", default="lapluma", help="which entry of infra/cleanup/targets.json (default: %(default)s)")
+    look.add_argument("--target", default="foliocliq", help="which entry of infra/cleanup/targets.json (default: %(default)s)")
     look.add_argument("--scope", choices=("resources", "project"), default="resources", help="resources: our resources, keep the project. project: the whole project, only if everything in it is ours")
     look.add_argument("--include-identity", action="store_true", help="with --scope resources, also the deploy accounts and identity pools")
     look.add_argument("--project", action="append", default=[], help="only this Google Cloud project; it must be in targets.json (repeatable)")

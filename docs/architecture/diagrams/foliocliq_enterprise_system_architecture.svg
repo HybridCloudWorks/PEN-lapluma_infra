@@ -99,19 +99,19 @@
   </g>
   <g filter="url(#shadow)">
     <rect x="715" y="115" width="300" height="75" rx="8" ry="8" fill="#E6F4EA" stroke="#34A853" stroke-width="2"/>
-    <text x="727" y="139" class="box-title" fill="#0D652D">lp-core-api (Cloud Run)</text>
+    <text x="727" y="139" class="box-title" fill="#0D652D">fc-core-api (Cloud Run)</text>
     <text x="727" y="157" class="box-desc" fill="#0D652D" opacity="0.9">.NET 10 ASP.NET Core Microservice</text>
     <text x="727" y="172" class="box-desc" fill="#0D652D" opacity="0.8">Catalog, Guidance, SAML/OIDC</text>
   </g>
   <g filter="url(#shadow)">
     <rect x="715" y="215" width="300" height="75" rx="8" ry="8" fill="#E6F4EA" stroke="#34A853" stroke-width="2"/>
-    <text x="727" y="239" class="box-title" fill="#0D652D">lp-workflow-api (Cloud Run)</text>
+    <text x="727" y="239" class="box-title" fill="#0D652D">fc-workflow-api (Cloud Run)</text>
     <text x="727" y="257" class="box-desc" fill="#0D652D" opacity="0.9">.NET 10 ASP.NET Core Microservice</text>
     <text x="727" y="272" class="box-desc" fill="#0D652D" opacity="0.8">Upload Sessions, Case State Machine</text>
   </g>
   <g filter="url(#shadow)">
     <rect x="715" y="315" width="300" height="75" rx="8" ry="8" fill="#E6F4EA" stroke="#34A853" stroke-width="2"/>
-    <text x="727" y="339" class="box-title" fill="#0D652D">lp-document-worker (Cloud Run)</text>
+    <text x="727" y="339" class="box-title" fill="#0D652D">fc-document-worker (Cloud Run)</text>
     <text x="727" y="357" class="box-desc" fill="#0D652D" opacity="0.9">Python 3.12 Asynchronous Worker</text>
     <text x="727" y="372" class="box-desc" fill="#0D652D" opacity="0.8">PDF Mapping Engine &amp; USCIS Validator</text>
   </g>

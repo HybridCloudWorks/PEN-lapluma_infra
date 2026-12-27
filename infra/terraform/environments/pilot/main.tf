@@ -27,10 +27,9 @@ provider "google-beta" {
 }
 
 module "iam" {
-  source            = "../../modules/iam"
-  project_id        = var.project_id
-  environment       = var.environment
-  github_repository = var.github_repository
+  source      = "../../modules/iam"
+  project_id  = var.project_id
+  environment = var.environment
 }
 
 module "network" {
@@ -104,4 +103,3 @@ module "gateway" {
   session_token_audience = var.session_token_audience
   session_token_jwks_uri = var.session_token_jwks_uri
 }
-

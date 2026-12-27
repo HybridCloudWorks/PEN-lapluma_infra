@@ -1,5 +1,5 @@
 -- ==============================================================================
--- LaPluma Workflow Relational Schema (PostgreSQL 16 / ADR-019)
+-- Foliocliq Workflow Relational Schema (PostgreSQL 16 / ADR-019)
 -- Migration: 001_workflow_schema_postgres.sql
 -- Conforms to: contracts/openapi/workforce-workflow.yaml & INT-05/ADR-019
 -- ==============================================================================

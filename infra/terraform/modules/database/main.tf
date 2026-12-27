@@ -3,7 +3,7 @@ resource "random_id" "db_suffix" {
 }
 
 resource "google_sql_database_instance" "postgres" {
-  name             = "lp-postgres-${var.environment}-${random_id.db_suffix.hex}"
+  name             = "fc-postgres-${var.environment}-${random_id.db_suffix.hex}"
   database_version = "POSTGRES_16"
   region           = var.region
   depends_on       = [var.private_vpc_connection]
@@ -66,12 +66,12 @@ resource "google_sql_database_instance" "postgres" {
 }
 
 resource "google_sql_database" "catalog_db" {
-  name     = "lapluma_catalog"
+  name     = "foliocliq_catalog"
   instance = google_sql_database_instance.postgres.name
 }
 
 resource "google_sql_database" "workflow_db" {
-  name     = "lapluma_workflow"
+  name     = "foliocliq_workflow"
   instance = google_sql_database_instance.postgres.name
 }
 
@@ -81,14 +81,14 @@ resource "random_password" "app_user_password" {
 }
 
 resource "google_sql_user" "app_user" {
-  name     = "lapluma_app"
+  name     = "foliocliq_app"
   instance = google_sql_database_instance.postgres.name
   password = random_password.app_user_password.result
 }
 
 # Store database credentials securely in Secret Manager
 resource "google_secret_manager_secret" "db_password_secret" {
-  secret_id = "lp-db-password-${var.environment}"
+  secret_id = "fc-db-password-${var.environment}"
 
   replication {
     auto {}

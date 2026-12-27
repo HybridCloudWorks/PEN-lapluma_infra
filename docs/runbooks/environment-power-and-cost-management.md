@@ -1,12 +1,10 @@
 # Runbook: Staging Environment Power & Cost Management
 
-This runbook establishes operational procedures and automated governance for the **Foliocliq Staging Environment** on Google Cloud Platform (`project-27d49bcd-4a1d-4d7a-8a7`).
+This runbook establishes operational procedures and automated governance for the **Foliocliq Staging Environment** on Google Cloud Platform (`foliocliq-staging`).
 
-> **Cloud SQL stays paused until INF-27 is applied.** Do not `resume` it before the instance has
-> lost its public IPv4 address, in the order
-> [Private Cloud SQL, Signed Uploads, and Worker Push](private-database-signed-uploads-and-worker-push.md)
-> gives. The authentication fix (INF-21 to INF-24) is rolled out as described in
-> [Session Tokens and SAML Identity Providers](session-tokens-and-saml-identity-providers.md#4-bringing-staging-and-dev-back-online).
+> The names here are the Foliocliq ones. They exist once staging has been rebuilt with
+> [Wipe and Redeploy](wipe-and-redeploy.md). The rebuilt instance never has a public address, so it
+> can be paused and resumed at any time.
 
 ---
 
@@ -16,7 +14,7 @@ Under **ADR-019 (Lean GCP Architecture)**, staging operating costs must remain s
 
 * **Microservices (Cloud Run):** Configured with `min_instance_count = 0` (scales to zero when idle = **$0.00**).
 * **Storage, Pub/Sub, API Gateway, Artifact Registry:** Free tier coverage = **$0.00**.
-* **Cloud SQL (`lp-postgres-staging-9f5d4205`):**
+* **Cloud SQL (`fc-postgres-staging-<suffix>`):**
   * When **Running:** `~$27.25 / month` (~$0.93 / day).
   * When **Paused:** `~$1.70 / month` (~$0.05 / day, SSD storage only).
   * Pausing when not actively testing saves ~94% of infrastructure costs.
@@ -54,7 +52,7 @@ Run from the repository root:
 2. If Cloud SQL is `STOPPED`, run `./infra/scripts/manage-environment.ps1 -Action resume`.
 3. Verify API Gateway health:
    ```powershell
-   Invoke-RestMethod -Uri "https://lp-gateway-staging-am9yq93d.uc.gateway.dev/auth/saml/metadata"
+   Invoke-RestMethod -Uri "https://<gateway-hostname>/auth/saml/metadata"
    ```
 4. Execute test suite.
 

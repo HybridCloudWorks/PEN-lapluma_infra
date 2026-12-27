@@ -18,7 +18,7 @@ public static class ServiceMetadata
 
 /// <summary>
 /// Problem documents, served as <c>application/problem+json</c>. The type URIs use the repository's
-/// <c>urn:lapluma:problem:</c> namespace with the same tail slugs the iOS client already matches on
+/// <c>urn:foliocliq:problem:</c> namespace with the same tail slugs the iOS client already matches on
 /// (<c>not-found</c>, <c>idempotency-key-required</c>, <c>idempotency-key-conflict</c>,
 /// <c>upload-session-expired</c>, …); the HTTPS problem host is an unowned decision recorded in
 /// R-20, and moving namespaces later only changes the prefix.
@@ -45,7 +45,7 @@ public static class WorkflowProblem
                 status,
                 correlationId);
 
-        return new($"urn:lapluma:problem:{type}", title, status, null, correlationId);
+        return new($"urn:foliocliq:problem:{type}", title, status, null, correlationId);
     }
 
     public static IResult Result(HttpContext context, string type, string title, int status) =>

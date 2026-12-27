@@ -105,6 +105,24 @@ resource "google_project_iam_member" "tfc_sa_editor" {
   member  = "serviceAccount:${google_service_account.tfc_sa.email}"
 }
 
+# What the environment roots create or set access on and Editor leaves out. This account can already
+# grant itself any role through projectIamAdmin below, so listing them widens nothing; it lets a new
+# project build in one apply instead of stopping at each missing permission.
+resource "google_project_iam_member" "tfc_sa_environment_roles" {
+  for_each = toset([
+    "roles/iam.serviceAccountAdmin",
+    "roles/iam.workloadIdentityPoolAdmin",
+    "roles/pubsub.admin",
+    "roles/run.admin",
+    "roles/secretmanager.admin",
+    "roles/servicenetworking.networksAdmin",
+    "roles/storage.admin",
+  ])
+  project = var.project_id
+  role    = each.key
+  member  = "serviceAccount:${google_service_account.tfc_sa.email}"
+}
+
 resource "google_project_iam_member" "tfc_sa_iam_admin" {
   project = var.project_id
   role    = "roles/resourcemanager.projectIamAdmin"

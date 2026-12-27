@@ -39,7 +39,7 @@ public sealed class SignInFlowTests : IClassFixture<SessionTokenFactory>
         var query = QueryHelpers.ParseQuery(location.Query);
         Assert.Equal(started.State, query["state"].ToString());
         var code = query["code"].ToString();
-        Assert.StartsWith("lpc1.", code, StringComparison.Ordinal);
+        Assert.StartsWith("fcc1.", code, StringComparison.Ordinal);
         // Neither the session token nor the email address travels in the redirect.
         Assert.DoesNotContain("eyJ", location.OriginalString, StringComparison.Ordinal);
         Assert.DoesNotContain("hybridcloudworks.com", location.OriginalString, StringComparison.OrdinalIgnoreCase);
@@ -93,7 +93,7 @@ public sealed class SignInFlowTests : IClassFixture<SessionTokenFactory>
         using var client = _factory.CreateSignInClient();
         var (code, verifier) = await CodeAsync(client);
 
-        var response = await SessionTokenFactory.RedeemAsync(client, code, verifier, redirectUri: "lapluma://auth/other");
+        var response = await SessionTokenFactory.RedeemAsync(client, code, verifier, redirectUri: "foliocliq://auth/other");
 
         await AssertProblemAsync(response, "redirect-uri-mismatch");
     }
@@ -113,8 +113,8 @@ public sealed class SignInFlowTests : IClassFixture<SessionTokenFactory>
         {
             "tampered" => code[..middle] + (code[middle] == 'A' ? 'B' : 'A') + code[(middle + 1)..],
             "truncated" => code[..(code.Length - 4)],
-            "no-prefix" => code["lpc1.".Length..],
-            "garbage" => "lpc1.%%%not-base64%%%",
+            "no-prefix" => code["fcc1.".Length..],
+            "garbage" => "fcc1.%%%not-base64%%%",
             _ => "",
         };
 
@@ -163,7 +163,7 @@ public sealed class SignInFlowTests : IClassFixture<SessionTokenFactory>
 
         var response = grantType is null
             ? await SessionTokenFactory.RedeemAsync(client, code: null, verifier)
-            : await SessionTokenFactory.RedeemAsync(client, "lpc1.x", verifier, grantType: grantType);
+            : await SessionTokenFactory.RedeemAsync(client, "fcc1.x", verifier, grantType: grantType);
 
         await AssertProblemAsync(response, expected);
     }
@@ -211,7 +211,7 @@ public sealed class SignInFlowTests : IClassFixture<SessionTokenFactory>
             { redirect + "x", challenge, "S256", state, "redirect-uri-not-allowed" },
             { redirect + "/../steal", challenge, "S256", state, "redirect-uri-not-allowed" },
             { redirect + "?next=evil", challenge, "S256", state, "redirect-uri-not-allowed" },
-            { "LAPLUMA://auth/callback", challenge, "S256", state, "redirect-uri-not-allowed" },
+            { "FOLIOCLIQ://auth/callback", challenge, "S256", state, "redirect-uri-not-allowed" },
             { redirect, challenge, null, state, "code-challenge-method-unsupported" },
             { redirect, challenge, "plain", state, "code-challenge-method-unsupported" },
             { redirect, null, "S256", state, "code-challenge-invalid" },
@@ -358,7 +358,7 @@ public sealed class SignInFlowTests : IClassFixture<SessionTokenFactory>
 
         var login = await client.GetAsync(
             SessionTokenFactory.LoginUrl(SessionTokenFactory.RedirectUri, pkce.Challenge, "S256", "0123456789abcdefABCDEF"));
-        var token = await SessionTokenFactory.RedeemAsync(client, "lpc1.x", pkce.Verifier);
+        var token = await SessionTokenFactory.RedeemAsync(client, "fcc1.x", pkce.Verifier);
 
         Assert.Equal(HttpStatusCode.ServiceUnavailable, login.StatusCode);
         Assert.Equal(HttpStatusCode.ServiceUnavailable, token.StatusCode);
@@ -369,12 +369,12 @@ public sealed class SignInFlowTests : IClassFixture<SessionTokenFactory>
     {
         using var baseFactory = new SessionTokenFactory();
         using var factory = baseFactory.WithWebHostBuilder(builder =>
-            builder.UseSetting($"{SignInFlow.RedirectUrisSetting}:0", "https://app.lapluma.example/auth/callback"));
+            builder.UseSetting($"{SignInFlow.RedirectUrisSetting}:0", "https://app.foliocliq.example/auth/callback"));
         using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
         var pkce = PkcePair.Create();
 
         var configured = await client.GetAsync(SessionTokenFactory.LoginUrl(
-            "https://app.lapluma.example/auth/callback", pkce.Challenge, "S256", "0123456789abcdefABCDEF"));
+            "https://app.foliocliq.example/auth/callback", pkce.Challenge, "S256", "0123456789abcdefABCDEF"));
         var defaultUri = await client.GetAsync(SessionTokenFactory.LoginUrl(
             SessionTokenFactory.RedirectUri, pkce.Challenge, "S256", "0123456789abcdefABCDEF"));
 
@@ -383,11 +383,11 @@ public sealed class SignInFlowTests : IClassFixture<SessionTokenFactory>
     }
 
     [Theory]
-    [InlineData("http://app.lapluma.example/callback")]
+    [InlineData("http://app.foliocliq.example/callback")]
     [InlineData("javascript://auth/alert")]
-    [InlineData("lapluma://auth/callback?x=1")]
-    [InlineData("lapluma://auth/callback#fragment")]
-    [InlineData("lapluma:callback")]
+    [InlineData("foliocliq://auth/callback?x=1")]
+    [InlineData("foliocliq://auth/callback#fragment")]
+    [InlineData("foliocliq:callback")]
     [InlineData("not a uri")]
     public void An_unusable_redirect_uri_setting_stops_the_host(string value)
     {
@@ -443,6 +443,6 @@ public sealed class SignInFlowTests : IClassFixture<SessionTokenFactory>
     {
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         var problem = await response.Content.ReadFromJsonAsync<JsonElement>();
-        Assert.Equal($"urn:lapluma:problem:{type}", problem.GetProperty("type").GetString());
+        Assert.Equal($"urn:foliocliq:problem:{type}", problem.GetProperty("type").GetString());
     }
 }

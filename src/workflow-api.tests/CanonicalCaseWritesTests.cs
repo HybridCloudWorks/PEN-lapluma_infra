@@ -78,7 +78,7 @@ public sealed class CanonicalCaseWritesTests : IDisposable
 
         Assert.Equal(HttpStatusCode.PreconditionFailed, response.StatusCode);
         var body = await ReadJson(response);
-        Assert.Equal("urn:lapluma:problem:version-conflict", body.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:version-conflict", body.GetProperty("type").GetString());
     }
 
     [Fact]
@@ -142,7 +142,7 @@ public sealed class CanonicalCaseWritesTests : IDisposable
         var resp2 = await client.SendAsync(PostWithKey($"/v1/cases/{caseId}/sections/identity/commit", request2, key));
         Assert.Equal(HttpStatusCode.Conflict, resp2.StatusCode);
         var body2 = await ReadJson(resp2);
-        Assert.Equal("urn:lapluma:problem:idempotency-key-conflict", body2.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:idempotency-key-conflict", body2.GetProperty("type").GetString());
     }
 
     [Fact]

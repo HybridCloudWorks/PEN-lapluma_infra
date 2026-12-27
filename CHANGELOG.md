@@ -40,6 +40,21 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
   Entra application. SQL migrations are untouched because their checksums are recorded. The app
   repository's ADR-020 lists what changing each would cause.
 
+- **Every live name is Foliocliq too.** Google Cloud resources (`lp-` is now `fc-`), projects,
+  databases, roles, service accounts and the HCP workspace; the `foliocliq://` sign-in callback; the
+  `urn:foliocliq:problem:` types; `FOLIOCLIQ_*` variables; and the `foliocliq-app-0.2` contract
+  version. Google Cloud can't rename most of these, and there are no users, so staging is rebuilt in a
+  new project instead of migrated: `docs/runbooks/wipe-and-redeploy.md`. SQL migrations changed too,
+  so their checksums only match a new database. The app repository changes with this one.
+
+- **A new environment can be built from an empty project.** `first_build` starts staging on a
+  placeholder until its images exist, and the HCP deploy account gets the roles the environment needs.
+  Generated addresses and instance names are no longer written into scripts or workflows. The deploy
+  identity is granted by repository ID alone, so renaming the repository doesn't break deploys.
+
+- **The cleanup tool targets Foliocliq by default.** `--target lapluma` still removes the old
+  environments. A test fails if Terraform names something the tool wouldn't find.
+
 - **.NET packages brought up to date in one step.** `Npgsql` 9.0.5 to 11.0.0, `Microsoft.Data.SqlClient`
   7.1.1 to 8.0.0 with `System.Security.Cryptography.Pkcs` 10.0.16, and the minor and patch updates
   Dependabot had grouped. They all edit the same lines, so as separate pull requests each one put the

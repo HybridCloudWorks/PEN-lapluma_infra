@@ -22,8 +22,8 @@ public sealed class GoogleCloudStorageUploadSessionTests
     private const string ValidSha256 =
         "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
-    private const string TestBucket = "lp-quarantine-test-bucket";
-    private const string Signer = "lp-wf-api-test@lapluma-test.iam.gserviceaccount.com";
+    private const string TestBucket = "fc-quarantine-test-bucket";
+    private const string Signer = "fc-wf-api-test@foliocliq-test.iam.gserviceaccount.com";
 
     private static object ValidRequest(long sizeBytes = 1_048_576, string sha256 = ValidSha256) => new
     {
@@ -164,9 +164,9 @@ public sealed class GoogleCloudStorageUploadSessionTests
     [InlineData("")]
     [InlineData("not-an-email")]
     [InlineData("someone@example.com")]
-    [InlineData("lp-wf-api/../x@p.iam.gserviceaccount.com")]
-    [InlineData("lp-wf-api-test@lapluma-test.iam.gserviceaccount.com/x")]
-    [InlineData("lp-wf-api-test@lapluma-test.iam.gserviceaccount.com?x=1")]
+    [InlineData("fc-wf-api/../x@p.iam.gserviceaccount.com")]
+    [InlineData("fc-wf-api-test@foliocliq-test.iam.gserviceaccount.com/x")]
+    [InlineData("fc-wf-api-test@foliocliq-test.iam.gserviceaccount.com?x=1")]
     public void The_signer_must_be_a_plain_service_account_email(string email) =>
         Assert.Throws<ArgumentException>(() => IamCredentialsBlobSigner.ValidateServiceAccountEmail(email));
 
@@ -201,7 +201,7 @@ public sealed class GoogleCloudStorageUploadSessionTests
 
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         Assert.Equal(
-            "urn:lapluma:problem:upload-signing-unavailable",
+            "urn:foliocliq:problem:upload-signing-unavailable",
             (await ReadJson(response)).GetProperty("type").GetString());
     }
 
@@ -264,7 +264,7 @@ public sealed class GoogleCloudStorageUploadSessionTests
         var completeRes = await client.SendAsync(Complete(sessionId, Guid.NewGuid().ToString()));
         Assert.Equal(HttpStatusCode.UnprocessableEntity, completeRes.StatusCode);
         var problem = await ReadJson(completeRes);
-        Assert.Equal("urn:lapluma:problem:upload-digest-mismatch", problem.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:upload-digest-mismatch", problem.GetProperty("type").GetString());
     }
 
     [Fact]
@@ -281,7 +281,7 @@ public sealed class GoogleCloudStorageUploadSessionTests
         var completeRes = await client.SendAsync(Complete(sessionId, Guid.NewGuid().ToString()));
         Assert.Equal(HttpStatusCode.UnprocessableEntity, completeRes.StatusCode);
         var problem = await ReadJson(completeRes);
-        Assert.Equal("urn:lapluma:problem:upload-blob-missing", problem.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:upload-blob-missing", problem.GetProperty("type").GetString());
     }
 
     [Fact]
@@ -299,7 +299,7 @@ public sealed class GoogleCloudStorageUploadSessionTests
         var completeRes = await client.SendAsync(Complete(sessionId, Guid.NewGuid().ToString()));
         Assert.Equal(HttpStatusCode.UnprocessableEntity, completeRes.StatusCode);
         var problem = await ReadJson(completeRes);
-        Assert.Equal("urn:lapluma:problem:upload-size-invalid", problem.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:upload-size-invalid", problem.GetProperty("type").GetString());
     }
 
     /// <summary>

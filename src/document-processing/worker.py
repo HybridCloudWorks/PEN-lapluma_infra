@@ -201,7 +201,7 @@ class HealthHandler(BaseHTTPRequestHandler):
 
         content_sha256 = self._compute_sha256(f"official:{case_id}:{current_value_hash}")
         doc_id = blueprint.get("documentId", "I-130")
-        download_url = f"https://storage.googleapis.com/lapluma-documents-pilot/packages/pkg-{case_id}.pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256"
+        download_url = f"https://storage.googleapis.com/foliocliq-documents-pilot/packages/pkg-{case_id}.pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256"
 
         resp = {
             "status": "ok",
@@ -288,7 +288,7 @@ class HealthHandler(BaseHTTPRequestHandler):
             "version": CONTRACT_VERSION,
             "event": "quarantine_processed",
             "action": "promoted_to_documents_bucket",
-            "destination": f"gs://lapluma-documents-pilot/{name}",
+            "destination": f"gs://foliocliq-documents-pilot/{name}",
         }
         self._respond(200, json.dumps(resp, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
 

@@ -1,13 +1,13 @@
 variable "project_name" {
   description = "Display name of the GCP project to create"
   type        = string
-  default     = "LaPluma Dev"
+  default     = "Foliocliq Dev"
 }
 
 variable "project_id" {
   description = "The globally unique ID of the GCP project to create"
   type        = string
-  default     = "lapluma-dev-gcp"
+  default     = "foliocliq-dev"
 }
 
 variable "org_id" {
@@ -34,14 +34,8 @@ variable "region" {
   default     = "us-central1"
 }
 
-variable "github_repository" {
-  description = "Full GitHub repository name allowed to authenticate via GitHub Actions OIDC"
-  type        = string
-  default     = "HybridCloudWorks/PEN-lapluma_infra"
-}
-
 variable "github_repository_id" {
-  description = "Immutable numeric ID of github_repository (gh api repos/<owner>/<repo> --jq .id)"
+  description = "Immutable numeric ID of the GitHub repository allowed to deploy; a rename keeps it (gh api repos/<owner>/<repo> --jq .id)"
   type        = string
   default     = "1321114423"
 }

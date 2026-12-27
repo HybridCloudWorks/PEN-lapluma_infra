@@ -121,32 +121,32 @@ class BlobUriBoundaryTests(unittest.TestCase):
     def test_valid_gcs_gs_scheme_uri_is_accepted(self) -> None:
         request = ProcessingRequest.from_mapping(
             request_mapping(
-                inputBlobUri="gs://lapluma-quarantine/uploads/doc1.pdf",
-                outputBlobUri="gs://lapluma-staging/processed/doc1.pdf",
+                inputBlobUri="gs://foliocliq-quarantine/uploads/doc1.pdf",
+                outputBlobUri="gs://foliocliq-staging/processed/doc1.pdf",
             )
         )
-        self.assertEqual(request.input_blob_uri, "gs://lapluma-quarantine/uploads/doc1.pdf")
-        self.assertEqual(request.output_blob_uri, "gs://lapluma-staging/processed/doc1.pdf")
+        self.assertEqual(request.input_blob_uri, "gs://foliocliq-quarantine/uploads/doc1.pdf")
+        self.assertEqual(request.output_blob_uri, "gs://foliocliq-staging/processed/doc1.pdf")
 
     def test_valid_gcs_https_endpoint_is_accepted(self) -> None:
         request = ProcessingRequest.from_mapping(
             request_mapping(
-                inputBlobUri="https://storage.googleapis.com/lapluma-quarantine/doc1.pdf",
-                outputBlobUri="https://storage.googleapis.com/lapluma-staging/doc1.pdf",
+                inputBlobUri="https://storage.googleapis.com/foliocliq-quarantine/doc1.pdf",
+                outputBlobUri="https://storage.googleapis.com/foliocliq-staging/doc1.pdf",
             )
         )
-        self.assertEqual(request.input_blob_uri, "https://storage.googleapis.com/lapluma-quarantine/doc1.pdf")
+        self.assertEqual(request.input_blob_uri, "https://storage.googleapis.com/foliocliq-quarantine/doc1.pdf")
 
     def test_gcs_gs_scheme_without_object_fails_closed(self) -> None:
         with self.assertRaises(ValueError):
             ProcessingRequest.from_mapping(
-                request_mapping(inputBlobUri="gs://lapluma-quarantine")
+                request_mapping(inputBlobUri="gs://foliocliq-quarantine")
             )
 
     def test_gcs_gs_scheme_with_query_fails_closed(self) -> None:
         with self.assertRaises(ValueError):
             ProcessingRequest.from_mapping(
-                request_mapping(inputBlobUri="gs://lapluma-quarantine/doc.pdf?param=1")
+                request_mapping(inputBlobUri="gs://foliocliq-quarantine/doc.pdf?param=1")
             )
 
 

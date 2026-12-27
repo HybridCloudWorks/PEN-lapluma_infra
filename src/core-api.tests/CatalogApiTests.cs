@@ -140,7 +140,7 @@ public sealed class CatalogApiTests : IClassFixture<AuthenticatedFactory>
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal(ProblemContentType, response.Content.Headers.ContentType?.MediaType);
         var body = await ReadJson(response);
-        Assert.Equal("urn:lapluma:problem:catalog-activation-invalid", body.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:catalog-activation-invalid", body.GetProperty("type").GetString());
         Assert.Equal(400, body.GetProperty("status").GetInt32());
         Assert.NotEqual(Guid.Empty, body.GetProperty("correlationId").GetGuid());
     }
@@ -159,7 +159,7 @@ public sealed class CatalogApiTests : IClassFixture<AuthenticatedFactory>
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal(ProblemContentType, response.Content.Headers.ContentType?.MediaType);
         Assert.Equal(
-            "urn:lapluma:problem:catalog-code-invalid",
+            "urn:foliocliq:problem:catalog-code-invalid",
             (await ReadJson(response)).GetProperty("type").GetString());
     }
 
@@ -174,7 +174,7 @@ public sealed class CatalogApiTests : IClassFixture<AuthenticatedFactory>
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal(ProblemContentType, response.Content.Headers.ContentType?.MediaType);
         var body = await ReadJson(response);
-        Assert.Equal("urn:lapluma:problem:catalog-edition-date-invalid", body.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:catalog-edition-date-invalid", body.GetProperty("type").GetString());
         Assert.Equal(400, body.GetProperty("status").GetInt32());
         Assert.NotEqual(Guid.Empty, body.GetProperty("correlationId").GetGuid());
     }
@@ -189,7 +189,7 @@ public sealed class CatalogApiTests : IClassFixture<AuthenticatedFactory>
         var response = await Client().GetAsync(path);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        Assert.Equal($"urn:lapluma:problem:{expectedType}",
+        Assert.Equal($"urn:foliocliq:problem:{expectedType}",
             (await ReadJson(response)).GetProperty("type").GetString());
     }
 
@@ -236,7 +236,7 @@ public sealed class CatalogApiTests : IClassFixture<AuthenticatedFactory>
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         Assert.Equal(ProblemContentType, response.Content.Headers.ContentType?.MediaType);
         var body = await ReadJson(response);
-        Assert.Equal("urn:lapluma:problem:catalog-package-not-found", body.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:catalog-package-not-found", body.GetProperty("type").GetString());
         Assert.Equal(404, body.GetProperty("status").GetInt32());
     }
 
@@ -251,7 +251,7 @@ public sealed class CatalogApiTests : IClassFixture<AuthenticatedFactory>
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         Assert.Equal(ProblemContentType, response.Content.Headers.ContentType?.MediaType);
         var body = await ReadJson(response);
-        Assert.Equal("urn:lapluma:problem:catalog-schema-not-found", body.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:catalog-schema-not-found", body.GetProperty("type").GetString());
     }
 
     [Fact]

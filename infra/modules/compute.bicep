@@ -94,7 +94,7 @@ each module compilable on its own; main.bicep always supplies it.
 param diagnosticsWorkspaceId string = ''
 
 var suffix = take(uniqueString(subscription().id, resourceGroup().id, name), 6)
-var compactName = 'lapluma'
+var compactName = 'foliocliq'
 
 resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: take('cr${compactName}${suffix}', 50)

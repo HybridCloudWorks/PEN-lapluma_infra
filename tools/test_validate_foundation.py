@@ -23,7 +23,7 @@ PLANTED = {
     # in this file carries both names contiguously — the rule matches a single line carrying both,
     # and a comment naming them together is enough to trip it.
     # The key value is short so this plants the connection-string rule and not the account-key one.
-    "Azure storage connection string": "AccountName=lapluma;" + "Account" + "Key=short",
+    "Azure storage connection string": "AccountName=foliocliq;" + "Account" + "Key=short",
     "Azure storage account key": "Account" + "Key=" + "A" * 88,
     "shared access signature": "?" + "sig=" + "a" * 40,
     "JWT-like token": "eyJ" + "a" * 24 + "." + "b" * 24 + "." + "c" * 16,
@@ -56,9 +56,9 @@ class ScanForSecretsTests(unittest.TestCase):
         # Connection strings are unordered key/value pairs. The previous rule matched one fixed
         # ordering, so the same credential written any other way passed the scan.
         for ordering in (
-            "AccountName=lapluma;" + "Account" + "Key=short",
-            "Account" + "Key=short;" + "AccountName=lapluma",
-            "DefaultEndpointsProtocol=https;" + "Account" + "Key=short;AccountName=lapluma",
+            "AccountName=foliocliq;" + "Account" + "Key=short",
+            "Account" + "Key=short;" + "AccountName=foliocliq",
+            "DefaultEndpointsProtocol=https;" + "Account" + "Key=short;AccountName=foliocliq",
         ):
             with self.subTest(ordering=ordering):
                 self.write("infra/candidate.bicep", ordering)
@@ -69,7 +69,7 @@ class ScanForSecretsTests(unittest.TestCase):
     def test_the_two_halves_of_a_connection_string_on_separate_lines_do_not_match(self) -> None:
         # The rule is line-scoped on purpose. Without that, this test file — which mentions both
         # names in nearby lines — would report itself.
-        self.write("infra/candidate.bicep", "AccountName=lapluma\n" + "Account" + "Key=short\n")
+        self.write("infra/candidate.bicep", "AccountName=foliocliq\n" + "Account" + "Key=short\n")
 
         self.assertEqual(validate_foundation.scan_for_secrets(self.root), [])
 
@@ -287,7 +287,7 @@ class CatalogInvariantTests(ValidatorMutationHarness):
         self.rewrite(
             contract,
             'servers: [{url: "https://api.example.invalid/v1"}]',
-            'servers: [{url: "https://api.lapluma.example.com/v1"}]',
+            'servers: [{url: "https://api.foliocliq.example.com/v1"}]',
         )
         result = self.run_validator(tree)
         self.assertEqual(result.returncode, 1, result.stdout)

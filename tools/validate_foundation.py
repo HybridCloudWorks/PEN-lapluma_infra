@@ -226,7 +226,7 @@ def validate_priority_and_modes() -> Failures:
     compatibility = json.loads(
         (ROOT / "contracts/catalog-package-compatibility.json").read_text(encoding="utf-8")
     )
-    require(compatibility.get("contractVersion") == "lapluma-app-0.2", "package contract version drifted")
+    require(compatibility.get("contractVersion") == "foliocliq-app-0.2", "package contract version drifted")
     expected_packages = {
         "FAMILY_I130": ["I-130", "I-130A"],
         "ADJUSTMENT_I485_I864": ["I-485", "I-864"],
@@ -279,7 +279,7 @@ def validate_priority_and_modes() -> Failures:
     for form_id in ("I-130", "I-485", "DS-11", "FAFSA"):
         require(form_id in source, f"core catalog fixture is missing {form_id}")
         require(form_id in function_contract, f"acquisition contract is missing {form_id}")
-    # The catalog *listing* tracks the app's lapluma-app-0.2 snapshot (seven packages, enforced by
+    # The catalog *listing* tracks the app's foliocliq-app-0.2 snapshot (seven packages, enforced by
     # the app's ContractCompatibilityTests). The *acquisition scope* stays the four ratified
     # PILOT_PRIORITY_FORMS. These are different boundaries: a form the catalog lists is not thereby
     # a form the acquisition sweep may fetch, so the three catalog-only forms must appear in the
@@ -337,7 +337,7 @@ def validate_priority_and_modes() -> Failures:
 # The adopted revision of the app-authored workflow contract. The mirror must stay byte-identical
 # to the file the iOS client is generated from, so drift is a hash mismatch rather than a silent
 # divergence; adopting a newer revision is a deliberate act that updates this constant in the same
-# change. The cross-repository pin (the app ledger's LAPLUMA_CONTRACT_REVISION) is still format
+# change. The cross-repository pin (the app ledger's FOLIOCLIQ_CONTRACT_REVISION) is still format
 # agreed only — see R-19.
 WORKFORCE_WORKFLOW_SHA256 = "4048d41adc308c3d654815d9947f36c6a1ba419497cb757af12268bf04e526eb"
 
@@ -518,7 +518,7 @@ def validate_azure_interlock() -> Failures:
     data_bicep = (ROOT / "infra/modules/data.bicep").read_text(encoding="utf-8")
     security_bicep = (ROOT / "infra/modules/security.bicep").read_text(encoding="utf-8")
     require("for account in storageAccounts" not in data_bicep, "resource collections must be indexed in outputs")
-    require("kv-lapluma-${suffix}" in security_bicep, "Key Vault name must stay within its 24-character limit")
+    require("kv-foliocliq-${suffix}" in security_bicep, "Key Vault name must stay within its 24-character limit")
     return failures
 
 
@@ -1199,19 +1199,19 @@ def validate_identity_and_roles() -> Failures:
     require(sql_path.is_file(), f"Database roles and permissions DDL missing at {sql_path}")
     if sql_path.is_file():
         sql_text = sql_path.read_text(encoding="utf-8")
-        require("lapluma_app_core" in sql_text, "005 DDL must declare lapluma_app_core role")
-        require("lapluma_app_workflow" in sql_text, "005 DDL must declare lapluma_app_workflow role")
-        require("lapluma_library_admin" in sql_text, "005 DDL must declare lapluma_library_admin role")
+        require("foliocliq_app_core" in sql_text, "005 DDL must declare foliocliq_app_core role")
+        require("foliocliq_app_workflow" in sql_text, "005 DDL must declare foliocliq_app_workflow role")
+        require("foliocliq_library_admin" in sql_text, "005 DDL must declare foliocliq_library_admin role")
         require(
-            "REVOKE ALL ON SCHEMA workflow FROM lapluma_app_core" in sql_text,
+            "REVOKE ALL ON SCHEMA workflow FROM foliocliq_app_core" in sql_text,
             "Core API must be explicitly revoked from workflow schema",
         )
         require(
-            "REVOKE ALL ON SCHEMA workflow FROM lapluma_library_admin" in sql_text,
+            "REVOKE ALL ON SCHEMA workflow FROM foliocliq_library_admin" in sql_text,
             "Library Admin must be explicitly revoked from workflow schema",
         )
         require(
-            "REVOKE INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA library FROM lapluma_app_workflow" in sql_text,
+            "REVOKE INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA library FROM foliocliq_app_workflow" in sql_text,
             "Workflow API must be revoked from mutating library tables",
         )
 
@@ -1246,9 +1246,9 @@ def validate_gcp_environments() -> Failures:
     require(matrix_md.is_file(), f"GCP environment matrix doc missing at {matrix_md}")
     if matrix_md.is_file():
         matrix_text = matrix_md.read_text(encoding="utf-8")
-        require("lapluma-dev-gcp" in matrix_text, "Matrix doc missing lapluma-dev-gcp project")
-        require("lapluma-staging-gcp" in matrix_text, "Matrix doc missing lapluma-staging-gcp project")
-        require("lapluma-pilot-gcp" in matrix_text, "Matrix doc missing lapluma-pilot-gcp project")
+        require("foliocliq-dev" in matrix_text, "Matrix doc missing foliocliq-dev project")
+        require("foliocliq-staging" in matrix_text, "Matrix doc missing foliocliq-staging project")
+        require("foliocliq-pilot" in matrix_text, "Matrix doc missing foliocliq-pilot project")
         require("$100.00 / month" in matrix_text, "Matrix doc missing $100/mo pilot budget cap")
         require("Synthetic Only" in matrix_text, "Matrix doc missing synthetic data boundary")
         require("Dual-custody human sign-off required" in matrix_text, "Matrix doc missing dual-custody gate")
@@ -1285,8 +1285,8 @@ def validate_gcp_environments() -> Failures:
         if tfvars_example.is_file():
             example_text = tfvars_example.read_text(encoding="utf-8")
             require(
-                f'project_id        = "lapluma-{env_name}-gcp"' in example_text
-                or f'project_id = "lapluma-{env_name}-gcp"' in example_text,
+                f'project_id        = "foliocliq-{env_name}"' in example_text
+                or f'project_id = "foliocliq-{env_name}"' in example_text,
                 f"Environment {env_name} tfvars.example has incorrect project_id",
             )
             require(

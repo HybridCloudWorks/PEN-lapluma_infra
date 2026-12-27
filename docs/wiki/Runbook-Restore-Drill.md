@@ -70,8 +70,8 @@ drill has found configuration drift, which is a finding worth more than the dril
 
 ```bash
 az sql db restore \
-  -g <resource-group> -s <sql-server-name> -n lapluma \
-  --dest-name lapluma-restore-<yyyymmdd> \
+  -g <resource-group> -s <sql-server-name> -n foliocliq \
+  --dest-name foliocliq-restore-<yyyymmdd> \
   --time <restore-point-utc>
 ```
 

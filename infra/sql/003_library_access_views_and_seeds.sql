@@ -154,7 +154,7 @@ INSERT INTO library.document_blueprint (
 VALUES (
     'tenant_clinic_alpha', 'intake', 1, 'Clinic Client Intake Sheet', 'East Bay Community Legal Clinic',
     '2026-01-01', 'STATIC_ASSISTED', 'AUTHORED_TEMPLATE',
-    'https://partner.lapluma.io/templates/intake-2026.pdf',
+    'https://partner.foliocliq.example/templates/intake-2026.pdf',
     '01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b',
     'PUBLISHED', TRUE
 )

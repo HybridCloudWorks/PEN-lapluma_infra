@@ -10,7 +10,7 @@
   "artifactType": "AUTHORED_TEMPLATE",
   "accessScope": "INSTITUTION_PRIVATE",
   "source": {
-    "url": "https://partner.lapluma.io/templates/intake-2026.pdf",
+    "url": "https://partner.foliocliq.example/templates/intake-2026.pdf",
     "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
     "lastVerified": "2026-09-13T00:00:00Z"
   },

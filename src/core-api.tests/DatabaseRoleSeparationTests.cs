@@ -33,31 +33,31 @@ public sealed class DatabaseRoleSeparationTests
         var content = File.ReadAllText(sqlPath);
 
         // Required roles
-        Assert.Contains("lapluma_app_core", content);
-        Assert.Contains("lapluma_app_workflow", content);
-        Assert.Contains("lapluma_library_admin", content);
+        Assert.Contains("foliocliq_app_core", content);
+        Assert.Contains("foliocliq_app_workflow", content);
+        Assert.Contains("foliocliq_library_admin", content);
 
         // Core API role has USAGE and SELECT on library schema
-        Assert.Matches(@"GRANT\s+USAGE\s+ON\s+SCHEMA\s+library\s+TO\s+lapluma_app_core", content);
-        Assert.Matches(@"GRANT\s+SELECT\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+library\s+TO\s+lapluma_app_core", content);
+        Assert.Matches(@"GRANT\s+USAGE\s+ON\s+SCHEMA\s+library\s+TO\s+foliocliq_app_core", content);
+        Assert.Matches(@"GRANT\s+SELECT\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+library\s+TO\s+foliocliq_app_core", content);
 
         // Core API role is explicitly revoked from workflow schema (zero case access)
-        Assert.Matches(@"REVOKE\s+ALL\s+ON\s+SCHEMA\s+workflow\s+FROM\s+lapluma_app_core", content);
-        Assert.Matches(@"REVOKE\s+ALL\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+workflow\s+FROM\s+lapluma_app_core", content);
+        Assert.Matches(@"REVOKE\s+ALL\s+ON\s+SCHEMA\s+workflow\s+FROM\s+foliocliq_app_core", content);
+        Assert.Matches(@"REVOKE\s+ALL\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+workflow\s+FROM\s+foliocliq_app_core", content);
 
         // Workflow API role has CRUD on workflow schema
-        Assert.Matches(@"GRANT\s+USAGE\s+ON\s+SCHEMA\s+workflow\s+TO\s+lapluma_app_workflow", content);
-        Assert.Matches(@"GRANT\s+SELECT,\s*INSERT,\s*UPDATE,\s*DELETE\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+workflow\s+TO\s+lapluma_app_workflow", content);
+        Assert.Matches(@"GRANT\s+USAGE\s+ON\s+SCHEMA\s+workflow\s+TO\s+foliocliq_app_workflow", content);
+        Assert.Matches(@"GRANT\s+SELECT,\s*INSERT,\s*UPDATE,\s*DELETE\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+workflow\s+TO\s+foliocliq_app_workflow", content);
 
         // Workflow API role can read library definitions but cannot mutate blueprints
-        Assert.Matches(@"GRANT\s+USAGE\s+ON\s+SCHEMA\s+library\s+TO\s+lapluma_app_workflow", content);
-        Assert.Matches(@"GRANT\s+SELECT\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+library\s+TO\s+lapluma_app_workflow", content);
-        Assert.Matches(@"REVOKE\s+INSERT,\s*UPDATE,\s*DELETE\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+library\s+FROM\s+lapluma_app_workflow", content);
+        Assert.Matches(@"GRANT\s+USAGE\s+ON\s+SCHEMA\s+library\s+TO\s+foliocliq_app_workflow", content);
+        Assert.Matches(@"GRANT\s+SELECT\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+library\s+TO\s+foliocliq_app_workflow", content);
+        Assert.Matches(@"REVOKE\s+INSERT,\s*UPDATE,\s*DELETE\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+library\s+FROM\s+foliocliq_app_workflow", content);
 
         // Library admin role can publish blueprints but has ZERO access to cases
-        Assert.Matches(@"GRANT\s+SELECT,\s*INSERT,\s*UPDATE\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+library\s+TO\s+lapluma_library_admin", content);
-        Assert.Matches(@"REVOKE\s+ALL\s+ON\s+SCHEMA\s+workflow\s+FROM\s+lapluma_library_admin", content);
-        Assert.Matches(@"REVOKE\s+ALL\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+workflow\s+FROM\s+lapluma_library_admin", content);
+        Assert.Matches(@"GRANT\s+SELECT,\s*INSERT,\s*UPDATE\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+library\s+TO\s+foliocliq_library_admin", content);
+        Assert.Matches(@"REVOKE\s+ALL\s+ON\s+SCHEMA\s+workflow\s+FROM\s+foliocliq_library_admin", content);
+        Assert.Matches(@"REVOKE\s+ALL\s+ON\s+ALL\s+TABLES\s+IN\s+SCHEMA\s+workflow\s+FROM\s+foliocliq_library_admin", content);
     }
 
     [Fact]
@@ -67,7 +67,7 @@ public sealed class DatabaseRoleSeparationTests
         var config = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
-                [CatalogAuthentication.AudienceSetting] = "api://lapluma-workforce-pilot",
+                [CatalogAuthentication.AudienceSetting] = "api://foliocliq-workforce-pilot",
                 [CatalogAuthentication.IssuerSetting] = "https://login.microsoftonline.com/common/v2.0"
             })
             .Build();
@@ -83,7 +83,7 @@ public sealed class DatabaseRoleSeparationTests
         Assert.True(jwtOptions.TokenValidationParameters.ValidateAudience);
         Assert.True(jwtOptions.TokenValidationParameters.ValidateLifetime);
         Assert.True(jwtOptions.TokenValidationParameters.ValidateIssuerSigningKey);
-        Assert.Equal("api://lapluma-workforce-pilot", jwtOptions.TokenValidationParameters.ValidAudience);
+        Assert.Equal("api://foliocliq-workforce-pilot", jwtOptions.TokenValidationParameters.ValidAudience);
         Assert.Equal("https://login.microsoftonline.com/common/v2.0", jwtOptions.TokenValidationParameters.ValidIssuer);
         Assert.True(jwtOptions.TokenValidationParameters.ClockSkew <= TimeSpan.FromSeconds(30),
             "Clock skew must not exceed 30 seconds for bounded freshness");

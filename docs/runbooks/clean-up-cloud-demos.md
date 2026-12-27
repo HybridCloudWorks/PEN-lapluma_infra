@@ -12,7 +12,13 @@ nothing is backed up first.
 ## 1. What it will and won't touch
 
 [`infra/cleanup/targets.json`](../../infra/cleanup/targets.json) is the whole list: the Google Cloud
-projects it may look in, the names it may delete there, and the Azure tag and names it looks for.
+projects it may look in, the names it may delete there, and the Azure tag and names it looks for. It
+has two targets:
+
+- **`foliocliq`**, the default: what this repository builds now.
+- **`lapluma`**: what ran before the rename. Use it with `--target lapluma`, once, as step 8 of
+  [Wipe and Redeploy](wipe-and-redeploy.md) says. Delete the target from the file when *verify* shows
+  everything gone.
 
 | | What happens |
 |---|---|
@@ -58,7 +64,7 @@ the same way.
 Preview ends by printing the exact command, with a phrase that fits only that list:
 
 ```powershell
-python tools/cleanup_cloud.py delete --plan cleanup-plan.json --confirm "DELETE 31 lapluma 1a2b3c4d"
+python tools/cleanup_cloud.py delete --plan cleanup-plan.json --confirm "DELETE 31 foliocliq 1a2b3c4d"
 ```
 
 It lists everything again first. If anything appeared or disappeared since the preview, it stops and

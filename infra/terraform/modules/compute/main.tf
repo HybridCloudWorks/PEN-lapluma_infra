@@ -6,16 +6,16 @@ locals {
 
   # Created and populated outside Terraform (see docs/runbooks/session-tokens-and-saml-identity-providers.md)
   # so key material never enters Terraform state. Apply fails while either secret is missing.
-  session_signing_key_secret_id     = "lp-session-signing-key-${var.environment}"
-  saml_identity_providers_secret_id = "lp-saml-idps-${var.environment}"
+  session_signing_key_secret_id     = "fc-session-signing-key-${var.environment}"
+  saml_identity_providers_secret_id = "fc-saml-idps-${var.environment}"
 }
 
 # Artifact Registry Repository for Service Images
 resource "google_artifact_registry_repository" "services" {
-  repository_id = "lapluma-services-${var.environment}"
+  repository_id = "foliocliq-services-${var.environment}"
   format        = "DOCKER"
   location      = var.region
-  description   = "Container image repository for LaPluma Cloud Run microservices (${var.environment})"
+  description   = "Container image repository for Foliocliq Cloud Run microservices (${var.environment})"
 
   docker_config {
     immutable_tags = var.environment == "pilot" ? true : false
@@ -24,7 +24,7 @@ resource "google_artifact_registry_repository" "services" {
 
 # Core API Service
 resource "google_cloud_run_v2_service" "core_api" {
-  name     = "lp-core-api-${var.environment}"
+  name     = "fc-core-api-${var.environment}"
   location = var.region
   ingress  = "INGRESS_TRAFFIC_ALL"
 
@@ -137,7 +137,7 @@ resource "google_cloud_run_v2_service" "core_api" {
 
 # Workflow API Service
 resource "google_cloud_run_v2_service" "workflow_api" {
-  name     = "lp-wf-api-${var.environment}"
+  name     = "fc-wf-api-${var.environment}"
   location = var.region
   ingress  = "INGRESS_TRAFFIC_ALL"
 
@@ -238,12 +238,12 @@ resource "google_cloud_run_v2_service" "workflow_api" {
 #
 # Pub/Sub push reaches it without opening ingress (INF-28): Cloud Run treats a push subscription in
 # the same project, delivering to the service's default run.app URL, as an internal source. The
-# subscription (modules/messaging) authenticates with an OIDC token for lp-ps-invoker-<env>, the
+# subscription (modules/messaging) authenticates with an OIDC token for fc-ps-invoker-<env>, the
 # only principal granted run.invoker below; Cloud Run checks that token's signature, expiry and
 # audience (the service URL) before the worker sees the request. Nothing on the internet can reach
 # the service, authenticated or not. No VPC access: the worker never reaches the database.
 resource "google_cloud_run_v2_service" "processing_worker" {
-  name     = "lp-proc-worker-${var.environment}"
+  name     = "fc-proc-worker-${var.environment}"
   location = var.region
   ingress  = "INGRESS_TRAFFIC_INTERNAL_ONLY"
 
@@ -350,7 +350,7 @@ resource "google_cloud_run_v2_service_iam_member" "processing_worker_pubsub_invo
 # has, so it is gone.
 # ------------------------------------------------------------------------------
 resource "google_cloud_run_v2_job" "db_migration" {
-  name     = "lp-db-migration-${var.environment}"
+  name     = "fc-db-migration-${var.environment}"
   location = var.region
 
   template {
@@ -393,11 +393,11 @@ resource "google_cloud_run_v2_job" "db_migration" {
         }
         env {
           name  = "POSTGRES_DB_CATALOG"
-          value = "lapluma_catalog"
+          value = "foliocliq_catalog"
         }
         env {
           name  = "POSTGRES_DB_WORKFLOW"
-          value = "lapluma_workflow"
+          value = "foliocliq_workflow"
         }
         env {
           name  = "ENVIRONMENT"

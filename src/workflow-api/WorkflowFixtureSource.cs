@@ -474,7 +474,7 @@ public sealed class WorkflowFixtureSource : IWorkflowSource
         }
 
         var expiresAt = DateTimeOffset.UtcNow.AddMinutes(15);
-        var downloadUrl = new Uri($"https://storage.googleapis.com/lapluma-documents-pilot/packages/pkg-{caseId}.pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Expires=900");
+        var downloadUrl = new Uri($"https://storage.googleapis.com/foliocliq-documents-pilot/packages/pkg-{caseId}.pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Expires=900");
         var grant = new ScopedDownloadGrant(
             $"pkg-{caseId}",
             caseId,
@@ -529,7 +529,7 @@ public sealed class WorkflowFixtureSource : IWorkflowSource
         }
 
         var expiresAt = DateTimeOffset.UtcNow.AddMinutes(15);
-        var downloadUrl = new Uri($"https://storage.googleapis.com/lapluma-documents-pilot/packages/{packageId}.pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Expires=900");
+        var downloadUrl = new Uri($"https://storage.googleapis.com/foliocliq-documents-pilot/packages/{packageId}.pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Expires=900");
         var grant = new ScopedDownloadGrant(
             packageId,
             caseId,

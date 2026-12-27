@@ -1,6 +1,6 @@
 {
   "$schema": "./schemas/catalog-package-compatibility.schema.json",
-  "contractVersion": "lapluma-app-0.2",
+  "contractVersion": "foliocliq-app-0.2",
   "legacyCompatibility": {
     "enabled": true,
     "aliasPolicy": "PRESERVE_STABLE_IDS",

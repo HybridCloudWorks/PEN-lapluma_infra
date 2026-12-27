@@ -100,7 +100,7 @@ param auditImmutabilityDays int = 2555
 var suffix = take(uniqueString(subscription().id, resourceGroup().id, name), 6)
 // Globally scoped names use only a fixed safe stem plus uniqueString output. The reviewed
 // environment name still participates in the suffix without leaking unsafe characters.
-var compactName = 'lapluma'
+var compactName = 'foliocliq'
 
 // GA API versions throughout. A preview version can change shape or be withdrawn between
 // deployments, which turns an unrelated redeploy into a failed one.
@@ -125,7 +125,7 @@ resource sqlServer 'Microsoft.Sql/servers@2023-08-01' = {
 
 resource sqlDatabase 'Microsoft.Sql/servers/databases@2023-08-01' = {
   parent: sqlServer
-  name: 'lapluma'
+  name: 'foliocliq'
   location: location
   tags: tags
   sku: {
@@ -142,7 +142,7 @@ resource sqlDatabase 'Microsoft.Sql/servers/databases@2023-08-01' = {
 }
 
 resource cosmos 'Microsoft.DocumentDB/databaseAccounts@2024-05-15' = {
-  name: 'cosmos-lapluma-${suffix}'
+  name: 'cosmos-foliocliq-${suffix}'
   location: location
   tags: tags
   kind: 'GlobalDocumentDB'

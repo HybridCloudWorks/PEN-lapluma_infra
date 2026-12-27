@@ -158,7 +158,7 @@ public sealed class CatalogRepository : ICatalogSource
             "I-130" or "I-130A" or "I-485" or "I-864" or "N-400" or "I-765" or "I-131" => "USCIS",
             "DS-11" => "U.S. Department of State",
             "FAFSA" => "Federal Student Aid",
-            _ => throw new InvalidOperationException("Form is not in the lapluma-app-0.2 catalog")
+            _ => throw new InvalidOperationException("Form is not in the foliocliq-app-0.2 catalog")
         };
         // The agency publishes I-131 as an XFA document, not an AcroForm; deriving its encoding
         // from the fill capability would misstate an artifact property the package worker keys on.

@@ -155,7 +155,7 @@ jobs:
           ENV: ${{ inputs.environment }}
           TAG: ${{ github.sha }}
         run: |
-          REPO="${REGION}-docker.pkg.dev/${PROJECT_ID}/lapluma-services-${ENV}"
+          REPO="${REGION}-docker.pkg.dev/${PROJECT_ID}/foliocliq-services-${ENV}"
           
           echo "Building Core API image..."
           docker build --tag "${REPO}/core-api:${TAG}" --tag "${REPO}/core-api:latest" src/core-api
@@ -179,13 +179,13 @@ jobs:
           ENV: ${{ inputs.environment }}
           TAG: ${{ github.sha }}
         run: |
-          REPO="${REGION}-docker.pkg.dev/${PROJECT_ID}/lapluma-services-${ENV}"
+          REPO="${REGION}-docker.pkg.dev/${PROJECT_ID}/foliocliq-services-${ENV}"
           
           # --update-env-vars, not --set-env-vars: "set" deletes every variable it does not name,
           # which would strip the Terraform-managed Authentication__* and Saml__* variables and
           # leave both APIs failing closed.
           echo "Deploying Core API to Cloud Run..."
-          gcloud run deploy "lp-core-api-${ENV}" \
+          gcloud run deploy "fc-core-api-${ENV}" \
             --project "${PROJECT_ID}" \
             --image "${REPO}/core-api:${TAG}" \
             --region "${REGION}" \
@@ -196,7 +196,7 @@ jobs:
             --quiet
             
           echo "Deploying Workflow API to Cloud Run..."
-          gcloud run deploy "lp-wf-api-${ENV}" \
+          gcloud run deploy "fc-wf-api-${ENV}" \
             --project "${PROJECT_ID}" \
             --image "${REPO}/workflow-api:${TAG}" \
             --region "${REGION}" \
@@ -207,7 +207,7 @@ jobs:
             --quiet
             
           echo "Deploying Document Processing Worker to Cloud Run..."
-          gcloud run deploy "lp-proc-worker-${ENV}" \
+          gcloud run deploy "fc-proc-worker-${ENV}" \
             --project "${PROJECT_ID}" \
             --image "${REPO}/processing-worker:${TAG}" \
             --region "${REGION}" \

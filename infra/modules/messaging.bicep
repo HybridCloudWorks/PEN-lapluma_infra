@@ -58,7 +58,7 @@ param diagnosticsWorkspaceId string = ''
 var suffix = take(uniqueString(subscription().id, resourceGroup().id, name), 6)
 
 resource serviceBus 'Microsoft.ServiceBus/namespaces@2024-01-01' = {
-  name: 'sb-lapluma-${suffix}'
+  name: 'sb-foliocliq-${suffix}'
   location: location
   tags: tags
   sku: { name: 'Premium', tier: 'Premium', capacity: serviceBusCapacity }

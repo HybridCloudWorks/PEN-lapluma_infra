@@ -62,7 +62,7 @@ public sealed class CaseReviewAndApprovalTests : IClassFixture<AuthenticatedFact
         var response = await client.SendAsync(request);
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         var body = await ReadJson(response);
-        Assert.Equal("urn:lapluma:problem:idempotency-key-required", body.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:idempotency-key-required", body.GetProperty("type").GetString());
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public sealed class CaseReviewAndApprovalTests : IClassFixture<AuthenticatedFact
 
         Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode);
         var body = await ReadJson(response);
-        Assert.Equal("urn:lapluma:problem:review-outcome-invalid", body.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:review-outcome-invalid", body.GetProperty("type").GetString());
     }
 
     [Fact]
@@ -138,7 +138,7 @@ public sealed class CaseReviewAndApprovalTests : IClassFixture<AuthenticatedFact
 
         Assert.Equal(HttpStatusCode.Conflict, staleApproveResp.StatusCode);
         var staleBody = await ReadJson(staleApproveResp);
-        Assert.Equal("urn:lapluma:problem:stale-preview", staleBody.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:stale-preview", staleBody.GetProperty("type").GetString());
 
         // 5. Submit Valid Approval -> 201 Created
         var approveResp = await client.SendAsync(PostWithKey(
@@ -181,7 +181,7 @@ public sealed class CaseReviewAndApprovalTests : IClassFixture<AuthenticatedFact
 
         Assert.Equal(HttpStatusCode.Conflict, invalidPkgResp.StatusCode);
         var invalidPkgBody = await ReadJson(invalidPkgResp);
-        Assert.Equal("urn:lapluma:problem:approval-invalidated", invalidPkgBody.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:approval-invalidated", invalidPkgBody.GetProperty("type").GetString());
 
         // 9. Verify Full Audit History
         var historyResp = await client.GetAsync($"/v1/cases/{caseId}/history");

@@ -6,13 +6,13 @@ locals {
 
 resource "google_api_gateway_api" "api" {
   provider = google-beta
-  api_id   = "lp-gateway-api-${var.environment}"
+  api_id   = "fc-gateway-api-${var.environment}"
 }
 
 resource "google_api_gateway_api_config" "api_cfg" {
   provider             = google-beta
   api                  = google_api_gateway_api.api.api_id
-  api_config_id_prefix = "lp-cfg-${var.environment}-"
+  api_config_id_prefix = "fc-cfg-${var.environment}-"
 
   gateway_config {
     backend_config {
@@ -26,19 +26,19 @@ resource "google_api_gateway_api_config" "api_cfg" {
       contents = base64encode(<<-EOF
 swagger: "2.0"
 info:
-  title: "LaPluma API Gateway (${var.environment})"
-  description: "Unified public ingress for LaPluma Core and Workflow services"
+  title: "Foliocliq API Gateway (${var.environment})"
+  description: "Unified public ingress for Foliocliq Core and Workflow services"
   version: "1.0.0"
 schemes:
   - "https"
 produces:
   - "application/json"
-# Every operation requires a LaPluma session token (an RS256 JWT minted by the core API after a
+# Every operation requires a Foliocliq session token (an RS256 JWT minted by the core API after a
 # verified SAML sign-in) unless it opts out with `security: []`. Only health, readiness, the
 # public signing keys, and the sign-in endpoints a caller uses before holding a token opt out:
 # the three SAML endpoints and the code-for-token exchange at /auth/token.
 securityDefinitions:
-  lapluma_session:
+  foliocliq_session:
     authorizationUrl: ""
     flow: "implicit"
     type: "oauth2"
@@ -46,7 +46,7 @@ securityDefinitions:
     x-google-jwks_uri: "${local.session_token_jwks_uri}"
     x-google-audiences: "${var.session_token_audience}"
 security:
-  - lapluma_session: []
+  - foliocliq_session: []
 paths:
   /.well-known/jwks.json:
     get:
@@ -506,6 +506,6 @@ EOF
 resource "google_api_gateway_gateway" "gw" {
   provider   = google-beta
   api_config = google_api_gateway_api_config.api_cfg.id
-  gateway_id = "lp-gateway-${var.environment}"
+  gateway_id = "fc-gateway-${var.environment}"
   region     = var.region
 }

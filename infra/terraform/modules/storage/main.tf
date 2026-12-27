@@ -1,6 +1,6 @@
 # Official immutable form artifacts bucket
 resource "google_storage_bucket" "artifacts_bucket" {
-  name                        = "lp-artifacts-${var.environment}-${var.project_id}"
+  name                        = "fc-artifacts-${var.environment}-${var.project_id}"
   location                    = var.region
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
@@ -13,7 +13,7 @@ resource "google_storage_bucket" "artifacts_bucket" {
 
 # User-uploaded documents and generated packages (evidence)
 resource "google_storage_bucket" "documents_bucket" {
-  name                        = "lp-documents-${var.environment}-${var.project_id}"
+  name                        = "fc-documents-${var.environment}-${var.project_id}"
   location                    = var.region
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
@@ -50,7 +50,7 @@ resource "google_storage_bucket" "documents_bucket" {
 
 # Scratch bucket for temporary extraction chunks and processing output
 resource "google_storage_bucket" "scratch_bucket" {
-  name                        = "lp-scratch-${var.environment}-${var.project_id}"
+  name                        = "fc-scratch-${var.environment}-${var.project_id}"
   location                    = var.region
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
@@ -99,7 +99,7 @@ resource "google_storage_bucket_iam_member" "processing_worker_scratch_admin" {
 
 # Quarantine / staging bucket for direct-to-storage uploads prior to verification (INT-05 / ADR-019)
 resource "google_storage_bucket" "quarantine_bucket" {
-  name                        = "lp-quarantine-${var.environment}-${var.project_id}"
+  name                        = "fc-quarantine-${var.environment}-${var.project_id}"
   location                    = var.region
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true

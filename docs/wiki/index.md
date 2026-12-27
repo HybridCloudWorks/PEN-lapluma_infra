@@ -10,7 +10,7 @@ The Lean GCP architecture under [ADR-019](GCP-Document-Library-Decision.md) and 
 
 
 Long-form documentation for the `PEN-lapluma_infra` repository: the backend contracts, Azure
-infrastructure as code, and backend services for the Foliocliq `lapluma-app-0.2` supervised pilot.
+infrastructure as code, and backend services for the Foliocliq `foliocliq-app-0.2` supervised pilot.
 
 This wiki is the authoritative destination for architecture, design, policy, procedure, research,
 and knowledge-transfer documentation. Live work state is **not** kept here — see
@@ -46,7 +46,7 @@ See [Documentation Standards](Documentation-Standards.md) for the classification
 ## Current posture
  
  The repository has transitioned from the initial scaffold to a fully tested and verified Lean GCP
- infrastructure and Document Library platform (`lapluma-infra-0.2`) implementing ADR-019.
+ infrastructure and Document Library platform (`foliocliq-infra-0.2`) implementing ADR-019.
  Modular Terraform definitions are in place for `dev`, `staging`, and `pilot` environments in
  `infra/terraform/`. All 49 cross-repository implementation cards across Projects 2, 3, and 4
  are complete and merged to `main`. The next operational milestone is staging environment bring-up

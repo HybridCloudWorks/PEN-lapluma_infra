@@ -22,8 +22,8 @@ RUN apt-get update \
 RUN python -m pip uninstall --yes --disable-pip-version-check msgpack setuptools wheel \
     && python -m pip uninstall --yes --disable-pip-version-check pip
 
-RUN groupadd --system --gid 10001 lapluma \
-    && useradd --system --uid 10001 --gid lapluma --create-home --home-dir /home/lapluma lapluma
+RUN groupadd --system --gid 10001 foliocliq \
+    && useradd --system --uid 10001 --gid foliocliq --create-home --home-dir /home/foliocliq foliocliq
 
 WORKDIR /app
 COPY contracts.py worker.py pdf_mapping_engine.py ./

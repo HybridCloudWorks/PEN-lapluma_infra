@@ -72,7 +72,7 @@ public sealed class UploadSessionRetentionTests
 
         Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode);
         Assert.Equal(
-            "urn:lapluma:problem:upload-session-expired",
+            "urn:foliocliq:problem:upload-session-expired",
             (await ReadJson(response)).GetProperty("type").GetString());
     }
 

@@ -159,7 +159,7 @@ class CleanupTestCase(unittest.TestCase):
         return code, out.getvalue()
 
     def preview(self, *arguments: str) -> tuple[int, str]:
-        return self.run_tool("preview", "--project", STAGING, "--plan", str(self.plan), *arguments)
+        return self.run_tool("preview", "--target", "lapluma", "--project", STAGING, "--plan", str(self.plan), *arguments)
 
     def phrase(self, output: str) -> str:
         found = re.search(r'--confirm "([^"]+)"', output)
@@ -181,9 +181,34 @@ class PreviewTests(CleanupTestCase):
         self.assertIn("nothing was changed", output)
 
     def test_no_command_means_preview(self) -> None:
-        self.run_tool("--project", STAGING, "--plan", str(self.plan))
+        self.run_tool("--target", "lapluma", "--project", STAGING, "--plan", str(self.plan))
         self.assertEqual(self.fake.changes, [])
         self.assertTrue(self.plan.exists())
+
+    def test_the_default_target_is_the_current_name_and_leaves_the_old_projects_alone(self) -> None:
+        self.run_tool("preview", "--plan", str(self.plan))
+        asked = {command[3] for command in self.fake.commands if command[1:3] == ["projects", "describe"]}
+        self.assertEqual(asked, {"foliocliq-dev", "foliocliq-staging", "foliocliq-pilot"})
+
+    def test_every_name_the_terraform_makes_is_one_the_tool_would_delete(self) -> None:
+        """A resource renamed or added in Terraform without telling the cleanup tool fails here."""
+        target = load_target("foliocliq")["gcp"]
+        patterns = target["resourceNames"] + target["deployIdentityNames"]
+        attribute = re.compile(r'^\s*(?:name|account_id|repository_id|secret_id|api_id|gateway_id|workload_identity_pool_id)\s*=\s*"([^"]+)"', re.M)
+        block = re.compile(r'^resource "(google_[a-z0-9_]+)" "[^"]+" \{\n(.*?)^\}', re.M | re.S)
+        # Inside something else that goes with them.
+        nested = {"google_sql_database", "google_sql_user", "google_iam_workload_identity_pool_provider"}
+        checked = 0
+        for path in (cleanup_cloud.ROOT / "infra" / "terraform").rglob("*.tf"):
+            for kind, body in block.findall(path.read_text(encoding="utf-8")):
+                if kind in nested:
+                    continue
+                # Only the resource's own attributes, not those of blocks inside it.
+                own = "\n".join(line for line in body.splitlines() if re.match(r"^  \S", line))
+                for name in attribute.findall(own):
+                    checked += 1
+                    self.assertTrue(cleanup_cloud.matches(patterns, name.replace("${var.environment}", "staging")), f"{path.name}: {kind} {name}")
+        self.assertGreater(checked, 20)
 
     def test_lists_every_kind_the_terraform_makes(self) -> None:
         self.preview()
@@ -230,7 +255,7 @@ class PreviewTests(CleanupTestCase):
         self.assertIn("gcloud auth login", output)
 
     def test_unreadable_places_are_not_called_empty(self) -> None:
-        code, output = self.run_tool("preview", "--project", "lapluma-dev-gcp", "--plan", str(self.plan))
+        code, output = self.run_tool("preview", "--target", "lapluma", "--project", "lapluma-dev-gcp", "--plan", str(self.plan))
         self.assertEqual(code, 3)
         self.assertIn("may be incomplete", output)
 
@@ -340,7 +365,7 @@ class DeleteTests(CleanupTestCase):
 
 class AzureTests(CleanupTestCase):
     def azure(self) -> tuple[int, str]:
-        return self.run_tool("preview", "--no-gcp", "--azure-subscription", SUBSCRIPTION, "--plan", str(self.plan))
+        return self.run_tool("preview", "--target", "lapluma", "--no-gcp", "--azure-subscription", SUBSCRIPTION, "--plan", str(self.plan))
 
     def test_only_groups_with_both_tag_and_name(self) -> None:
         _, output = self.azure()
