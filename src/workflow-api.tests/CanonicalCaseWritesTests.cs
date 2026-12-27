@@ -3,7 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Xunit;
 
-namespace LaPluma.WorkflowApi.Tests;
+namespace Foliocliq.WorkflowApi.Tests;
 
 public sealed class CanonicalCaseWritesTests : IClassFixture<AuthenticatedFactory>
 {

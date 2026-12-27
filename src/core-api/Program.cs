@@ -1,6 +1,6 @@
 using System.Globalization;
-using LaPluma.CoreApi;
-using LaPluma.CoreApi.Auth;
+using Foliocliq.CoreApi;
+using Foliocliq.CoreApi.Auth;
 
 var builder = WebApplication.CreateBuilder(args);
 

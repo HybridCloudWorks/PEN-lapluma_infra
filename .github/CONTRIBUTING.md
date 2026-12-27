@@ -2,7 +2,7 @@
 
 ## Where work is tracked
 
-Pick up work from the private LaPluma project boards — the authoritative backlog (formerly `TODO.md`). Anything
+Pick up work from the private Foliocliq project boards — the authoritative backlog (formerly `TODO.md`). Anything
 needing a human decision, approval, credential, or access grant is in [`REVIEW.md`](../REVIEW.md)
 instead, referenced by ID (`R-nn`) where it gates an item. Completed work is recorded in
 [`CHANGELOG.md`](../CHANGELOG.md); a completed board item is closed rather than left open.
@@ -20,7 +20,7 @@ python tools/validate_foundation.py
 python -m unittest discover -s tools -p 'test_*.py'
 python -m unittest discover -s src/document-processing -p 'test_*.py'
 python -m unittest discover -s src/functions -p 'test_*.py'
-dotnet test src/core-api.tests/LaPluma.CoreApi.Tests.csproj
+dotnet test src/core-api.tests/Foliocliq.CoreApi.Tests.csproj
 az bicep build --file infra/main.bicep
 ```
 

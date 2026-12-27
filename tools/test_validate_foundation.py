@@ -298,7 +298,7 @@ class CatalogInvariantTests(ValidatorMutationHarness):
         # harmless-looking one — has to arrive as a deliberate adoption that updates the pin.
         tree = self.copy_tree()
         contract = tree / "contracts/openapi/workforce-workflow.yaml"
-        self.rewrite(contract, "title: LaPluma Workflow API", "title: LaPluma Workflow API v2")
+        self.rewrite(contract, "title: Foliocliq Workflow API", "title: Foliocliq Workflow API v2")
         result = self.run_validator(tree)
         self.assertEqual(result.returncode, 1, result.stdout)
         self.assertIn("adopted contract revision", result.stderr)

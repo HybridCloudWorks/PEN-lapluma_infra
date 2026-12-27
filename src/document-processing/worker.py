@@ -213,7 +213,7 @@ class HealthHandler(BaseHTTPRequestHandler):
                 "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "verification": verification,
                 "preparer": {
-                    "organizationName": "LaPluma Legal Clinic",
+                    "organizationName": "Foliocliq Legal Clinic",
                     "verificationStatus": "VERIFIED",
                     "verificationType": "ACCREDITED_REPRESENTATIVE",
                 },

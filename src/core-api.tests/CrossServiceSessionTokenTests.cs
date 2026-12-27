@@ -8,11 +8,11 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
-using WorkflowAuthentication = workflowapi::LaPluma.WorkflowApi.WorkflowAuthentication;
+using WorkflowAuthentication = workflowapi::Foliocliq.WorkflowApi.WorkflowAuthentication;
 using WorkflowProgram = workflowapi::Program;
-using WorkflowSourceRegistration = workflowapi::LaPluma.WorkflowApi.WorkflowSourceRegistration;
+using WorkflowSourceRegistration = workflowapi::Foliocliq.WorkflowApi.WorkflowSourceRegistration;
 
-namespace LaPluma.CoreApi.Tests;
+namespace Foliocliq.CoreApi.Tests;
 
 /// <summary>
 /// The whole chain without the gateway: a signed assertion goes to the core API, the session

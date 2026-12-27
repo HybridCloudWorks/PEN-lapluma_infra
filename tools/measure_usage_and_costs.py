@@ -223,7 +223,7 @@ def calculate_growth_projection(
 
 
 def main() -> int:
-    print("=== LaPluma GCP Pilot Usage & Cost Verification (INF-19) ===")
+    print("=== Foliocliq GCP Pilot Usage & Cost Verification (INF-19) ===")
     pilot = calculate_pilot_monthly_cost()
     print(f"Pilot Monthly Total: ${pilot['total_monthly_usd']} / ${pilot['budget_cap_usd']} cap")
     print(f"Headroom: ${pilot['headroom_usd']} (Under budget: {pilot['is_within_budget']})")

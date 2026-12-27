@@ -1,11 +1,11 @@
 using System.IO.Compression;
 using System.Text;
 using System.Xml;
-using LaPluma.CoreApi.Auth;
+using Foliocliq.CoreApi.Auth;
 using Microsoft.AspNetCore.WebUtilities;
 using Xunit;
 
-namespace LaPluma.CoreApi.Tests;
+namespace Foliocliq.CoreApi.Tests;
 
 /// <summary>
 /// The sign-in redirect follows the SAML HTTP-Redirect binding: SAMLRequest is the AuthnRequest,

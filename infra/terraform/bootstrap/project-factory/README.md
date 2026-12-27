@@ -1,6 +1,6 @@
-# LaPluma Unified Project Factory & OIDC Bootstrap
+# Foliocliq Unified Project Factory & OIDC Bootstrap
 
-This module provisions a completely isolated Google Cloud Platform (GCP) project for LaPluma according to Google Cloud Well-Architected Framework and HashiCorp Project Factory best practices.
+This module provisions a completely isolated Google Cloud Platform (GCP) project for Foliocliq according to Google Cloud Well-Architected Framework and HashiCorp Project Factory best practices.
 
 ## What it Provisions in One Step
 

@@ -4,5 +4,5 @@
 # path level, so nothing inside an excluded directory (obj/'s generated .cs included) comes back.
 # A new source directory must be re-included here deliberately; that friction is the feature.
 *
-!LaPluma.WorkflowApi.csproj
+!Foliocliq.WorkflowApi.csproj
 !*.cs

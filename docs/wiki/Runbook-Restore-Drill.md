@@ -117,7 +117,7 @@ ADR 0003's central invariant no longer holds.
 ## Record
 
 Per drill: date, environment, operator role, which stores were restored, the wall-clock time for
-each, what was verified, what failed, and what was corrected. File failures as items on the private LaPluma project boards.
+each, what was verified, what failed, and what was corrected. File failures as items on the private Foliocliq project boards.
 
 The time figures are the point. Recovery expectations agreed without a measured restore time are
 guesses, and this drill is how they stop being guesses.

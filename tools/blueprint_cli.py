@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""LaPluma Document Blueprint Onboarding and Validation CLI (INF-17).
+"""Foliocliq Document Blueprint Onboarding and Validation CLI (INF-17).
 
 Provides declarative initialization, schema and synthetic fixture validation,
-and immutable packaging for versioned LaPluma Document Blueprints.
+and immutable packaging for versioned Foliocliq Document Blueprints.
 
 Zero third-party dependencies required (standard-library only), with optional
 jsonschema acceleration if installed.
@@ -52,7 +52,7 @@ class BlueprintValidationError(Exception):
 
 
 class BlueprintValidator:
-    """Deterministic, dependency-free validator for LaPluma Document Blueprints."""
+    """Deterministic, dependency-free validator for Foliocliq Document Blueprints."""
 
     def __init__(self, schema_path: Path | None = None) -> None:
         self.schema_path = schema_path or DEFAULT_SCHEMA_PATH
@@ -841,7 +841,7 @@ def cmd_rollback(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="LaPluma Document Blueprint Onboarding, Validation and Publication CLI (INF-17, INF-04)",
+        description="Foliocliq Document Blueprint Onboarding, Validation and Publication CLI (INF-17, INF-04)",
         prog="blueprint_cli.py"
     )
     subparsers = parser.add_subparsers(dest="command", required=True)

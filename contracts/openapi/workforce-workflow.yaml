@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: LaPluma Workflow API
+  title: Foliocliq Workflow API
   version: 0.2.0
   description: >-
     Tenant, case, assignment, and person scope are derived from the authenticated

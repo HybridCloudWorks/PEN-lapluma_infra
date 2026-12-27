@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace LaPluma.CoreApi.Tests;
+namespace Foliocliq.CoreApi.Tests;
 
 public sealed class BlueprintPublicationLifecycleTests
 {

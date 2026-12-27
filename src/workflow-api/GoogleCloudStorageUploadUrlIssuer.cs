@@ -1,6 +1,6 @@
 using Google.Cloud.Storage.V1;
 
-namespace LaPluma.WorkflowApi;
+namespace Foliocliq.WorkflowApi;
 
 /// <summary>
 /// Mints a Google Cloud Storage V4 signed URL against the private staging/quarantine bucket.

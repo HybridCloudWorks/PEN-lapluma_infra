@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LaPluma Automated Database Migration Runner & Schema Ledger (P1).
+"""Foliocliq Automated Database Migration Runner & Schema Ledger (P1).
 
 Provides deterministic discovery, checksum validation, bundling, and execution
 planning for PostgreSQL 16 migrations under `infra/sql/`.
@@ -147,7 +147,7 @@ class MigrationRunner:
         migrations = self.discover_migrations()
         lines: list[str] = [
             "-- =============================================================================",
-            "-- LaPluma Master Database Initialization & Migration Bundle",
+            "-- Foliocliq Master Database Initialization & Migration Bundle",
             "-- Target Engine:  PostgreSQL 16 (Cloud SQL)",
             f"-- Total Scripts:  {len(migrations)}",
             "-- =============================================================================",
@@ -288,7 +288,7 @@ def cmd_ddl(_args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="LaPluma PostgreSQL Migration Runner & Schema Ledger (P1)",
+        description="Foliocliq PostgreSQL Migration Runner & Schema Ledger (P1)",
         prog="migrate_db.py",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)

@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "LaPluma Catalog API",
+    "title": "Foliocliq Catalog API",
     "version": "0.2.0",
     "description": "Non-personalized form catalog and immutable edition-schema contract. Catalog operations accept no person, folder, case, document, eligibility, or free-text facts."
   },

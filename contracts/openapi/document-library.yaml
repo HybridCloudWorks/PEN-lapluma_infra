@@ -1,9 +1,9 @@
 openapi: 3.1.0
 info:
-  title: LaPluma Document Library API
+  title: Foliocliq Document Library API
   version: 0.2.0
   description: >-
-    Authoritative OpenAPI 3.1 contract for the LaPluma Document Library,
+    Authoritative OpenAPI 3.1 contract for the Foliocliq Document Library,
     Collections, immutable Blueprints, publication lifecycle, and legacy package
     compatibility mappings (INT-01, INT-14).
 servers: [{url: "https://api.example.invalid/v1"}]

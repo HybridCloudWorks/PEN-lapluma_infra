@@ -1,8 +1,8 @@
 ---
-title: "LaPluma infrastructure wiki"
+title: "Foliocliq infrastructure wiki"
 ---
 
-# LaPluma infrastructure wiki
+# Foliocliq infrastructure wiki
 
 [Approved GCP target and Document Library](GCP-Document-Library-Decision.md) · [Cost model](GCP-Cost-Model.md) · [Board handoff](GCP-Board-Handoff.md) · [Environment Matrix](https://github.com/HybridCloudWorks/PEN-lapluma_infra/blob/main/docs/planning/gcp-environment-matrix.md)
 
@@ -10,7 +10,7 @@ The Lean GCP architecture under [ADR-019](GCP-Document-Library-Decision.md) and 
 
 
 Long-form documentation for the `PEN-lapluma_infra` repository: the backend contracts, Azure
-infrastructure as code, and backend services for the LaPluma `lapluma-app-0.2` supervised pilot.
+infrastructure as code, and backend services for the Foliocliq `lapluma-app-0.2` supervised pilot.
 
 This wiki is the authoritative destination for architecture, design, policy, procedure, research,
 and knowledge-transfer documentation. Live work state is **not** kept here — see
@@ -38,7 +38,7 @@ and knowledge-transfer documentation. Live work state is **not** kept here — s
 | Repository purpose, install, configuration overview, navigation | `README.md` in the repository root |
 | Completed work | `CHANGELOG.md` in the repository root |
 | Blockers that only a human decision, approval, or access grant can clear | `REVIEW.md` in the repository root |
-| Actionable engineering work | The private LaPluma project boards (formerly `TODO.md`) |
+| Actionable engineering work | The private Foliocliq project boards (formerly `TODO.md`) |
 | Everything else | This wiki |
 
 See [Documentation Standards](Documentation-Standards.md) for the classification rules.

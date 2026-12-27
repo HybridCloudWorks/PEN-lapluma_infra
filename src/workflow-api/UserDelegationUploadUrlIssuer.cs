@@ -2,7 +2,7 @@ using Azure.Identity;
 using Azure.Storage.Blobs;
 using Azure.Storage.Sas;
 
-namespace LaPluma.WorkflowApi;
+namespace Foliocliq.WorkflowApi;
 
 /// <summary>
 /// Mints a user-delegation SAS against the quarantine account. Shared-key access is disabled on

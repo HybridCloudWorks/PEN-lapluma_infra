@@ -1,6 +1,6 @@
 # Runbook: Session Tokens and SAML Identity Providers
 
-How the LaPluma APIs authenticate callers, what each environment must be configured with, how to
+How the Foliocliq APIs authenticate callers, what each environment must be configured with, how to
 provision the signing key and identity-provider certificates in Secret Manager, and the order in
 which to bring an environment back online after the authentication fix (INF-21 to INF-24).
 
@@ -179,7 +179,7 @@ Use a different key in every environment.
 
 ### 3.2 SAML identity providers
 
-Register LaPluma with each institution's IdP first. The service-provider values are:
+Register Foliocliq with each institution's IdP first. The service-provider values are:
 
 | Field | Value |
 |-------|-------|

@@ -2,7 +2,7 @@
 <#
 .SYNOPSIS
     One-time, owner-run setup of the identity .github/workflows/deploy-gcp.yml deploys with, for one
-    LaPluma environment. Run it with -WhatIf first.
+    Foliocliq environment. Run it with -WhatIf first.
 
 .DESCRIPTION
     Every step reads the live state first and changes only what differs, so a rerun changes nothing
@@ -263,7 +263,7 @@ function Test-ProviderMapping($Live) {
 # =============================================================================================
 $exitCode = 0
 try {
-    Write-Host ("LaPluma deploy identity | environment {0} | project {1} | region {2} | {3}" -f $Environment, $ProjectId, $Region, $(if ($IsWhatIf) { 'WHATIF: no changes' } else { 'LIVE' })) -ForegroundColor White
+    Write-Host ("Foliocliq deploy identity | environment {0} | project {1} | region {2} | {3}" -f $Environment, $ProjectId, $Region, $(if ($IsWhatIf) { 'WHATIF: no changes' } else { 'LIVE' })) -ForegroundColor White
 
     # --- Preflight ------------------------------------------------------------------------
     Write-Section 'Preflight'

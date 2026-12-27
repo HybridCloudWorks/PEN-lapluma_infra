@@ -5,7 +5,7 @@
 
 Items on this page cannot be resolved by an engineer without external input: a decision, an
 approval, a credential, or an access grant. Anything an engineer can solve independently belongs on
-the private LaPluma project boards. "Backlog item" numbers below (for example **5.8**) are the
+the private Foliocliq project boards. "Backlog item" numbers below (for example **5.8**) are the
 former `TODO.md` item numbers.
 
 Every item states the problem, why it blocks progress, the required owner, the required action, the
@@ -1043,7 +1043,7 @@ scopes Entra app registrations and audiences). The new `src/workflow-api` theref
 **Entra JWTs**, fail-closed, exactly as the Core API does — a deliberate, recorded divergence from
 the contract's declared scheme, not an implementation of it.
 
-*Update, 2026-10-16:* both services now validate a LaPluma session JWT that the core API mints after
+*Update, 2026-10-16:* both services now validate a Foliocliq session JWT that the core API mints after
 a verified SAML sign-in (INF-21 to INF-24) instead of an Entra JWT; to the client it is still an
 opaque bearer. The passkey-first applicant session, App Attest, and server-side revocation this
 item describes remain undecided.
@@ -1118,7 +1118,7 @@ latent truncation bug that arrives the moment anyone implements the paging the c
 describes.
 
 **References.** `contracts/openapi/workforce-workflow.yaml` (`listClients`, `cursor`), app
-repository `LaPlumaWorkforceApp.swift` (the `cursor: nil` call site),
+repository `FoliocliqWorkforceApp.swift` (the `cursor: nil` call site),
 `ApertureAPIClient.clientDirectory`, `src/workflow-api/WorkflowFixtureSource.cs`, **R-19**
 (the cross-repository pin any coordinated contract change depends on), backlog item **5.8**.
 

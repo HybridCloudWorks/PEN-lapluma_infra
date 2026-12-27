@@ -339,7 +339,7 @@ def validate_priority_and_modes() -> Failures:
 # divergence; adopting a newer revision is a deliberate act that updates this constant in the same
 # change. The cross-repository pin (the app ledger's LAPLUMA_CONTRACT_REVISION) is still format
 # agreed only — see R-19.
-WORKFORCE_WORKFLOW_SHA256 = "74ce07615203014ee01de5a75a4a77fdfd70b9eca8b0196d2ea3127524b90ca4"
+WORKFORCE_WORKFLOW_SHA256 = "4048d41adc308c3d654815d9947f36c6a1ba419497cb757af12268bf04e526eb"
 
 
 def validate_workflow_contract() -> Failures:
@@ -388,14 +388,14 @@ def validate_workflow_contract() -> Failures:
         require("Idempotency-Key" in text, f"{name} must require the Idempotency-Key header")
         require("version: 0.2.0" in text, f"{name} version drifted from 0.2.0")
 
-    require("title: LaPluma Workflow API" in mirror_text, "workflow mirror title drifted")
+    require("title: Foliocliq Workflow API" in mirror_text, "workflow mirror title drifted")
     require(
         mirror_text.count("security: []") == 2,
         "the workflow mirror must carry exactly two anonymous operations "
         "(the relay challenge and unlock)",
     )
     require(
-        "title: LaPluma Documents Upload API" in authored_text,
+        "title: Foliocliq Documents Upload API" in authored_text,
         "upload contract title drifted",
     )
     require(
@@ -403,7 +403,7 @@ def validate_workflow_contract() -> Failures:
         "the upload contract must not declare anonymous operations",
     )
     require(
-        "title: LaPluma Document Library API" in library_text,
+        "title: Foliocliq Document Library API" in library_text,
         "document library contract title drifted",
     )
     require(
@@ -1281,7 +1281,7 @@ def validate_gcp_environments() -> Failures:
 
 
 def validate_institution_onboarding() -> Failures:
-    """Validate INT-13 repeatable LaPluma-managed institution onboarding tooling and runbook."""
+    """Validate INT-13 repeatable Foliocliq-managed institution onboarding tooling and runbook."""
     failures = Failures()
     require = failures.require
 

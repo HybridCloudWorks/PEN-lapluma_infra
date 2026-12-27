@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using System.Text.Json;
 
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 /// <summary>
 /// High-performance, memory-backed and database-aligned implementation of ILibraryAccessService.

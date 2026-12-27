@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 [JsonConverter(typeof(JsonStringEnumConverter<PreparationMode>))]
 public enum PreparationMode

@@ -88,7 +88,7 @@ be `false`, the `@allowed` list must reject a `true` override, and the parameter
 
 Unlocking provisioning is a reviewed code change, not a parameter change, and it may not be proposed
 until the missing private connectivity, workload hosts, RBAC, encryption bindings, diagnostics, and
-lifecycle controls are implemented. That work is tracked on the private LaPluma project boards; the approvals that must
+lifecycle controls are implemented. That work is tracked on the private Foliocliq project boards; the approvals that must
 precede it are tracked in `REVIEW.md`.
 
 ## Release path

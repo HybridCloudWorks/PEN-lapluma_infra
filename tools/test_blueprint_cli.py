@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Contract and unit tests for the LaPluma Blueprint CLI and schema validator (INF-17)."""
+"""Contract and unit tests for the Foliocliq Blueprint CLI and schema validator (INF-17)."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 using Microsoft.Data.SqlClient;
 
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 /// <summary>
 /// Chooses which catalog the service serves.

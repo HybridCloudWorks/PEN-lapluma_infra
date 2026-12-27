@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PostgreSQL 16 Schema Migration Runner for LaPluma (ADR-019).
+"""PostgreSQL 16 Schema Migration Runner for Foliocliq (ADR-019).
 
 Applies catalog and workflow schema migrations against PostgreSQL 16 databases
 (Cloud SQL / Cloud Run Migration Job).
@@ -26,7 +26,7 @@ def validate_sql_file(path: pathlib.Path) -> str:
 
 
 def run_migrations(dry_run: bool = True) -> int:
-    print("=== LaPluma PostgreSQL 16 Schema Migration Runner (ADR-019) ===")
+    print("=== Foliocliq PostgreSQL 16 Schema Migration Runner (ADR-019) ===")
     
     print(f"\n[1/2] Loading catalog migration: {CATALOG_MIGRATION.name}")
     catalog_sql = validate_sql_file(CATALOG_MIGRATION)

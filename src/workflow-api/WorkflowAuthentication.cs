@@ -3,7 +3,7 @@ using Microsoft.IdentityModel.Protocols;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.IdentityModel.Tokens;
 
-namespace LaPluma.WorkflowApi;
+namespace Foliocliq.WorkflowApi;
 
 /// <summary>
 /// Authentication and authorization for the workflow surface.
@@ -25,7 +25,7 @@ public static class WorkflowAuthentication
     public const string JwksUriSetting = "Authentication:JwksUri";
 
     /// <summary>The named HTTP client the signing keys are fetched with.</summary>
-    public const string JwksHttpClientName = "LaPluma.SessionTokenKeys";
+    public const string JwksHttpClientName = "Foliocliq.SessionTokenKeys";
 
     public static IServiceCollection AddWorkflowAuthentication(
         this IServiceCollection services, IConfiguration configuration)
@@ -127,7 +127,7 @@ public static class WorkflowAuthentication
     }
 }
 
-/// <summary>Validation shared by every route that accepts a LaPluma session token.</summary>
+/// <summary>Validation shared by every route that accepts a Foliocliq session token.</summary>
 public static class SessionTokenValidation
 {
     /// <summary>

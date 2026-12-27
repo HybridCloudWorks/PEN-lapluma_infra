@@ -564,7 +564,7 @@ If an engineer can resolve it without human input, it does not belong in REVIEW.
 
 ### Project boards (formerly TODO.md)
 
-All actionable engineering work, tracked on the private LaPluma project boards.
+All actionable engineering work, tracked on the private Foliocliq project boards.
 
 Examples:
 
@@ -1216,7 +1216,7 @@ Human-resolvable blockers only.
 
 **Project boards (formerly TODO.md)**
 
-All actionable engineering work, tracked on the private LaPluma project boards.
+All actionable engineering work, tracked on the private Foliocliq project boards.
 
 **CHECKLIST.md**
 

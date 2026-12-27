@@ -1,4 +1,4 @@
-namespace LaPluma.WorkflowApi;
+namespace Foliocliq.WorkflowApi;
 
 /// <summary>Configuration keys for the upload path. Set by compute.bicep, never hard-coded.</summary>
 public static class UploadConfiguration

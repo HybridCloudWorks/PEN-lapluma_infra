@@ -1,4 +1,4 @@
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 /// <summary>
 /// Where the catalog comes from.

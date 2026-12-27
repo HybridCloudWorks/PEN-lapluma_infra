@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "DocumentBlueprint",
-  "description": "Declarative schema for versioned LaPluma Document Blueprints (INF-17)",
+  "description": "Declarative schema for versioned Foliocliq Document Blueprints (INF-17)",
   "type": "object",
   "required": [
     "namespace",

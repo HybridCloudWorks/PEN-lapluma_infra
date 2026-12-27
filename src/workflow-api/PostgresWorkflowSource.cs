@@ -6,7 +6,7 @@ using System.Text.Json;
 using Npgsql;
 using NpgsqlTypes;
 
-namespace LaPluma.WorkflowApi;
+namespace Foliocliq.WorkflowApi;
 
 /// <summary>
 /// PostgreSQL 16 implementation of IWorkflowSource (INF-10).
@@ -730,7 +730,7 @@ public sealed class PostgresWorkflowSource(NpgsqlDataSource dataSource) : IWorkf
         var pkg = new GeneratedPackage(
             $"pkg-{caseId}", caseId, DateTimeOffset.UtcNow,
             new VerificationReport(true, 12, 0),
-            new PreparerAttribution("LaPluma Legal Clinic", "VERIFIED", "ACCREDITED_REPRESENTATIVE"),
+            new PreparerAttribution("Foliocliq Legal Clinic", "VERIFIED", "ACCREDITED_REPRESENTATIVE"),
             [new PDFOutput($"out-{caseId}-1", "FILLED_FORM", "ACROFORM_FILLED", "I-130", new DateTimeOffset(2026, 8, 2, 0, 0, 0, TimeSpan.Zero), 12, 1)],
             new FilingChecklist(53500, "USCIS Phoenix Lockbox", [new SignaturePoint("I-130", "Part 8. Petitioner's Signature")], "8 CFR 204.1(a)(1)"),
             grant,

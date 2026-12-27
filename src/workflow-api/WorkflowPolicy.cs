@@ -1,4 +1,4 @@
-namespace LaPluma.WorkflowApi;
+namespace Foliocliq.WorkflowApi;
 
 /// <summary>
 /// Domain workflow policies governing separation of duties and lifecycle state transitions.

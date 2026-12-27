@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Live E2E Integration Test for LaPluma API Gateway & Microservices.
+Live E2E Integration Test for Foliocliq API Gateway & Microservices.
 
 Executes real HTTP traffic through the Google API Gateway edge to:
 1. GET /v1/library/blueprints (Core API via Gateway)

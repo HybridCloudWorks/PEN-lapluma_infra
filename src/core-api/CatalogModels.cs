@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 public sealed record HealthResponse(string Status, string Service, string Version);
 

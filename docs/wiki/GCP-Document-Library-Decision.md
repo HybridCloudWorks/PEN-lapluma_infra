@@ -67,7 +67,7 @@ Publication is draft → validation → independent review → publication, with
 withdrawal and rollback. Existing cases pin both Blueprint and Collection revisions. Updates and
 edition drift never silently rewrite in-progress work or preserve invalid approvals.
 
-LaPluma staff initially use a repeatable CLI/CI onboarding template capturing all definition,
+Foliocliq staff initially use a repeatable CLI/CI onboarding template capturing all definition,
 access, workflow, test and publication inputs. Customer self-service publishing and a new
 administration frontend are outside the first release. Supported definitions and Collections must
 be addable without application code changes or deployment of a new service.
@@ -102,7 +102,7 @@ not a verbatim substitute. The board snapshot retains that reference and its lim
 
 ## Execution and planning records
 
-- Infrastructure, app and integration boards: tracked on the private LaPluma project boards
+- Infrastructure, app and integration boards: tracked on the private Foliocliq project boards
 - [Pilot/growth cost model](GCP-Cost-Model.md), including processing and additional environments
 - [Dated board handoff](GCP-Board-Handoff.md) and [verified baseline snapshot](planning/gcp-board-verification.json)
 

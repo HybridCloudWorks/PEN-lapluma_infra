@@ -1,4 +1,4 @@
-namespace LaPluma.WorkflowApi;
+namespace Foliocliq.WorkflowApi;
 
 // Wire names follow the Swift models in the app repository's ApertureDomain package
 // (WorkflowModels.swift, CaseAggregate.swift, ProgressCounters.swift): ASP.NET's camel-case policy

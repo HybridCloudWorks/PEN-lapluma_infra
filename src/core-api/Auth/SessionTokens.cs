@@ -5,10 +5,10 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 
-namespace LaPluma.CoreApi.Auth;
+namespace Foliocliq.CoreApi.Auth;
 
 /// <summary>
-/// The RSA key the core API signs LaPluma session tokens with.
+/// The RSA key the core API signs Foliocliq session tokens with.
 ///
 /// The private key arrives through configuration — Secret Manager in a deployment, injected as
 /// <c>SessionTokens__SigningKeyPem</c> — and never leaves this process. Only the public half is
@@ -157,7 +157,7 @@ public sealed record SessionIdentity(string Subject, string Email, string Tenant
 }
 
 /// <summary>
-/// Mints the LaPluma session token that <c>POST /auth/token</c> returns for a redeemed sign-in
+/// Mints the Foliocliq session token that <c>POST /auth/token</c> returns for a redeemed sign-in
 /// code: an RS256 JWT with the configured issuer and audience, a one-hour lifetime, and the
 /// caller's tenant, email, and roles. Both APIs validate it with the standard JWT bearer handler.
 /// </summary>
@@ -217,7 +217,7 @@ public sealed class SessionTokenIssuer(SessionTokenKeys keys, IConfiguration con
     }
 }
 
-/// <summary>Validation shared by every route that accepts a LaPluma session token.</summary>
+/// <summary>Validation shared by every route that accepts a Foliocliq session token.</summary>
 public static class SessionTokenValidation
 {
     /// <summary>

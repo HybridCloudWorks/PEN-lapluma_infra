@@ -1,4 +1,4 @@
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 // The in-memory fixture. It is no longer what production serves — SqlCatalogSource is — but it
 // remains the contract tests' catalog, and tools/validate_foundation.py reads this file as text for

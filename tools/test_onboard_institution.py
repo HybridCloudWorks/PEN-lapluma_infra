@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit and contract tests for LaPluma Institution Onboarding CLI (INT-13)."""
+"""Unit and contract tests for Foliocliq Institution Onboarding CLI (INT-13)."""
 
 from __future__ import annotations
 

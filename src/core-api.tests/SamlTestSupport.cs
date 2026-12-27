@@ -4,9 +4,9 @@ using System.Security.Cryptography.Xml;
 using System.Text;
 using System.Text.Json;
 using System.Xml;
-using LaPluma.CoreApi.Auth;
+using Foliocliq.CoreApi.Auth;
 
-namespace LaPluma.CoreApi.Tests;
+namespace Foliocliq.CoreApi.Tests;
 
 /// <summary>What a test wants an assertion to say. Every default describes a valid sign-in.</summary>
 internal sealed record AssertionSpec
@@ -52,7 +52,7 @@ internal sealed class TestIdentityProvider : IDisposable
     {
         Key = RSA.Create(2048);
         var request = new CertificateRequest(
-            "CN=LaPluma test identity provider", Key, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+            "CN=Foliocliq test identity provider", Key, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
         Certificate = request.CreateSelfSigned(DateTimeOffset.UtcNow.AddDays(-1), DateTimeOffset.UtcNow.AddYears(1));
     }
 

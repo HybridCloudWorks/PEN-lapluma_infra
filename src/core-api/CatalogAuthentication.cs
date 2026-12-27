@@ -1,13 +1,13 @@
-using LaPluma.CoreApi.Auth;
+using Foliocliq.CoreApi.Auth;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 /// <summary>
 /// Authentication and authorization for the catalog surface.
 ///
-/// The only credential this service accepts is a LaPluma session token: an RS256 JWT it minted
+/// The only credential this service accepts is a Foliocliq session token: an RS256 JWT it minted
 /// itself after a verified SAML sign-in (see <see cref="SessionTokenIssuer"/>). It is validated by
 /// the standard JWT bearer handler — issuer, audience, lifetime, and signature against this
 /// service's own public key — with no metadata fetch and no alternative path. API Gateway checks

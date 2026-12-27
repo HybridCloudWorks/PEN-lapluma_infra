@@ -8,7 +8,7 @@
 
 ## 1. Environment Architecture & Isolation Matrix
 
-LaPluma provisions three completely isolated Google Cloud Platform (GCP) environments. Each environment resides in a distinct GCP Project with no shared credentials, no inter-project VPC peering, and independent Cloud IAM boundaries.
+Foliocliq provisions three completely isolated Google Cloud Platform (GCP) environments. Each environment resides in a distinct GCP Project with no shared credentials, no inter-project VPC peering, and independent Cloud IAM boundaries.
 
 | Attribute | Dev (`dev`) | Staging (`staging`) | Pilot (`pilot`) |
 | :--- | :--- | :--- | :--- |

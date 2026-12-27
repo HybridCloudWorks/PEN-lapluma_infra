@@ -1,4 +1,4 @@
-# Operator Runbook: LaPluma-Managed Institution Onboarding
+# Operator Runbook: Foliocliq-Managed Institution Onboarding
 
 **Status:** Approved Standard Operating Procedure  
 **Task Reference:** [INT-13](../../README.md)  
@@ -10,7 +10,7 @@
 
 ## 1. Overview & Operational Principles
 
-LaPluma operates as a multi-tenant platform where institutional customers (such as legal aid clinics, university legal centers, and community immigrant advocacy organizations) are provisioned under strict, server-enforced tenant isolation.
+Foliocliq operates as a multi-tenant platform where institutional customers (such as legal aid clinics, university legal centers, and community immigrant advocacy organizations) are provisioned under strict, server-enforced tenant isolation.
 
 ### Key Governance Invariants:
 1. **Zero Self-Approval:** Any onboarding configuration or collection assignment authored by an engineer must be reviewed and approved by an independent engineer (`reviewer != author`).

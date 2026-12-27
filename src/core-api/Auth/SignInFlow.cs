@@ -7,7 +7,7 @@ using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.WebUtilities;
 
-namespace LaPluma.CoreApi.Auth;
+namespace Foliocliq.CoreApi.Auth;
 
 /// <summary>
 /// The native-app sign-in contract (INT-22): SAML sign-in that hands the app a short-lived,
