@@ -31,3 +31,7 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+# Cloud cleanup plans and reports name live projects and subscriptions.
+cleanup-plan*.json
+cleanup-report*.md

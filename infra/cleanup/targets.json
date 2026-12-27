@@ -1,0 +1,32 @@
+{
+  "$comment": "What tools/cleanup_cloud.py may touch. Anything not matched here is never deleted. Azure subscription IDs are not written down (the repository holds none); they are passed on the command line and end up in the plan the owner confirms.",
+  "targets": {
+    "lapluma": {
+      "gcp": {
+        "projects": [
+          "project-27d49bcd-4a1d-4d7a-8a7",
+          "lapluma-dev-gcp",
+          "lapluma-staging-gcp",
+          "lapluma-pilot-gcp"
+        ],
+        "resourceNames": ["^lp-", "^lapluma[-_]"],
+        "deployIdentityNames": ["^lp-deployer-", "^tfc-deployer$", "^gh-pool-(dev|staging|pilot)$", "^pool-github-(dev|staging|pilot)$", "^tfc-pool$"],
+        "alertNames": ["^Cloud Run 5xx Errors Spike \\((dev|staging|pilot)\\)$", "^Cloud Run Memory Saturation Risk \\((dev|staging|pilot)\\)$"]
+      },
+      "azure": {
+        "tag": { "name": "system", "value": "lapluma" },
+        "resourceGroupNames": ["^rg-[a-z0-9]{3,12}-(dev|staging|pilot)$"],
+        "softDeletedNames": ["^kv-lapluma-", "^hsmlapluma"]
+      },
+      "ownerChecklist": [
+        "HCP Terraform (organization hcw): workspace lapluma-staging, its state and variables. Delete it after the project it describes is gone, never before.",
+        "GitHub repository variables GCP_PROJECT_*, GCP_REGION_*, GCP_WIF_PROVIDER_* and GCP_DEPLOYER_SA_*: they still name the old projects and accounts.",
+        "Microsoft Entra, only these: the LaPluma Staging enterprise application, its app registration if it has one, the LaPluma App Review group, and the reviewer test user. The tenant, its hybridcloudworks.com domain and every other application stay.",
+        "Google Workspace admin console: the SAML app for the old gateway, if one was made.",
+        "DNS records, certificates and domain registrations for lapluma.ai and lapluma.app, if they were ever bought.",
+        "Apple: the LaPluma app record, the app.aperture.mobile identifier and the LaPluma AppStore Distribution Profile.",
+        "Google Cloud billing budgets and alerts named for the old projects. They live on the billing account, not in the project."
+      ]
+    }
+  }
+}

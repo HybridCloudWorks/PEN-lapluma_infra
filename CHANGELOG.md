@@ -6,6 +6,13 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
 
 ## Unreleased
 
+### Added
+
+- **A cleanup tool for the demo cloud resources** (`tools/cleanup_cloud.py`, runbook
+  `docs/runbooks/clean-up-cloud-demos.md`). It lists what this product has in the Google Cloud
+  projects and Azure subscriptions it is allowed to look in, and deletes only the exact list the owner
+  confirms. It never touches Microsoft Entra, and reports what outlives a delete.
+
 ### Changed
 
 - **The product is now Foliocliq.** Docs, contract titles, .NET projects and namespaces
