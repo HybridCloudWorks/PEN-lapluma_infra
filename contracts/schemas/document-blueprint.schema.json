@@ -30,6 +30,11 @@
       "pattern": "^[a-z0-9_-]{2,64}$",
       "description": "Unique identifier of the blueprint within its namespace"
     },
+    "moduleId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$",
+      "description": "Form module this blueprint belongs to (contracts/modules)"
+    },
     "revision": {
       "type": "integer",
       "minimum": 1,
@@ -68,6 +73,23 @@
         "url": { "type": "string", "format": "uri" },
         "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
         "lastVerified": { "type": "string" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Published documents the fields come from. When present, every field must cite one.",
+      "items": {
+        "type": "object",
+        "required": ["sourceId", "authority", "title", "url", "reuse"],
+        "properties": {
+          "sourceId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$" },
+          "authority": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "format": "uri" },
+          "edition": { "type": "string" },
+          "reuse": { "type": "string", "enum": ["US_GOVERNMENT_WORK", "AUTHORED_FROM_STANDARD", "ORGANIZATION_OWNED"] }
+        }
       }
     },
     "sections": {
@@ -127,6 +149,16 @@
             "items": { "type": "string" }
           },
           "attributedRole": { "type": "string" },
+          "source": {
+            "type": "object",
+            "description": "Where on the source this blank is, and why it is asked",
+            "required": ["sourceId", "location"],
+            "properties": {
+              "sourceId": { "type": "string" },
+              "location": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          },
           "pdfFieldMapping": { "type": "string" },
           "condition": {
             "type": "object",

@@ -1112,6 +1112,15 @@ def validate_blueprints() -> Failures:
     return failures
 
 
+def validate_form_modules() -> list[str]:
+    """Every form module is complete, sourced, and the same bytes the app ships (app ADR-021)."""
+    try:
+        from form_modules import validate_all
+    except ImportError:
+        from tools.form_modules import validate_all
+    return validate_all()
+
+
 def validate_uscis_manifest() -> list[str]:
     failures: list[str] = []
     try:
@@ -1460,6 +1469,7 @@ def main() -> int:
         *validate_no_sensitive_values(),
         *validate_review_index(),
         *validate_blueprints(),
+        *validate_form_modules(),
         *validate_uscis_manifest(),
         *validate_catalog_coverage_and_guidance(),
         *validate_identity_and_roles(),
