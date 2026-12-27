@@ -1,4 +1,4 @@
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 /// <summary>
 /// In-memory implementation of IBlueprintPublicationService for tests and non-Postgres local modes.

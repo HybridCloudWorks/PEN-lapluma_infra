@@ -1,6 +1,6 @@
 using Npgsql;
 
-namespace LaPluma.WorkflowApi;
+namespace Foliocliq.WorkflowApi;
 
 /// <summary>
 /// Every PostgreSQL connection this service opens is encrypted (INF-27).

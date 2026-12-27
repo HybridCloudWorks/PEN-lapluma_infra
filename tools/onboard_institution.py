@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""LaPluma Repeatable Managed Institution Onboarding CLI (INT-13).
+"""Foliocliq Repeatable Managed Institution Onboarding CLI (INT-13).
 
-Automates operator onboarding of institution tenants to LaPluma's Document
+Automates operator onboarding of institution tenants to Foliocliq's Document
 Library with strict governance:
   1. Tenant scoping and identifier validation.
   2. Independent review verification (reviewer != author, self-approval prohibited).
@@ -197,7 +197,7 @@ class InstitutionOnboardingManager:
         # UP SQL
         up_lines = [
             f"-- =============================================================================",
-            f"-- LaPluma Managed Institution Onboarding Provisioning Script (INT-13)",
+            f"-- Foliocliq Managed Institution Onboarding Provisioning Script (INT-13)",
             f"-- Tenant ID:      {tenant_id}",
             f"-- Display Name:  {display_name}",
             f"-- Contact Email: {contact_email}",
@@ -250,7 +250,7 @@ class InstitutionOnboardingManager:
         # DOWN SQL (Rollback)
         down_lines = [
             f"-- =============================================================================",
-            f"-- LaPluma Managed Institution Onboarding Rollback Script (INT-13)",
+            f"-- Foliocliq Managed Institution Onboarding Rollback Script (INT-13)",
             f"-- Tenant ID:     {tenant_id}",
             f"-- Reverts:       Onboarding executed for {display_name}",
             f"-- Generated At:  {now_iso}",
@@ -387,7 +387,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="LaPluma Managed Institution Onboarding CLI (INT-13)",
+        description="Foliocliq Managed Institution Onboarding CLI (INT-13)",
         prog="onboard_institution.py"
     )
     subparsers = parser.add_subparsers(dest="command", required=True)

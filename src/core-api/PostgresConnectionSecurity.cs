@@ -1,6 +1,6 @@
 using Npgsql;
 
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 /// <summary>
 /// Every PostgreSQL connection this service opens is encrypted (INF-27).

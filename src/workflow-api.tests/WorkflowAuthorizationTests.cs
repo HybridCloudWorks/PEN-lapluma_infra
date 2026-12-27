@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 
-namespace LaPluma.WorkflowApi.Tests;
+namespace Foliocliq.WorkflowApi.Tests;
 
 /// <summary>
 /// The workflow surface is not anonymous, and the probes are. Unlike the catalog, everything under

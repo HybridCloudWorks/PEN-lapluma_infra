@@ -21,7 +21,7 @@ variable "workflow_api_url" {
 
 variable "session_token_issuer" {
   type        = string
-  description = "Issuer (iss) of LaPluma session tokens, exactly as the core API's Authentication__Issuer: this environment's public API base URL, with no trailing slash"
+  description = "Issuer (iss) of Foliocliq session tokens, exactly as the core API's Authentication__Issuer: this environment's public API base URL, with no trailing slash"
 
   validation {
     condition     = can(regex("^https://", var.session_token_issuer)) && !endswith(var.session_token_issuer, "/")
@@ -31,7 +31,7 @@ variable "session_token_issuer" {
 
 variable "session_token_audience" {
   type        = string
-  description = "Audience (aud) of LaPluma session tokens, exactly as Authentication__Audience on both APIs"
+  description = "Audience (aud) of Foliocliq session tokens, exactly as Authentication__Audience on both APIs"
 
   validation {
     condition     = length(trimspace(var.session_token_audience)) > 0

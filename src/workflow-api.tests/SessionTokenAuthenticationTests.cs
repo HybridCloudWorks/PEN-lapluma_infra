@@ -11,7 +11,7 @@ using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using Xunit;
 
-namespace LaPluma.WorkflowApi.Tests;
+namespace Foliocliq.WorkflowApi.Tests;
 
 /// <summary>
 /// The workflow API exactly as a deployment configures it, with no substituted scheme. The only

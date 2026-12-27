@@ -4,7 +4,7 @@ using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
-namespace LaPluma.CoreApi.Tests;
+namespace Foliocliq.CoreApi.Tests;
 
 /// <summary>
 /// Proves two-institution reuse, cross-tenant isolation, and publication rollback (INT-15).

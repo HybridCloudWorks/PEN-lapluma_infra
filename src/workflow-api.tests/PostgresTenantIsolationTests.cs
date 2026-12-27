@@ -3,7 +3,7 @@ using System.Text;
 using Npgsql;
 using Xunit;
 
-namespace LaPluma.WorkflowApi.Tests;
+namespace Foliocliq.WorkflowApi.Tests;
 
 /// <summary>
 /// Runs only against a real PostgreSQL 16 server. CI provides one (a service container) and sets

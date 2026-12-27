@@ -80,7 +80,7 @@ jobs:
           python -m py_compile src/document-processing/*.py src/functions/*.py
 
       - name: Build .NET core API
-        run: dotnet build src/core-api/LaPluma.CoreApi.csproj --configuration Release
+        run: dotnet build src/core-api/Foliocliq.CoreApi.csproj --configuration Release
 
       - name: Test .NET core API
         # `dotnet test` exits 0 on a project that contains no tests, so the exit code alone cannot
@@ -89,14 +89,14 @@ jobs:
         run: |
           set -o pipefail
           log="$RUNNER_TEMP/core-api-tests.log"
-          dotnet test src/core-api.tests/LaPluma.CoreApi.Tests.csproj --configuration Release | tee "$log"
+          dotnet test src/core-api.tests/Foliocliq.CoreApi.Tests.csproj --configuration Release | tee "$log"
           grep -Eq 'Passed:[[:space:]]+[1-9]' "$log" || {
             echo "::error::The core API test run reported no passing tests."
             exit 1
           }
 
       - name: Build .NET workflow API
-        run: dotnet build src/workflow-api/LaPluma.WorkflowApi.csproj --configuration Release
+        run: dotnet build src/workflow-api/Foliocliq.WorkflowApi.csproj --configuration Release
 
       - name: Test .NET workflow API
         # `dotnet test` exits 0 on a project that contains no tests, so the exit code alone cannot
@@ -110,7 +110,7 @@ jobs:
         run: |
           set -o pipefail
           log="$RUNNER_TEMP/workflow-api-tests.log"
-          dotnet test src/workflow-api.tests/LaPluma.WorkflowApi.Tests.csproj --configuration Release | tee "$log"
+          dotnet test src/workflow-api.tests/Foliocliq.WorkflowApi.Tests.csproj --configuration Release | tee "$log"
           grep -Eq 'Passed:[[:space:]]+[1-9]' "$log" || {
             echo "::error::The workflow API test run reported no passing tests."
             exit 1

@@ -32,8 +32,8 @@ how the two recovery obligations — restore and deletion — are proved rather 
 | A named operations and on-call owner | `REVIEW.md` R-04 |
 | ~~An approved retention and erasure contract~~ | Ratified — see [Pilot Policy and Compliance Gates](Pilot-Policy-and-Compliance-Gates.md) |
 | A `staging` environment to validate the steps against | `REVIEW.md` R-01 through R-05 |
-| Automated restore and deletion drills | Backlog item 3.5 (private LaPluma project boards) |
-| Erasure and retention sweep integration tests | Backlog item 3.4 (private LaPluma project boards) |
+| Automated restore and deletion drills | Backlog item 3.5 (private Foliocliq project boards) |
+| Erasure and retention sweep integration tests | Backlog item 3.4 (private Foliocliq project boards) |
 
 The runbooks name roles from R-04 — operations owner, security owner, privacy owner — rather than
 people. When R-04 resolves, the roles resolve with it and these pages need no edit.

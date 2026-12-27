@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
-using LaPluma.CoreApi.Auth;
+using Foliocliq.CoreApi.Auth;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.WebUtilities;
@@ -11,7 +11,7 @@ using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using Xunit;
 
-namespace LaPluma.CoreApi.Tests;
+namespace Foliocliq.CoreApi.Tests;
 
 /// <summary>
 /// The native-app sign-in contract (INT-22) through the real pipeline: login with PKCE and a

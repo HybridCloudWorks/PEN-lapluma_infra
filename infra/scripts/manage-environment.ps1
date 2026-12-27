@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Manages power state (pause/resume/status) for LaPluma Staging Environment on GCP.
+    Manages power state (pause/resume/status) for Foliocliq Staging Environment on GCP.
 
 .DESCRIPTION
     Pausing the environment stops the billable Cloud SQL PostgreSQL instance
@@ -67,7 +67,7 @@ function Get-CloudRunStatus {
 switch ($Action) {
     "status" {
         Write-Host "=================================================" -ForegroundColor Cyan
-        Write-Host " LaPluma Staging Environment Status ($ProjectId)" -ForegroundColor Cyan
+        Write-Host " Foliocliq Staging Environment Status ($ProjectId)" -ForegroundColor Cyan
         Write-Host "=================================================" -ForegroundColor Cyan
 
         $sql = Get-SqlStatus

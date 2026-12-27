@@ -14,7 +14,7 @@ does.
 | `README.md` (repository root only) | Repository purpose, overview, quick start, installation, configuration overview, repository conventions, navigation to documentation | No architecture, design, ADRs, roadmaps, plans, technical debt, engineering notes, blockers, TODOs, migration or remediation plans, work logs, status reports, runbooks, or troubleshooting guides |
 | `CHANGELOG.md` | Completed feature additions, enhancements, fixes, released breaking changes, completed security fixes | No planned or future work, technical debt, open bugs, blockers, TODOs, design discussion, or work in progress |
 | `REVIEW.md` | Only blockers a human decision, approval, credential, or access grant can clear | No bugs, refactoring, technical debt, enhancements, test work, documentation work, or general engineering tasks |
-| Private LaPluma project boards (formerly `TODO.md`) | Every actionable engineering item discovered anywhere in the repository | — |
+| Private Foliocliq project boards (formerly `TODO.md`) | Every actionable engineering item discovered anywhere in the repository | — |
 | This wiki | Everything else: architecture, design, ADRs, roadmaps, plans, remediation plans, runbooks, troubleshooting, feature docs, development and migration guides, engineering notes, test strategies, operational procedures, support docs, knowledge transfer, research, design reviews, investigation results | — |
 
 If content is not directly related to understanding, installing, configuring, onboarding to, or
@@ -90,6 +90,6 @@ migration has been verified.
 README.md    → repository purpose
 CHANGELOG.md → completed features
 REVIEW.md    → human-resolvable blockers
-Boards       → engineering work queue (private LaPluma project boards)
+Boards       → engineering work queue (private Foliocliq project boards)
 Wiki         → all remaining documentation
 ```

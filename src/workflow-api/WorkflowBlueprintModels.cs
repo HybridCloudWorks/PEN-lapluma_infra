@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace LaPluma.WorkflowApi;
+namespace Foliocliq.WorkflowApi;
 
 /// <summary>
 /// Immutable blueprint pinned to a specific case, protected from edition drift.

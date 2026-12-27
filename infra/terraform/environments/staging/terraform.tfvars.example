@@ -3,7 +3,7 @@ region            = "us-central1"
 environment       = "staging"
 github_repository = "HybridCloudWorks/PEN-lapluma_infra"
 
-# LaPluma session tokens. The issuer is this environment's public API base URL (the API Gateway
+# Foliocliq session tokens. The issuer is this environment's public API base URL (the API Gateway
 # hostname from `terraform output gateway_url`, or a custom domain in front of it). Both APIs and
 # the gateway must agree on issuer and audience. The signing key and SAML identity providers are
 # not Terraform inputs: they live in Secret Manager as lp-session-signing-key-staging and

@@ -46,7 +46,7 @@ containment is cheapest.
 Signals to check, in order of how directly each maps to a guarantee:
 
 1. **Diagnostic settings.** Every resource routes `allLogs` to the Log Analytics workspace
-   (backlog item 3.1, private LaPluma project boards). NSG flow denies from the processing subnet, SQL audit events, Key Vault and
+   (backlog item 3.1, private Foliocliq project boards). NSG flow denies from the processing subnet, SQL audit events, Key Vault and
    Managed HSM access events, and Service Bus operational logs are the highest-signal sources.
 2. **Application Insights failures and dependency failures** on the Core API and the workers.
 3. **Dead-letter depth** on the `domain-events` subscriptions. A sudden rise means messages are

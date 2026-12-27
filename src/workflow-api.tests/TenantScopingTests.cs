@@ -4,7 +4,7 @@ using System.Security.Claims;
 using System.Text.Json;
 using Xunit;
 
-namespace LaPluma.WorkflowApi.Tests;
+namespace Foliocliq.WorkflowApi.Tests;
 
 /// <summary>
 /// INF-26 at the HTTP surface: the tenant comes from the token's <c>tenant_id</c> claim only, a

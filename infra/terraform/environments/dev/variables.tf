@@ -22,12 +22,12 @@ variable "github_repository" {
 }
 
 variable "session_token_issuer" {
-  description = "Issuer of LaPluma session tokens and this environment's public API base URL: https://<API Gateway hostname> (terraform output gateway_url) or the custom domain in front of it, no trailing slash"
+  description = "Issuer of Foliocliq session tokens and this environment's public API base URL: https://<API Gateway hostname> (terraform output gateway_url) or the custom domain in front of it, no trailing slash"
   type        = string
 }
 
 variable "session_token_audience" {
-  description = "Audience of LaPluma session tokens, shared by both APIs and API Gateway"
+  description = "Audience of Foliocliq session tokens, shared by both APIs and API Gateway"
   type        = string
   default     = "lapluma-api-dev"
 }

@@ -11,11 +11,11 @@ Planning source recorded 2026-08-02, migrated from the repository on 2026-08-07.
 
 This page describes the **plan and the process**. It deliberately carries no task checkboxes and no
 status columns: completed work is recorded in `CHANGELOG.md`, remaining engineering work in
-the private LaPluma project boards, and decisions that require a human owner in `REVIEW.md`.
+the private Foliocliq project boards, and decisions that require a human owner in `REVIEW.md`.
 
 ## Goal
 
-Build the Azure backend, service contracts, and infrastructure for the LaPluma `lapluma-app-0.2`
+Build the Azure backend, service contracts, and infrastructure for the Foliocliq `lapluma-app-0.2`
 supervised pilot. The pilot begins with approximately 40 real cases and is hard-capped below 1,000
 enrolled users.
 
@@ -154,7 +154,7 @@ The `lapluma-infra-0.0` foundation generated on 2026-08-02 consists of:
 What the foundation intentionally does **not** yet model — Container Apps environments and apps,
 Functions hosting, API Management, Container Registry, Document Intelligence, private endpoints and
 private DNS, RBAC assignments, customer-managed-key bindings, diagnostic settings, and protected
-deployment environments — is tracked as engineering work on the private LaPluma project boards.
+deployment environments — is tracked as engineering work on the private Foliocliq project boards.
 
 ## Related pages
 

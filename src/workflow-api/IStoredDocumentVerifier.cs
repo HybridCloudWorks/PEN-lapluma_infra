@@ -1,4 +1,4 @@
-namespace LaPluma.WorkflowApi;
+namespace Foliocliq.WorkflowApi;
 
 public enum StoredDocumentVerificationOutcome
 {

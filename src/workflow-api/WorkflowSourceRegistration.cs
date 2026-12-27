@@ -1,4 +1,4 @@
-namespace LaPluma.WorkflowApi;
+namespace Foliocliq.WorkflowApi;
 
 /// <summary>
 /// Chooses which workflow store the service serves.

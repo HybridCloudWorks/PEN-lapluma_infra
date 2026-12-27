@@ -3,13 +3,17 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Xunit;
 
-namespace LaPluma.WorkflowApi.Tests;
+namespace Foliocliq.WorkflowApi.Tests;
 
-public sealed class CanonicalCaseWritesTests : IClassFixture<AuthenticatedFactory>
+/// <remarks>
+/// xUnit builds this class once per test, so each test gets its own host and its own in-memory cases.
+/// A shared host made results depend on test order, which xUnit derives from the full type name.
+/// </remarks>
+public sealed class CanonicalCaseWritesTests : IDisposable
 {
-    private readonly AuthenticatedFactory factory;
+    private readonly AuthenticatedFactory factory = new();
 
-    public CanonicalCaseWritesTests(AuthenticatedFactory factory) => this.factory = factory;
+    public void Dispose() => factory.Dispose();
 
     private HttpClient Client() => factory.CreateClient();
 

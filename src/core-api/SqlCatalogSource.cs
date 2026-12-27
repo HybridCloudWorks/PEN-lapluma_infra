@@ -2,7 +2,7 @@ using System.Data;
 using System.Text.Json;
 using Microsoft.Data.SqlClient;
 
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 /// <summary>
 /// The authoritative catalog, read from Azure SQL.
@@ -10,7 +10,7 @@ namespace LaPluma.CoreApi;
 /// **This code has never executed a query.** No environment has been provisioned —
 /// `enableProvisioning` is restricted to `false` — so there is no database to run it against, and
 /// none of it is covered by a test that touches SQL. It compiles, it is reviewed, and that is the
-/// whole of the assurance behind it. The private LaPluma project boards carry the integration test
+/// whole of the assurance behind it. The private Foliocliq project boards carry the integration test
 /// that will be the first
 /// real exercise of these queries.
 ///

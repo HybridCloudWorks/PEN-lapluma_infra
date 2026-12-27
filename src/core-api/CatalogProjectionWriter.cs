@@ -2,7 +2,7 @@ using Azure.Core;
 using Azure.Identity;
 using Microsoft.Azure.Cosmos;
 
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 /// <summary>
 /// Writes rebuildable derived views of the catalog into Cosmos.
@@ -14,7 +14,7 @@ namespace LaPluma.CoreApi;
 /// the design has drifted.
 ///
 /// **This code has never written a document.** No environment has been provisioned, so it compiles
-/// and is reviewed and that is all. The private LaPluma project boards carry the integration
+/// and is reviewed and that is all. The private Foliocliq project boards carry the integration
 /// test.
 /// </summary>
 public sealed class CatalogProjectionWriter(Container container, TimeProvider clock)

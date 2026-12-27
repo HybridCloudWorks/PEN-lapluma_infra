@@ -44,7 +44,7 @@ placeholder catalog activates no pilot edition.
 | `PILOT_I130_ARTIFACT_MODE` | Proposed `OFFICIAL_PDF` / `AUTOMATIC_FILL` | Catalog and compliance | Activation requires a verified official artifact, encoding, hash, edition, and two-person field-map approval |
 | `PILOT_I485_ARTIFACT_MODE` | Proposed `OFFICIAL_PDF` / `AUTOMATIC_FILL` | Catalog and compliance | Activation requires a verified official artifact, encoding, hash, edition, and two-person field-map approval |
 | `PILOT_DS11_ARTIFACT_MODE` | Proposed `OFFICIAL_PDF` / `AUTOMATIC_FILL` | Catalog and compliance | No electronic signature; verify the current official artifact encoding and round-trip fidelity before activation |
-| `PILOT_FAFSA_ARTIFACT_MODE` | `EXTERNAL_WORKFLOW` / `REFERENCE_ONLY` | Catalog and compliance | No portal automation, no credential handling, and no claim that LaPluma files FAFSA |
+| `PILOT_FAFSA_ARTIFACT_MODE` | `EXTERNAL_WORKFLOW` / `REFERENCE_ONLY` | Catalog and compliance | No portal automation, no credential handling, and no claim that Foliocliq files FAFSA |
 | `PILOT_AUTOMATED_FILING_ENABLED` | `false` | Compliance | Architectural invariant |
 | `PILOT_AUTOMATED_APPROVAL_ENABLED` | `false` | Compliance | Architectural invariant |
 | `PILOT_ELECTRONIC_SIGNATURE_ENABLED` | `false` | Compliance | Wet-ink points only until form-specific counsel approval |

@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 using Google.Apis.Auth.OAuth2;
 using Google.Cloud.Storage.V1;
 
-namespace LaPluma.WorkflowApi;
+namespace Foliocliq.WorkflowApi;
 
 /// <summary>Supplies an OAuth 2.0 access token for calls to Google APIs.</summary>
 public interface IGoogleAccessTokenSource
@@ -63,7 +63,7 @@ public sealed class UploadSigningFailedException(string message, Exception? inne
 public sealed partial class IamCredentialsBlobSigner : UrlSigner.IBlobSigner
 {
     /// <summary>The named HTTP client the signing requests are sent with.</summary>
-    public const string HttpClientName = "LaPluma.IamCredentials";
+    public const string HttpClientName = "Foliocliq.IamCredentials";
 
     public const string SigningAlgorithm = "GOOG4-RSA-SHA256";
 

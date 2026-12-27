@@ -1,4 +1,4 @@
-# LaPluma Shared Design Specification
+# Foliocliq Shared Design Specification
 
 **Version:** 1.0.0  
 **Status:** Approved Architecture Contract  
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary & Design Principles
 
-This specification unifies visual design, geometry, component architecture, and accessibility standards across the LaPluma platform. It defines two distinct, non-overlapping product themes:
+This specification unifies visual design, geometry, component architecture, and accessibility standards across the Foliocliq platform. It defines two distinct, non-overlapping product themes:
 1. **Infra-Owned Operator Theme (Grayscale)**: High-density, professional, neutral dark/gray aesthetic designed for internal operations, blueprint publication, audit review, and cluster management.
 2. **App-Owned Product Theme (White Canvas & Pastels)**: Approachable, low-anxiety, clear visual system using a pure white canvas, soft pastel fills (Red, Yellow, Green, Blue), dark ink typography, and high-contrast accessible text/action variants.
 

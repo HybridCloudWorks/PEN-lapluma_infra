@@ -9,7 +9,7 @@ format, the role that owns the value, and the component that consumes it.
 
 This page is the **contract**. It does not track whether a value has been supplied or approved:
 values that are still waiting on a human decision, approval, or access grant are listed as blockers
-in `REVIEW.md`, and implementation work is listed on the private LaPluma project boards.
+in `REVIEW.md`, and implementation work is listed on the private Foliocliq project boards.
 
 > **No secret value belongs on this page, in the repository, in a Bicep parameter file, in a
 > committed AZD environment file, in a build log, or in a deployment output.** See

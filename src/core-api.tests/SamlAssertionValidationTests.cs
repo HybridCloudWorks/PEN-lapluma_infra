@@ -1,10 +1,10 @@
 using System.Security.Cryptography.Xml;
 using System.Xml;
-using LaPluma.CoreApi.Auth;
+using Foliocliq.CoreApi.Auth;
 using Microsoft.Extensions.Configuration;
 using Xunit;
 
-namespace LaPluma.CoreApi.Tests;
+namespace Foliocliq.CoreApi.Tests;
 
 /// <summary>
 /// An assertion is trusted because its signature verifies against the institution's pinned

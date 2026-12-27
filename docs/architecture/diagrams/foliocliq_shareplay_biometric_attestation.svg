@@ -24,7 +24,7 @@
     <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.08"/>
   </filter>
 </defs>
-<text x="30" y="32" class="title">LaPluma Caseworker SharePlay &amp; Biometric Attestation</text><text x="30" y="50" class="subtitle">FaceTime Live Co-Review, 240Hz Apple Pencil Pro Kinematics &amp; Hardware Secure Enclave Envelope</text>
+<text x="30" y="32" class="title">Foliocliq Caseworker SharePlay &amp; Biometric Attestation</text><text x="30" y="50" class="subtitle">FaceTime Live Co-Review, 240Hz Apple Pencil Pro Kinematics &amp; Hardware Secure Enclave Envelope</text>
   <rect x="30" y="70" width="280" height="500" rx="10" ry="10" fill="#F8F9FA" stroke="#4285F4" stroke-width="1.5" stroke-dasharray="2,2"/>
   <path d="M 30 102 L 310 102" stroke="#4285F4" stroke-width="1.5"/>
   <text x="44" y="92" class="lane-title">iPadOS 27 Caseworker Console</text>

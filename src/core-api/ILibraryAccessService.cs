@@ -1,6 +1,6 @@
 using System.Security.Claims;
 
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 /// <summary>
 /// Service contract for resolving tenant-effective Document Blueprints and Collections.

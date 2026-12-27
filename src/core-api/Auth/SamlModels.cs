@@ -1,4 +1,4 @@
-namespace LaPluma.CoreApi.Auth;
+namespace Foliocliq.CoreApi.Auth;
 
 public enum SamlIdpType
 {

@@ -1,11 +1,11 @@
-# LaPluma GCP infrastructure and backend
+# Foliocliq GCP infrastructure and backend
 
 **Documentation:** [hybridcloudworks.github.io/PEN-lapluma_infra](https://hybridcloudworks.github.io/PEN-lapluma_infra/)
 
 Planning navigation: [approved GCP target and Document Library](https://hybridcloudworks.github.io/PEN-lapluma_infra/GCP-Document-Library-Decision.html), [cost model](https://hybridcloudworks.github.io/PEN-lapluma_infra/GCP-Cost-Model.html), and [board delivery record](https://hybridcloudworks.github.io/PEN-lapluma_infra/GCP-Board-Handoff.html). The boards themselves are private.
 
 Backend contracts, Google Cloud infrastructure as code (Terraform), and backend services for the
-LaPluma supervised pilot.
+Foliocliq supervised pilot.
 
 The platform runs on Google Cloud: Cloud Run services behind API Gateway, Cloud SQL PostgreSQL,
 Cloud Storage and Pub/Sub, defined in `infra/terraform/`. `deploy-gcp.yml` deployed the Cloud Run
@@ -60,10 +60,10 @@ python3 -m unittest discover -s src/document-processing -p 'test_*.py'
 python3 -m unittest discover -s src/functions -p 'test_*.py'
 
 # .NET build and tests
-dotnet build src/core-api/LaPluma.CoreApi.csproj --configuration Release
-dotnet test src/core-api.tests/LaPluma.CoreApi.Tests.csproj --configuration Release
-dotnet build src/workflow-api/LaPluma.WorkflowApi.csproj --configuration Release
-dotnet test src/workflow-api.tests/LaPluma.WorkflowApi.Tests.csproj --configuration Release
+dotnet build src/core-api/Foliocliq.CoreApi.csproj --configuration Release
+dotnet test src/core-api.tests/Foliocliq.CoreApi.Tests.csproj --configuration Release
+dotnet build src/workflow-api/Foliocliq.WorkflowApi.csproj --configuration Release
+dotnet test src/workflow-api.tests/Foliocliq.WorkflowApi.Tests.csproj --configuration Release
 
 # Bicep compilation (no provisioning)
 az bicep build --file infra/main.bicep
@@ -110,7 +110,7 @@ or unsigned credential is accepted in any environment.
 | `Saml__IdentityProvidersJson` | core | Secret Manager `lp-saml-idps-<env>` |
 
 Missing values fail closed; malformed ones stop the service at startup. The runbook covers
-generating the signing key, the IdP JSON format, registering LaPluma with an IdP, and rotation.
+generating the signing key, the IdP JSON format, registering Foliocliq with an IdP, and rotation.
 
 ## Repository conventions
 
@@ -130,7 +130,7 @@ generating the signing key, the IdP JSON format, registering LaPluma with an IdP
 | `README.md` | This file: repository purpose, setup, and navigation |
 | [`CHANGELOG.md`](CHANGELOG.md) | Completed work |
 | [`REVIEW.md`](REVIEW.md) | Blockers only a human decision, approval, or access grant can clear |
-| Private LaPluma project boards | The engineering work queue (private; not visible to the public) |
+| Private Foliocliq project boards | The engineering work queue (private; not visible to the public) |
 | [Documentation site](https://hybridcloudworks.github.io/PEN-lapluma_infra/) | Architecture, deployment plan, configuration contract, security policy, pilot gates, research record, decision records, operational runbooks |
 | [`docs/runbooks/`](docs/runbooks/) | Operational runbooks including Staging Environment Power & Cost Management |
 

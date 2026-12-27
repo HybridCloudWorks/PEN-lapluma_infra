@@ -4,16 +4,17 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 
-namespace LaPluma.WorkflowApi.Tests;
+namespace Foliocliq.WorkflowApi.Tests;
 
-public sealed class PubSubWorkflowStateTests : IClassFixture<AuthenticatedFactory>
+/// <remarks>
+/// xUnit builds this class once per test, so each test gets its own host and its own in-memory cases.
+/// A shared host made results depend on test order, which xUnit derives from the full type name.
+/// </remarks>
+public sealed class PubSubWorkflowStateTests : IDisposable
 {
-    private readonly AuthenticatedFactory factory;
+    private readonly AuthenticatedFactory factory = new();
 
-    public PubSubWorkflowStateTests(AuthenticatedFactory factory)
-    {
-        this.factory = factory;
-    }
+    public void Dispose() => factory.Dispose();
 
     private HttpClient CreateClient() => factory.CreateClient();
 
@@ -38,12 +39,9 @@ public sealed class PubSubWorkflowStateTests : IClassFixture<AuthenticatedFactor
         return doc.RootElement.Clone();
     }
 
-    [Fact]
-    public async Task Scoped_package_download_returns_short_lived_grant_and_allows_renewal()
+    /// <summary>Takes a case through review, preview and step-up approval, then generates its package.</summary>
+    private static async Task<(string Id, JsonElement Json)> GeneratePackage(HttpClient client, string caseId)
     {
-        var client = CreateClient();
-        var caseId = "case-fixture-0002";
-
         // 1. Advance case to ready for approval
         var reviewResp = await client.SendAsync(Request(
             HttpMethod.Post, $"/v1/cases/{caseId}/review-decisions",
@@ -76,12 +74,23 @@ public sealed class PubSubWorkflowStateTests : IClassFixture<AuthenticatedFactor
         var packageJson = await ReadJson(genResp);
         var packageId = packageJson.GetProperty("id").GetString();
         Assert.NotNull(packageId);
+        return (packageId, packageJson);
+    }
+
+    [Fact]
+    public async Task Scoped_package_download_returns_short_lived_grant_and_allows_renewal()
+    {
+        var client = CreateClient();
+        var caseId = "case-fixture-0002";
+
+        // 1. Approve the case and generate its package
+        var (packageId, packageJson) = await GeneratePackage(client, caseId);
 
         // Verify package carries initial downloadGrant
         Assert.True(packageJson.TryGetProperty("downloadGrant", out var initGrant));
         Assert.Contains("storage.googleapis.com", initGrant.GetProperty("downloadUrl").GetString());
 
-        // 5. Query scoped download grant
+        // 2. Query scoped download grant
         var downloadResp = await client.GetAsync($"/v1/cases/{caseId}/packages/{packageId}/download");
         Assert.Equal(HttpStatusCode.OK, downloadResp.StatusCode);
         var downloadJson = await ReadJson(downloadResp);
@@ -94,7 +103,7 @@ public sealed class PubSubWorkflowStateTests : IClassFixture<AuthenticatedFactor
         Assert.Contains("X-Goog-Algorithm=GOOG4-RSA-SHA256", downloadUrl);
         Assert.True(downloadJson.GetProperty("sizeBytes").GetInt64() > 0);
 
-        // 6. Requesting download grant again succeeds (renewing grant without regenerating)
+        // 3. Requesting download grant again succeeds (renewing grant without regenerating)
         var renewResp = await client.GetAsync($"/v1/cases/{caseId}/packages/{packageId}/download");
         Assert.Equal(HttpStatusCode.OK, renewResp.StatusCode);
         var renewJson = await ReadJson(renewResp);
@@ -107,14 +116,17 @@ public sealed class PubSubWorkflowStateTests : IClassFixture<AuthenticatedFactor
         var client = CreateClient();
         var caseId = "case-fixture-0002";
 
+        var (packageId, _) = await GeneratePackage(client, caseId);
+
         // Commit section to invalidate approval
         var commitResp = await client.SendAsync(Request(
             HttpMethod.Post, $"/v1/cases/{caseId}/sections/identity/commit",
             new { baseRevision = 1, values = new Dictionary<string, string> { ["field"] = "updated" } },
             Guid.NewGuid().ToString()));
+        Assert.Equal(HttpStatusCode.OK, commitResp.StatusCode);
 
         // Download must be refused with 409
-        var downloadResp = await client.GetAsync($"/v1/cases/{caseId}/packages/pkg-{caseId}/download");
+        var downloadResp = await client.GetAsync($"/v1/cases/{caseId}/packages/{packageId}/download");
         Assert.Equal(HttpStatusCode.Conflict, downloadResp.StatusCode);
         var body = await ReadJson(downloadResp);
         Assert.Equal("urn:lapluma:problem:approval-invalidated", body.GetProperty("type").GetString());

@@ -31,7 +31,7 @@ The constraints this architecture exists to enforce are documented in
 `infra` exist today, and the two .NET services serve real request pipelines. Neither has yet run
 against a durable store: the catalog is configured for a SQL database that has never executed, and
 the workflow surface serves an in-memory fixture it must be told explicitly to serve. Backlog
-items **5.2** and **5.8** (private LaPluma project boards) track the stores behind each.
+items **5.2** and **5.8** (private Foliocliq project boards) track the stores behind each.
 `src/package-worker` has not been created yet; that gap is backlog item **5.1**.
 
 ## Component dependencies
@@ -114,7 +114,7 @@ security-feature, and cost validation. Security controls may not be removed to f
 
 ## Operator Grayscale Styling & Surface Inventory (INT-10, INF-12, INF-13)
 
-Per **INF-12**, **INF-13**, and **INT-10**, visual styling across LaPluma follows product and repository ownership boundaries:
+Per **INF-12**, **INF-13**, and **INT-10**, visual styling across Foliocliq follows product and repository ownership boundaries:
 - **Infra-Owned Surfaces**: Platform operator, administration, and blueprint publication interfaces use a high-contrast **neutral grayscale** theme.
 - **App-Owned Surfaces**: Applicant and workforce mobile/desktop interfaces in `PEN-lapluma_app` use the **white canvas + pastel** theme.
 

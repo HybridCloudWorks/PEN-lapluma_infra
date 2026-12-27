@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit and contract tests for LaPluma Migration Runner & Schema Ledger (P1)."""
+"""Unit and contract tests for Foliocliq Migration Runner & Schema Ledger (P1)."""
 
 from __future__ import annotations
 

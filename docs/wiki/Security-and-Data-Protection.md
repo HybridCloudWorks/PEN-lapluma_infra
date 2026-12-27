@@ -50,7 +50,7 @@ not negotiable against cost or schedule.
 
 Controls that are specified but **not yet implemented** — private endpoints and private DNS, RBAC
 role assignments, customer-managed-key bindings, diagnostic settings, egress control beyond the NSG
-rule, and Azure Monitor Private Link Scope — are tracked on the private LaPluma project boards.
+rule, and Azure Monitor Private Link Scope — are tracked on the private Foliocliq project boards.
 
 ## Secret values deliberately excluded
 

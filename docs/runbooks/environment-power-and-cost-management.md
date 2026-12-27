@@ -1,6 +1,6 @@
 # Runbook: Staging Environment Power & Cost Management
 
-This runbook establishes operational procedures and automated governance for the **LaPluma Staging Environment** on Google Cloud Platform (`project-27d49bcd-4a1d-4d7a-8a7`).
+This runbook establishes operational procedures and automated governance for the **Foliocliq Staging Environment** on Google Cloud Platform (`project-27d49bcd-4a1d-4d7a-8a7`).
 
 > **Cloud SQL stays paused until INF-27 is applied.** Do not `resume` it before the instance has
 > lost its public IPv4 address, in the order

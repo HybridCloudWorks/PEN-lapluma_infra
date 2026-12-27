@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 using System.Xml;
 using Microsoft.AspNetCore.WebUtilities;
 
-namespace LaPluma.CoreApi.Auth;
+namespace Foliocliq.CoreApi.Auth;
 
 /// <summary>
 /// SAML 2.0 service provider for institutional Google Workspace and Microsoft Entra ID sign-in.

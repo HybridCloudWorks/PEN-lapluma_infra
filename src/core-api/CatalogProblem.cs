@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 /// <summary>Identity this service reports about itself.</summary>
 public static class ServiceMetadata
@@ -30,7 +30,7 @@ public static class CatalogProblem
     /// type, the status, and the correlation identifier — never a path, query string, route value,
     /// or anything derived from a request body.
     /// </summary>
-    public const string LogCategory = "LaPluma.CoreApi.Problem";
+    public const string LogCategory = "Foliocliq.CoreApi.Problem";
 
     public static ProblemDetailsResponse Create(HttpContext context, string type, string title, int status)
     {

@@ -1,4 +1,4 @@
-namespace LaPluma.CoreApi;
+namespace Foliocliq.CoreApi;
 
 /// <summary>
 /// Service interface for Blueprint publication lifecycle, independent review,

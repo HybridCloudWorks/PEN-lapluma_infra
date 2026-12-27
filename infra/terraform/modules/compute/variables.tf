@@ -88,7 +88,7 @@ variable "migration_image" {
 
 variable "session_token_issuer" {
   type        = string
-  description = "Issuer (iss) of LaPluma session tokens and the public base URL clients reach the API on (the API Gateway hostname or its custom domain), with no trailing slash"
+  description = "Issuer (iss) of Foliocliq session tokens and the public base URL clients reach the API on (the API Gateway hostname or its custom domain), with no trailing slash"
 
   validation {
     condition     = can(regex("^https://", var.session_token_issuer)) && !endswith(var.session_token_issuer, "/")
@@ -98,7 +98,7 @@ variable "session_token_issuer" {
 
 variable "session_token_audience" {
   type        = string
-  description = "Audience (aud) of LaPluma session tokens, shared by both APIs and API Gateway"
+  description = "Audience (aud) of Foliocliq session tokens, shared by both APIs and API Gateway"
 
   validation {
     condition     = length(trimspace(var.session_token_audience)) > 0

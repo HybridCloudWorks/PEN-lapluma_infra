@@ -28,7 +28,7 @@ Particularly wanted, because these are the guarantees the design rests on rather
 - Any automated path that activates, approves, signs, or files rather than proposing.
 
 Out of scope: the unbuilt controls already recorded in [`REVIEW.md`](../REVIEW.md) and
-on the private LaPluma project boards. Those are known and tracked; a report restating one adds nothing. Findings
+on the private Foliocliq project boards. Those are known and tracked; a report restating one adds nothing. Findings
 about the *tracking* — a gap neither records — are very much in scope.
 
 ## Response

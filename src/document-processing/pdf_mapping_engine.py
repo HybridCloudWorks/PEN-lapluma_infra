@@ -447,7 +447,7 @@ class PdfMappingEngine:
             "title": blueprint.get("title"),
             "issuer": blueprint.get("issuer"),
             "officialPortalUrl": url,
-            "externalInstructions": "Filing occurs directly on the official agency portal. LaPluma prepares verified prerequisites.",
+            "externalInstructions": "Filing occurs directly on the official agency portal. Foliocliq prepares verified prerequisites.",
             "prerequisites": [],
         }
 
