@@ -8,6 +8,15 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
 
 ### Added
 
+- **The first health forms, as a preview.** `contracts/modules/health.json` and three Blueprints under
+  `blueprints/standard/health/`: patient intake (from USCDI Version 7), medicine list (from Form FDA 3664)
+  and records release (from 45 CFR 164.508(c)). Every blank cites its source. `SHARED_STANDARD` is the new
+  access scope for a form Foliocliq wrote: an institution sees one only when it is granted. The module is
+  a preview, the fixtures are made up, and `blueprints/standard/README.md` lists what has to happen before
+  real patient information is used.
+- **Modules and Blueprints are checked against each other.** A module package can name the Blueprint it
+  fills. CI then requires the same labels and roles, no question without a blank, and no required blank
+  that is never asked. No institution can be onboarded under a shared namespace.
 - **Form modules.** `contracts/modules/immigration.json` holds what used to be written into the app:
   the roles, starter questions, scanner rules and sources for its immigration packages.
   `contracts/schemas/form-module.schema.json` describes the format and `tools/form_modules.py` checks

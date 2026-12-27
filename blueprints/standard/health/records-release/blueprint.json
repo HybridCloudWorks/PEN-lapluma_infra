@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "namespace": "health",
+  "blueprintId": "records-release",
+  "moduleId": "health",
+  "revision": 1,
+  "title": "Permission to share health records",
+  "issuer": "Foliocliq standard form",
+  "preparationMode": "STATIC_ASSISTED",
+  "artifactType": "AUTHORED_TEMPLATE",
+  "accessScope": "SHARED_STANDARD",
+  "sources": [
+    {
+      "sourceId": "uscdi",
+      "authority": "HHS, Assistant Secretary for Technology Policy",
+      "title": "United States Core Data for Interoperability (USCDI), Version 7",
+      "url": "https://isp.healthit.gov/sites/default/files/2026-07/USCDI-Version-7-July-2026.pdf",
+      "edition": "Version 7, July 2026",
+      "reuse": "AUTHORED_FROM_STANDARD"
+    },
+    {
+      "sourceId": "cfr-164-508",
+      "authority": "U.S. Department of Health and Human Services",
+      "title": "45 CFR 164.508, Uses and disclosures for which an authorization is required",
+      "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.508",
+      "reuse": "AUTHORED_FROM_STANDARD"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": "patient",
+      "title": "Patient"
+    },
+    {
+      "sectionId": "sharing",
+      "title": "What is shared, and with whom"
+    },
+    {
+      "sectionId": "rights",
+      "title": "Your rights",
+      "description": "You can cancel this permission at any time by writing to the person or office that is sharing the records. Canceling does not undo what was already shared. You do not have to sign this to get treatment, payment, enrollment or benefits. Whoever receives the records may share them again, and federal privacy rules may no longer protect them. This form does not cover psychotherapy notes, which need their own permission."
+    },
+    {
+      "sectionId": "signature",
+      "title": "Signature"
+    }
+  ],
+  "fields": [
+    {
+      "canonicalPath": "person.name.family",
+      "sectionId": "patient",
+      "type": "string",
+      "label": "Last name",
+      "required": true,
+      "maxLength": 80,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Last Name"
+      }
+    },
+    {
+      "canonicalPath": "person.name.given",
+      "sectionId": "patient",
+      "type": "string",
+      "label": "First name",
+      "required": true,
+      "maxLength": 80,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: First Name"
+      }
+    },
+    {
+      "canonicalPath": "person.birth.date",
+      "sectionId": "patient",
+      "type": "date",
+      "label": "Date of birth",
+      "required": true,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "uscdi",
+        "location": "Patient Demographics/Information: Date of Birth"
+      }
+    },
+    {
+      "canonicalPath": "health.release.information",
+      "sectionId": "sharing",
+      "type": "string",
+      "label": "Information to share",
+      "required": true,
+      "maxLength": 1000,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "cfr-164-508",
+        "location": "(c)(1)(i)",
+        "reason": "The information has to be identified in a specific and meaningful fashion."
+      }
+    },
+    {
+      "canonicalPath": "health.release.from",
+      "sectionId": "sharing",
+      "type": "string",
+      "label": "Who may share it",
+      "required": true,
+      "maxLength": 300,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "cfr-164-508",
+        "location": "(c)(1)(ii)"
+      }
+    },
+    {
+      "canonicalPath": "health.release.to",
+      "sectionId": "sharing",
+      "type": "string",
+      "label": "Who may receive it",
+      "required": true,
+      "maxLength": 300,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "cfr-164-508",
+        "location": "(c)(1)(iii)"
+      }
+    },
+    {
+      "canonicalPath": "health.release.purpose",
+      "sectionId": "sharing",
+      "type": "string",
+      "label": "Purpose",
+      "required": true,
+      "maxLength": 300,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "cfr-164-508",
+        "location": "(c)(1)(iv)",
+        "reason": "\"At the request of the individual\" is enough when the individual starts the authorization and does not give a purpose."
+      }
+    },
+    {
+      "canonicalPath": "health.release.ends",
+      "sectionId": "sharing",
+      "type": "string",
+      "label": "When this permission ends",
+      "required": true,
+      "maxLength": 200,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "cfr-164-508",
+        "location": "(c)(1)(v)"
+      }
+    },
+    {
+      "canonicalPath": "health.release.signature",
+      "sectionId": "signature",
+      "type": "signature",
+      "label": "Signature of the patient or their representative",
+      "required": true,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "cfr-164-508",
+        "location": "(c)(1)(vi)"
+      }
+    },
+    {
+      "canonicalPath": "health.release.signed_on",
+      "sectionId": "signature",
+      "type": "date",
+      "label": "Date signed",
+      "required": true,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "cfr-164-508",
+        "location": "(c)(1)(vi)"
+      }
+    },
+    {
+      "canonicalPath": "health.release.representative",
+      "sectionId": "signature",
+      "type": "string",
+      "label": "Representative's name, if one signs",
+      "required": false,
+      "maxLength": 160,
+      "attributedRole": "PERSONAL_REPRESENTATIVE",
+      "source": {
+        "sourceId": "cfr-164-508",
+        "location": "(c)(1)(vi)"
+      }
+    },
+    {
+      "canonicalPath": "health.release.authority",
+      "sectionId": "signature",
+      "type": "string",
+      "label": "Representative's authority to act for the patient",
+      "required": false,
+      "maxLength": 300,
+      "attributedRole": "PERSONAL_REPRESENTATIVE",
+      "source": {
+        "sourceId": "cfr-164-508",
+        "location": "(c)(1)(vi)",
+        "reason": "If a personal representative signs, their authority to act for the individual has to be described."
+      }
+    }
+  ],
+  "evidenceRequirements": [],
+  "syntheticFixtures": [
+    {
+      "fixtureName": "made_up_person",
+      "expectedValid": true,
+      "inputValues": {
+        "person.name.family": "Sample",
+        "person.name.given": "Alex",
+        "person.birth.date": "1980-01-02",
+        "health.release.information": "Made-up: visit notes from 2025",
+        "health.release.from": "Example Clinic A",
+        "health.release.to": "Example Clinic B",
+        "health.release.purpose": "At my request",
+        "health.release.ends": "2027-12-31",
+        "health.release.signature": "(made-up signature)",
+        "health.release.signed_on": "2026-12-27"
+      }
+    },
+    {
+      "fixtureName": "missing_signature",
+      "expectedValid": false,
+      "inputValues": {
+        "person.name.family": "Sample",
+        "person.name.given": "Alex",
+        "person.birth.date": "1980-01-02",
+        "health.release.information": "Made-up: visit notes from 2025",
+        "health.release.from": "Example Clinic A",
+        "health.release.to": "Example Clinic B",
+        "health.release.purpose": "At my request",
+        "health.release.ends": "2027-12-31",
+        "health.release.signed_on": "2026-12-27"
+      }
+    }
+  ]
+}

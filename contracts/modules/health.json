@@ -1,0 +1,912 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "health",
+  "revision": 1,
+  "title": {
+    "en": "Health",
+    "es": "Salud"
+  },
+  "status": "PREVIEW",
+  "dataClass": "HEALTH",
+  "namespaces": [
+    "health"
+  ],
+  "sources": [
+    {
+      "sourceId": "uscdi",
+      "authority": "HHS, Assistant Secretary for Technology Policy",
+      "title": "United States Core Data for Interoperability (USCDI), Version 7",
+      "url": "https://isp.healthit.gov/sites/default/files/2026-07/USCDI-Version-7-July-2026.pdf",
+      "edition": "Version 7, July 2026",
+      "reuse": "AUTHORED_FROM_STANDARD"
+    },
+    {
+      "sourceId": "fda-3664",
+      "authority": "U.S. Food and Drug Administration",
+      "title": "My Medicine Record (Form FDA 3664)",
+      "url": "https://www.fda.gov/media/73856/download",
+      "edition": "03/11",
+      "reuse": "US_GOVERNMENT_WORK"
+    },
+    {
+      "sourceId": "cfr-164-508",
+      "authority": "U.S. Department of Health and Human Services",
+      "title": "45 CFR 164.508, Uses and disclosures for which an authorization is required",
+      "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.508",
+      "reuse": "AUTHORED_FROM_STANDARD"
+    }
+  ],
+  "roles": [
+    {
+      "code": "PATIENT",
+      "label": {
+        "en": "Patient",
+        "es": "Paciente"
+      },
+      "whenUnclear": "ASK"
+    },
+    {
+      "code": "PERSONAL_REPRESENTATIVE",
+      "label": {
+        "en": "Personal representative",
+        "es": "Representante personal"
+      },
+      "matchesRelationship": "GUARDIAN_OF",
+      "whenUnclear": "ASK"
+    }
+  ],
+  "relationships": [],
+  "documentTypes": [
+    {
+      "code": "INSURANCE_CARD",
+      "label": {
+        "en": "Health insurance card",
+        "es": "Tarjeta de seguro médico"
+      },
+      "handling": "READ"
+    },
+    {
+      "code": "MEDICINE_LABEL",
+      "label": {
+        "en": "Medicine label",
+        "es": "Etiqueta de medicina"
+      },
+      "handling": "READ"
+    }
+  ],
+  "identifiers": [],
+  "recognizers": [],
+  "packages": [
+    {
+      "packageCode": "HEALTH_PATIENT_INTAKE",
+      "blueprint": "health/patient-intake",
+      "starter": {
+        "sourceId": "uscdi",
+        "requiredRoles": [
+          "PATIENT"
+        ],
+        "evidenceFallbackRole": "PATIENT",
+        "fields": [
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.name.family",
+            "label": {
+              "en": "Last name",
+              "es": "Apellidos"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Last Name"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.name.given",
+            "label": {
+              "en": "First name",
+              "es": "Nombre"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: First Name"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.name.middle",
+            "label": {
+              "en": "Middle name or initial",
+              "es": "Segundo nombre o inicial"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Middle Name (Including middle initial)"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.name.previous",
+            "label": {
+              "en": "Previous name",
+              "es": "Nombre anterior"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Previous Name"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.birth.date",
+            "label": {
+              "en": "Date of birth",
+              "es": "Fecha de nacimiento"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Date of Birth"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.sex",
+            "label": {
+              "en": "Sex",
+              "es": "Sexo"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Sex"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.language.preferred",
+            "label": {
+              "en": "Preferred language",
+              "es": "Idioma preferido"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Preferred Language"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.language.interpreter",
+            "label": {
+              "en": "Interpreter needed",
+              "es": "Necesita intérprete"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Interpreter Needed",
+            "reason": {
+              "en": "Indicates whether a person needs language interpretation services.",
+              "es": "Indica si una persona necesita servicios de interpretación."
+            }
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.accommodation",
+            "label": {
+              "en": "Support needed for the visit",
+              "es": "Apoyo necesario para la visita"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Accommodation",
+            "reason": {
+              "en": "Supports and services necessary to access care.",
+              "es": "Apoyos y servicios necesarios para recibir atención."
+            }
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.address.current",
+            "label": {
+              "en": "Current address",
+              "es": "Dirección actual"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Current Address",
+            "reason": {
+              "en": "Where the person is located or may be contacted.",
+              "es": "Dónde está la persona o dónde se le puede contactar."
+            }
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.contact.phone",
+            "label": {
+              "en": "Phone number",
+              "es": "Número de teléfono"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Phone Number"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.contact.email",
+            "label": {
+              "en": "Email address",
+              "es": "Correo electrónico"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Email Address"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.related.name",
+            "label": {
+              "en": "Name of the person to contact",
+              "es": "Nombre de la persona de contacto"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Related Person's Name"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.related.relationship",
+            "label": {
+              "en": "Relationship to the patient",
+              "es": "Relación con el paciente"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Relationship Type"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.related.contact",
+            "label": {
+              "en": "How to reach them",
+              "es": "Cómo contactarla"
+            },
+            "formReference": "FDA 3664, My Personal Contacts: Emergency Contact, Contact Information",
+            "sourceId": "fda-3664"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.visit.reason",
+            "label": {
+              "en": "Reason for the visit",
+              "es": "Motivo de la visita"
+            },
+            "formReference": "USCDI v7, Problems: Problem",
+            "reason": {
+              "en": "Condition, diagnosis, or reason for seeking medical attention.",
+              "es": "Afección, diagnóstico o motivo para buscar atención médica."
+            }
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.insurance.status",
+            "label": {
+              "en": "Has health insurance",
+              "es": "Tiene seguro médico"
+            },
+            "formReference": "USCDI v7, Health Insurance Information: Health Insurance Coverage Status",
+            "reason": {
+              "en": "Presence or absence of health care insurance.",
+              "es": "Si hay o no seguro médico."
+            }
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.insurance.payer",
+            "label": {
+              "en": "Insurance company",
+              "es": "Compañía de seguros"
+            },
+            "formReference": "USCDI v7, Health Insurance Information: Health Insurance Payer"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.insurance.member",
+            "label": {
+              "en": "Member ID",
+              "es": "Número de miembro"
+            },
+            "formReference": "USCDI v7, Health Insurance Information: Health Insurance Member Identifier"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.insurance.group",
+            "label": {
+              "en": "Group number",
+              "es": "Número de grupo"
+            },
+            "formReference": "USCDI v7, Health Insurance Information: Health Insurance Group Identifier"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.insurance.relationship",
+            "label": {
+              "en": "Relationship to the person who holds the policy",
+              "es": "Relación con el titular de la póliza"
+            },
+            "formReference": "USCDI v7, Health Insurance Information: Relationship to Health Insurance Subscriber"
+          }
+        ],
+        "questions": [
+          {
+            "questionId": "q_name_family",
+            "canonicalPath": "person.name.family",
+            "inputKind": "TEXT",
+            "maxLength": 80,
+            "prompt": {
+              "en": "What is {person}'s last name?",
+              "es": "¿Cuáles son los apellidos de {person}?"
+            }
+          },
+          {
+            "questionId": "q_name_given",
+            "canonicalPath": "person.name.given",
+            "inputKind": "TEXT",
+            "maxLength": 80,
+            "prompt": {
+              "en": "What is {person}'s first name?",
+              "es": "¿Cuál es el nombre de {person}?"
+            }
+          },
+          {
+            "questionId": "q_name_middle",
+            "canonicalPath": "person.name.middle",
+            "inputKind": "TEXT",
+            "maxLength": 80,
+            "prompt": {
+              "en": "What is {person}'s middle name or initial, if any?",
+              "es": "¿Cuál es el segundo nombre o la inicial de {person}, si tiene?"
+            }
+          },
+          {
+            "questionId": "q_name_previous",
+            "canonicalPath": "person.name.previous",
+            "inputKind": "TEXT",
+            "maxLength": 160,
+            "prompt": {
+              "en": "What other name might {person}'s records be under, if any?",
+              "es": "¿Con qué otro nombre podrían estar los expedientes de {person}, si hay alguno?"
+            }
+          },
+          {
+            "questionId": "q_birth_date",
+            "canonicalPath": "person.birth.date",
+            "inputKind": "DATE",
+            "prompt": {
+              "en": "What is {person}'s date of birth?",
+              "es": "¿Cuál es la fecha de nacimiento de {person}?"
+            }
+          },
+          {
+            "questionId": "q_sex",
+            "canonicalPath": "person.sex",
+            "inputKind": "TEXT",
+            "maxLength": 40,
+            "prompt": {
+              "en": "What sex should be recorded for {person}?",
+              "es": "¿Qué sexo se debe registrar para {person}?"
+            }
+          },
+          {
+            "questionId": "q_language_preferred",
+            "canonicalPath": "person.language.preferred",
+            "inputKind": "TEXT",
+            "maxLength": 60,
+            "prompt": {
+              "en": "What language does {person} prefer?",
+              "es": "¿Qué idioma prefiere {person}?"
+            }
+          },
+          {
+            "questionId": "q_language_interpreter",
+            "canonicalPath": "person.language.interpreter",
+            "inputKind": "YES_NO",
+            "prompt": {
+              "en": "Does {person} need an interpreter?",
+              "es": "¿Necesita {person} un intérprete?"
+            }
+          },
+          {
+            "questionId": "q_accommodation",
+            "canonicalPath": "person.accommodation",
+            "inputKind": "TEXT",
+            "maxLength": 300,
+            "prompt": {
+              "en": "What support does {person} need to get care, such as a ramp or large print?",
+              "es": "¿Qué apoyo necesita {person} para recibir atención, como una rampa o letra grande?"
+            }
+          },
+          {
+            "questionId": "q_address_current",
+            "canonicalPath": "person.address.current",
+            "inputKind": "ADDRESS",
+            "maxLength": 300,
+            "prompt": {
+              "en": "What is {person}'s current address?",
+              "es": "¿Cuál es la dirección actual de {person}?"
+            }
+          },
+          {
+            "questionId": "q_contact_phone",
+            "canonicalPath": "person.contact.phone",
+            "inputKind": "TEXT",
+            "maxLength": 40,
+            "prompt": {
+              "en": "What phone number reaches {person}?",
+              "es": "¿A qué número de teléfono se puede llamar a {person}?"
+            }
+          },
+          {
+            "questionId": "q_contact_email",
+            "canonicalPath": "person.contact.email",
+            "inputKind": "TEXT",
+            "maxLength": 254,
+            "prompt": {
+              "en": "What email address reaches {person}?",
+              "es": "¿A qué correo electrónico se puede escribir a {person}?"
+            }
+          },
+          {
+            "questionId": "q_related_name",
+            "canonicalPath": "person.related.name",
+            "inputKind": "TEXT",
+            "maxLength": 160,
+            "prompt": {
+              "en": "Who should be contacted about {person}?",
+              "es": "¿A quién se debe contactar acerca de {person}?"
+            }
+          },
+          {
+            "questionId": "q_related_relationship",
+            "canonicalPath": "person.related.relationship",
+            "inputKind": "TEXT",
+            "maxLength": 80,
+            "prompt": {
+              "en": "How is that person related to {person}?",
+              "es": "¿Qué relación tiene esa persona con {person}?"
+            }
+          },
+          {
+            "questionId": "q_related_contact",
+            "canonicalPath": "person.related.contact",
+            "inputKind": "TEXT",
+            "maxLength": 160,
+            "prompt": {
+              "en": "How can {person}'s contact be reached?",
+              "es": "¿Cómo se puede contactar a la persona de contacto de {person}?"
+            }
+          },
+          {
+            "questionId": "q_visit_reason",
+            "canonicalPath": "health.visit.reason",
+            "inputKind": "TEXT",
+            "maxLength": 1000,
+            "prompt": {
+              "en": "Why is {person} being seen, in their own words?",
+              "es": "¿Por qué va {person} a consulta, en sus propias palabras?"
+            }
+          },
+          {
+            "questionId": "q_insurance_status",
+            "canonicalPath": "health.insurance.status",
+            "inputKind": "YES_NO",
+            "prompt": {
+              "en": "Does {person} have health insurance?",
+              "es": "¿Tiene {person} seguro médico?"
+            }
+          },
+          {
+            "questionId": "q_insurance_payer",
+            "canonicalPath": "health.insurance.payer",
+            "inputKind": "TEXT",
+            "maxLength": 160,
+            "prompt": {
+              "en": "Which company insures {person}, if any?",
+              "es": "¿Qué compañía asegura a {person}, si hay alguna?"
+            }
+          },
+          {
+            "questionId": "q_insurance_member",
+            "canonicalPath": "health.insurance.member",
+            "inputKind": "TEXT",
+            "maxLength": 60,
+            "prompt": {
+              "en": "What member ID is on {person}'s insurance card, if any?",
+              "es": "¿Qué número de miembro aparece en la tarjeta de seguro de {person}, si tiene?"
+            }
+          },
+          {
+            "questionId": "q_insurance_group",
+            "canonicalPath": "health.insurance.group",
+            "inputKind": "TEXT",
+            "maxLength": 60,
+            "prompt": {
+              "en": "What group number is on {person}'s insurance card, if any?",
+              "es": "¿Qué número de grupo aparece en la tarjeta de seguro de {person}, si tiene?"
+            }
+          },
+          {
+            "questionId": "q_insurance_relationship",
+            "canonicalPath": "health.insurance.relationship",
+            "inputKind": "TEXT",
+            "maxLength": 60,
+            "prompt": {
+              "en": "Whose insurance policy covers {person}: their own, or a relative's?",
+              "es": "¿De quién es la póliza que cubre a {person}: propia o de un familiar?"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "packageCode": "HEALTH_MEDICINE_LIST",
+      "blueprint": "health/medicine-list",
+      "starter": {
+        "sourceId": "fda-3664",
+        "requiredRoles": [
+          "PATIENT"
+        ],
+        "evidenceFallbackRole": "PATIENT",
+        "fields": [
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.name.family",
+            "label": {
+              "en": "Last name",
+              "es": "Apellidos"
+            },
+            "formReference": "FDA 3664, Name: Last"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.name.given",
+            "label": {
+              "en": "First name",
+              "es": "Nombre"
+            },
+            "formReference": "FDA 3664, Name: First"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.birth.date",
+            "label": {
+              "en": "Birth date",
+              "es": "Fecha de nacimiento"
+            },
+            "formReference": "FDA 3664, Birth Date"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.medicines_as_of",
+            "label": {
+              "en": "These are my medicines as of",
+              "es": "Estas son mis medicinas a partir del"
+            },
+            "formReference": "FDA 3664, These are my medicines as of"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.related.name",
+            "label": {
+              "en": "Emergency contact",
+              "es": "Contacto de emergencia"
+            },
+            "formReference": "FDA 3664, My Personal Contacts: Emergency Contact, Name"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.related.relationship",
+            "label": {
+              "en": "Relationship",
+              "es": "Relación"
+            },
+            "formReference": "FDA 3664, My Personal Contacts: Emergency Contact, Relationship"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.related.contact",
+            "label": {
+              "en": "Contact information",
+              "es": "Información de contacto"
+            },
+            "formReference": "FDA 3664, My Personal Contacts: Emergency Contact, Contact Information"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.doctor",
+            "label": {
+              "en": "Primary care physician",
+              "es": "Médico de cabecera"
+            },
+            "formReference": "FDA 3664, My Personal Contacts: Primary Care Physician"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.pharmacy",
+            "label": {
+              "en": "Pharmacy",
+              "es": "Farmacia"
+            },
+            "formReference": "FDA 3664, My Personal Contacts: Pharmacy/Drugstore"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.reactions",
+            "label": {
+              "en": "Allergic reaction or other problem I've had",
+              "es": "Reacción alérgica u otro problema que he tenido"
+            },
+            "formReference": "FDA 3664, Allergic Reaction or Other Problem I've Had With"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.history",
+            "label": {
+              "en": "My medical conditions and operations",
+              "es": "Mis afecciones y operaciones"
+            },
+            "formReference": "FDA 3664, My Medical Conditions and Operations"
+          }
+        ],
+        "questions": [
+          {
+            "questionId": "q_name_family",
+            "canonicalPath": "person.name.family",
+            "inputKind": "TEXT",
+            "maxLength": 80,
+            "prompt": {
+              "en": "What is {person}'s last name?",
+              "es": "¿Cuáles son los apellidos de {person}?"
+            }
+          },
+          {
+            "questionId": "q_name_given",
+            "canonicalPath": "person.name.given",
+            "inputKind": "TEXT",
+            "maxLength": 80,
+            "prompt": {
+              "en": "What is {person}'s first name?",
+              "es": "¿Cuál es el nombre de {person}?"
+            }
+          },
+          {
+            "questionId": "q_birth_date",
+            "canonicalPath": "person.birth.date",
+            "inputKind": "DATE",
+            "prompt": {
+              "en": "What is {person}'s birth date?",
+              "es": "¿Cuál es la fecha de nacimiento de {person}?"
+            }
+          },
+          {
+            "questionId": "q_medicines_as_of",
+            "canonicalPath": "health.medicines_as_of",
+            "inputKind": "DATE",
+            "prompt": {
+              "en": "What date is this list of {person}'s medicines for?",
+              "es": "¿De qué fecha es esta lista de medicinas de {person}?"
+            }
+          },
+          {
+            "questionId": "q_related_name",
+            "canonicalPath": "person.related.name",
+            "inputKind": "TEXT",
+            "maxLength": 160,
+            "prompt": {
+              "en": "Who is {person}'s emergency contact?",
+              "es": "¿Quién es el contacto de emergencia de {person}?"
+            }
+          },
+          {
+            "questionId": "q_related_relationship",
+            "canonicalPath": "person.related.relationship",
+            "inputKind": "TEXT",
+            "maxLength": 80,
+            "prompt": {
+              "en": "How is the emergency contact related to {person}?",
+              "es": "¿Qué relación tiene el contacto de emergencia con {person}?"
+            }
+          },
+          {
+            "questionId": "q_related_contact",
+            "canonicalPath": "person.related.contact",
+            "inputKind": "TEXT",
+            "maxLength": 160,
+            "prompt": {
+              "en": "How can {person}'s contact be reached?",
+              "es": "¿Cómo se puede contactar a la persona de contacto de {person}?"
+            }
+          },
+          {
+            "questionId": "q_doctor",
+            "canonicalPath": "health.doctor",
+            "inputKind": "TEXT",
+            "maxLength": 200,
+            "prompt": {
+              "en": "Who is {person}'s primary care physician, and how can they be reached?",
+              "es": "¿Quién es el médico de cabecera de {person}, y cómo se le puede contactar?"
+            }
+          },
+          {
+            "questionId": "q_pharmacy",
+            "canonicalPath": "health.pharmacy",
+            "inputKind": "TEXT",
+            "maxLength": 200,
+            "prompt": {
+              "en": "Which pharmacy does {person} use?",
+              "es": "¿Qué farmacia usa {person}?"
+            }
+          },
+          {
+            "questionId": "q_reactions",
+            "canonicalPath": "health.reactions",
+            "inputKind": "TEXT",
+            "maxLength": 1000,
+            "prompt": {
+              "en": "What reactions has {person} had to medicines, foods or anything else?",
+              "es": "¿Qué reacciones ha tenido {person} a medicinas, alimentos u otra cosa?"
+            }
+          },
+          {
+            "questionId": "q_history",
+            "canonicalPath": "health.history",
+            "inputKind": "TEXT",
+            "maxLength": 1000,
+            "prompt": {
+              "en": "What medical conditions and operations has {person} had?",
+              "es": "¿Qué afecciones y operaciones ha tenido {person}?"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "packageCode": "HEALTH_RECORDS_RELEASE",
+      "blueprint": "health/records-release",
+      "starter": {
+        "sourceId": "cfr-164-508",
+        "requiredRoles": [
+          "PATIENT"
+        ],
+        "evidenceFallbackRole": "PATIENT",
+        "fields": [
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.name.family",
+            "label": {
+              "en": "Last name",
+              "es": "Apellidos"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Last Name",
+            "sourceId": "uscdi"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.name.given",
+            "label": {
+              "en": "First name",
+              "es": "Nombre"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: First Name",
+            "sourceId": "uscdi"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "person.birth.date",
+            "label": {
+              "en": "Date of birth",
+              "es": "Fecha de nacimiento"
+            },
+            "formReference": "USCDI v7, Patient Demographics/Information: Date of Birth",
+            "sourceId": "uscdi"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.release.information",
+            "label": {
+              "en": "Information to share",
+              "es": "Información que se comparte"
+            },
+            "formReference": "45 CFR 164.508(c)(1)(i)",
+            "reason": {
+              "en": "The information has to be identified in a specific and meaningful fashion.",
+              "es": "La información se debe identificar de manera específica y clara."
+            }
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.release.from",
+            "label": {
+              "en": "Who may share it",
+              "es": "Quién puede compartirla"
+            },
+            "formReference": "45 CFR 164.508(c)(1)(ii)"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.release.to",
+            "label": {
+              "en": "Who may receive it",
+              "es": "Quién puede recibirla"
+            },
+            "formReference": "45 CFR 164.508(c)(1)(iii)"
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.release.purpose",
+            "label": {
+              "en": "Purpose",
+              "es": "Propósito"
+            },
+            "formReference": "45 CFR 164.508(c)(1)(iv)",
+            "reason": {
+              "en": "\"At the request of the individual\" is enough when the individual starts the authorization and does not give a purpose.",
+              "es": "\"A petición de la persona\" basta cuando la persona inicia la autorización y no indica un propósito."
+            }
+          },
+          {
+            "role": "PATIENT",
+            "canonicalPath": "health.release.ends",
+            "label": {
+              "en": "When this permission ends",
+              "es": "Cuándo termina este permiso"
+            },
+            "formReference": "45 CFR 164.508(c)(1)(v)"
+          }
+        ],
+        "questions": [
+          {
+            "questionId": "q_name_family",
+            "canonicalPath": "person.name.family",
+            "inputKind": "TEXT",
+            "maxLength": 80,
+            "prompt": {
+              "en": "What is {person}'s last name?",
+              "es": "¿Cuáles son los apellidos de {person}?"
+            }
+          },
+          {
+            "questionId": "q_name_given",
+            "canonicalPath": "person.name.given",
+            "inputKind": "TEXT",
+            "maxLength": 80,
+            "prompt": {
+              "en": "What is {person}'s first name?",
+              "es": "¿Cuál es el nombre de {person}?"
+            }
+          },
+          {
+            "questionId": "q_birth_date",
+            "canonicalPath": "person.birth.date",
+            "inputKind": "DATE",
+            "prompt": {
+              "en": "What is {person}'s date of birth?",
+              "es": "¿Cuál es la fecha de nacimiento de {person}?"
+            }
+          },
+          {
+            "questionId": "q_release_information",
+            "canonicalPath": "health.release.information",
+            "inputKind": "TEXT",
+            "maxLength": 1000,
+            "prompt": {
+              "en": "Which of {person}'s records should be shared? Name the kind of record and the dates.",
+              "es": "¿Qué expedientes de {person} se deben compartir? Indique el tipo de expediente y las fechas."
+            }
+          },
+          {
+            "questionId": "q_release_from",
+            "canonicalPath": "health.release.from",
+            "inputKind": "TEXT",
+            "maxLength": 300,
+            "prompt": {
+              "en": "Who has {person}'s records now?",
+              "es": "¿Quién tiene ahora los expedientes de {person}?"
+            }
+          },
+          {
+            "questionId": "q_release_to",
+            "canonicalPath": "health.release.to",
+            "inputKind": "TEXT",
+            "maxLength": 300,
+            "prompt": {
+              "en": "Who should receive {person}'s records?",
+              "es": "¿Quién debe recibir los expedientes de {person}?"
+            }
+          },
+          {
+            "questionId": "q_release_purpose",
+            "canonicalPath": "health.release.purpose",
+            "inputKind": "TEXT",
+            "maxLength": 300,
+            "prompt": {
+              "en": "What is the purpose of sharing {person}'s records? \"At my request\" is enough when the patient starts it.",
+              "es": "¿Con qué propósito se comparten los expedientes de {person}? \"A petición mía\" basta cuando lo inicia el paciente."
+            }
+          },
+          {
+            "questionId": "q_release_ends",
+            "canonicalPath": "health.release.ends",
+            "inputKind": "TEXT",
+            "maxLength": 200,
+            "prompt": {
+              "en": "On what date, or after what event, should permission to share {person}'s records end?",
+              "es": "¿En qué fecha, o después de qué evento, debe terminar el permiso para compartir los expedientes de {person}?"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
