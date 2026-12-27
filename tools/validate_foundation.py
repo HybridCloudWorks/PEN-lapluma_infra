@@ -1121,6 +1121,15 @@ def validate_form_modules() -> list[str]:
     return validate_all()
 
 
+def validate_blueprint_extensions() -> list[str]:
+    """An organization's committed form is exactly its extension applied to the standard one (app ADR-021)."""
+    try:
+        from blueprint_extension import check_all
+    except ImportError:
+        from tools.blueprint_extension import check_all
+    return check_all()
+
+
 def validate_uscis_manifest() -> list[str]:
     failures: list[str] = []
     try:
@@ -1470,6 +1479,7 @@ def main() -> int:
         *validate_review_index(),
         *validate_blueprints(),
         *validate_form_modules(),
+        *validate_blueprint_extensions(),
         *validate_uscis_manifest(),
         *validate_catalog_coverage_and_guidance(),
         *validate_identity_and_roles(),

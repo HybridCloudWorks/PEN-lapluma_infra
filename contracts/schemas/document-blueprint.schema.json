@@ -40,6 +40,16 @@
       "minimum": 1,
       "description": "Monotonic immutable revision number"
     },
+    "extends": {
+      "type": "object",
+      "description": "Set by tools/blueprint_extension.py: the standard form this organization's form was made from",
+      "required": ["blueprint", "revision"],
+      "properties": {
+        "blueprint": { "type": "string", "pattern": "^[a-z0-9_-]{2,64}/[a-z0-9_-]{2,64}$" },
+        "revision": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
     "title": {
       "type": "string",
       "minLength": 1,
@@ -139,6 +149,10 @@
             "enum": ["string", "date", "boolean", "choice", "signature", "number"]
           },
           "label": { "type": "string" },
+          "standardLabel": {
+            "type": "string",
+            "description": "The standard form's wording, kept when an organization uses its own"
+          },
           "required": { "type": "boolean", "default": false },
           "maxLength": { "type": "integer", "minimum": 1 },
           "characterSet": {
