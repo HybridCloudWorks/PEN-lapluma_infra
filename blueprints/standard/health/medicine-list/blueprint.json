@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "namespace": "health",
+  "blueprintId": "medicine-list",
+  "moduleId": "health",
+  "revision": 1,
+  "title": "Medicine list",
+  "issuer": "Foliocliq standard form",
+  "preparationMode": "STATIC_ASSISTED",
+  "artifactType": "AUTHORED_TEMPLATE",
+  "accessScope": "SHARED_STANDARD",
+  "sources": [
+    {
+      "sourceId": "fda-3664",
+      "authority": "U.S. Food and Drug Administration",
+      "title": "My Medicine Record (Form FDA 3664)",
+      "url": "https://www.fda.gov/media/73856/download",
+      "edition": "03/11",
+      "reuse": "US_GOVERNMENT_WORK"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": "person",
+      "title": "Who this list is for"
+    },
+    {
+      "sectionId": "medicines",
+      "title": "Medicines, vitamins and supplements",
+      "isRepeatable": true,
+      "maxOccurs": 30,
+      "overflowStrategy": "ATTACHMENT_ADDENDUM"
+    },
+    {
+      "sectionId": "contacts",
+      "title": "Who to call"
+    },
+    {
+      "sectionId": "history",
+      "title": "Reactions and health history"
+    }
+  ],
+  "fields": [
+    {
+      "canonicalPath": "person.name.family",
+      "sectionId": "person",
+      "type": "string",
+      "label": "Last name",
+      "required": true,
+      "maxLength": 80,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "Name: Last"
+      }
+    },
+    {
+      "canonicalPath": "person.name.given",
+      "sectionId": "person",
+      "type": "string",
+      "label": "First name",
+      "required": true,
+      "maxLength": 80,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "Name: First"
+      }
+    },
+    {
+      "canonicalPath": "person.birth.date",
+      "sectionId": "person",
+      "type": "date",
+      "label": "Birth date",
+      "required": true,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "Birth Date"
+      }
+    },
+    {
+      "canonicalPath": "health.medicines_as_of",
+      "sectionId": "person",
+      "type": "date",
+      "label": "These are my medicines as of",
+      "required": true,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "These are my medicines as of"
+      }
+    },
+    {
+      "canonicalPath": "health.medicines[].name",
+      "sectionId": "medicines",
+      "type": "string",
+      "label": "What I'm using",
+      "required": false,
+      "maxLength": 200,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "What I'm Using",
+        "reason": "Prescription medicines by brand and generic name, and over-the-counter ones by name and active ingredients."
+      }
+    },
+    {
+      "canonicalPath": "health.medicines[].appearance",
+      "sectionId": "medicines",
+      "type": "string",
+      "label": "What it looks like",
+      "required": false,
+      "maxLength": 200,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "What It Looks Like"
+      }
+    },
+    {
+      "canonicalPath": "health.medicines[].amount",
+      "sectionId": "medicines",
+      "type": "string",
+      "label": "How much",
+      "required": false,
+      "maxLength": 80,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "How Much"
+      }
+    },
+    {
+      "canonicalPath": "health.medicines[].directions",
+      "sectionId": "medicines",
+      "type": "string",
+      "label": "How and when I use it",
+      "required": false,
+      "maxLength": 300,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "How to Use / When to Use"
+      }
+    },
+    {
+      "canonicalPath": "health.medicines[].start",
+      "sectionId": "medicines",
+      "type": "date",
+      "label": "Start date",
+      "required": false,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "Start / Stop Dates"
+      }
+    },
+    {
+      "canonicalPath": "health.medicines[].stop",
+      "sectionId": "medicines",
+      "type": "date",
+      "label": "Stop date",
+      "required": false,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "Start / Stop Dates"
+      }
+    },
+    {
+      "canonicalPath": "health.medicines[].purpose",
+      "sectionId": "medicines",
+      "type": "string",
+      "label": "Why I'm using it, and notes",
+      "required": false,
+      "maxLength": 300,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "Why I'm Using / Notes"
+      }
+    },
+    {
+      "canonicalPath": "health.medicines[].advised_by",
+      "sectionId": "medicines",
+      "type": "string",
+      "label": "Who told me to use it, and how to reach them",
+      "required": false,
+      "maxLength": 200,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "Who Told Me to Use / How to Contact"
+      }
+    },
+    {
+      "canonicalPath": "person.related.name",
+      "sectionId": "contacts",
+      "type": "string",
+      "label": "Emergency contact",
+      "required": false,
+      "maxLength": 160,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "My Personal Contacts: Emergency Contact, Name"
+      }
+    },
+    {
+      "canonicalPath": "person.related.relationship",
+      "sectionId": "contacts",
+      "type": "string",
+      "label": "Relationship",
+      "required": false,
+      "maxLength": 80,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "My Personal Contacts: Emergency Contact, Relationship"
+      }
+    },
+    {
+      "canonicalPath": "person.related.contact",
+      "sectionId": "contacts",
+      "type": "string",
+      "label": "Contact information",
+      "required": false,
+      "maxLength": 160,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "My Personal Contacts: Emergency Contact, Contact Information"
+      }
+    },
+    {
+      "canonicalPath": "health.doctor",
+      "sectionId": "contacts",
+      "type": "string",
+      "label": "Primary care physician",
+      "required": false,
+      "maxLength": 200,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "My Personal Contacts: Primary Care Physician"
+      }
+    },
+    {
+      "canonicalPath": "health.pharmacy",
+      "sectionId": "contacts",
+      "type": "string",
+      "label": "Pharmacy",
+      "required": false,
+      "maxLength": 200,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "My Personal Contacts: Pharmacy/Drugstore"
+      }
+    },
+    {
+      "canonicalPath": "health.reactions",
+      "sectionId": "history",
+      "type": "string",
+      "label": "Allergic reaction or other problem I've had",
+      "required": false,
+      "maxLength": 1000,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "Allergic Reaction or Other Problem I've Had With"
+      }
+    },
+    {
+      "canonicalPath": "health.history",
+      "sectionId": "history",
+      "type": "string",
+      "label": "My medical conditions and operations",
+      "required": false,
+      "maxLength": 1000,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "fda-3664",
+        "location": "My Medical Conditions and Operations"
+      }
+    }
+  ],
+  "evidenceRequirements": [],
+  "syntheticFixtures": [
+    {
+      "fixtureName": "made_up_person",
+      "expectedValid": true,
+      "inputValues": {
+        "person.name.family": "Sample",
+        "person.name.given": "Alex",
+        "person.birth.date": "1980-01-02",
+        "health.medicines_as_of": "2026-12-27",
+        "health.reactions": "Made-up: none known"
+      }
+    },
+    {
+      "fixtureName": "missing_list_date",
+      "expectedValid": false,
+      "inputValues": {
+        "person.name.family": "Sample",
+        "person.name.given": "Alex",
+        "person.birth.date": "1980-01-02",
+        "health.reactions": "Made-up: none known"
+      }
+    }
+  ]
+}

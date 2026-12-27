@@ -27,7 +27,7 @@ fails the build.
 | Path | Contents |
 |------|----------|
 | `contracts/` | OpenAPI 3.1 catalog contract, the workflow and upload contracts under `openapi/`, and the iOS package-compatibility handshake |
-| `blueprints/` | Document Blueprint definitions (`official/`, `institutional/`, `external/`) for the Document Library |
+| `blueprints/` | Document Blueprint definitions (`official/`, `standard/`, `institutional/`, `external/`) for the Document Library |
 | `infra/terraform/` | GCP Terraform: `bootstrap/`, reusable `modules/`, and `environments/` for `dev`, `staging`, and `pilot` |
 | `infra/` | Also holds the superseded Azure scaffold (subscription-scope Bicep entrypoint, modules, and the AZD parameter file), PostgreSQL migrations in `sql/`, and `scripts/` |
 | `src/core-api/` | .NET 10 catalog and health API |

@@ -6,6 +6,30 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
 
 ## Unreleased
 
+### Added
+
+- **An organization's own form.** `tools/blueprint_extension.py` combines a standard form with a short
+  `extension.json` that says only what is different: added questions, wording, what is left out, what is
+  required and the order. It refuses anything that would change what a standard question means. A
+  made-up clinic is worked through in `blueprints/institutional/example-clinic-intake/`.
+- **The first health forms, as a preview.** `contracts/modules/health.json` and three Blueprints under
+  `blueprints/standard/health/`: patient intake (from USCDI Version 7), medicine list (from Form FDA 3664)
+  and records release (from 45 CFR 164.508(c)). Every blank cites its source. `SHARED_STANDARD` is the new
+  access scope for a form Foliocliq wrote: an institution sees one only when it is granted. The module is
+  a preview, the fixtures are made up, and `blueprints/standard/README.md` lists what has to happen before
+  real patient information is used.
+- **Modules and Blueprints are checked against each other.** A module package can name the Blueprint it
+  fills. CI then requires the same labels and roles, no question without a blank, and no required blank
+  that is never asked. No institution can be onboarded under a shared namespace.
+- **Form modules.** `contracts/modules/immigration.json` holds what used to be written into the app:
+  the roles, starter questions, scanner rules and sources for its immigration packages.
+  `contracts/schemas/form-module.schema.json` describes the format and `tools/form_modules.py` checks
+  every module in CI. The app ships the same bytes and both repositories pin the digest. The design is
+  ADR-021 in the app repository.
+- **Fields can cite their source.** A Blueprint may declare `moduleId` and `sources`; once it declares
+  sources, every field has to say which one it comes from and where. A document with no right to reuse
+  cannot be listed. Existing Blueprints declare none and are unaffected.
+
 ### Changed
 
 - **The product is now Foliocliq.** Docs, contract titles, .NET projects and namespaces

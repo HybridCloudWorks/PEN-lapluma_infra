@@ -1,0 +1,128 @@
+{
+  "namespace": "example_clinic",
+  "blueprintId": "new-patient",
+  "revision": 1,
+  "title": "New patient form",
+  "issuer": "Example Riverside Clinic (made up)",
+  "extends": {
+    "blueprint": "health/patient-intake",
+    "revision": 1
+  },
+  "sources": [
+    {
+      "sourceId": "clinic-form",
+      "authority": "Example Riverside Clinic (made up)",
+      "title": "New patient form, one page",
+      "url": "https://example.org/new-patient-form",
+      "reuse": "ORGANIZATION_OWNED"
+    }
+  ],
+  "relabel": [
+    {
+      "canonicalPath": "health.visit.reason",
+      "label": "What brings you in today?"
+    },
+    {
+      "canonicalPath": "person.contact.phone",
+      "label": "Best phone number"
+    },
+    {
+      "canonicalPath": "person.related.name",
+      "label": "Emergency contact"
+    }
+  ],
+  "omit": [
+    "person.name.previous",
+    "health.conditions[].onset",
+    "health.insurance.relationship"
+  ],
+  "require": [
+    "person.contact.phone"
+  ],
+  "sections": [
+    {
+      "sectionId": "clinic",
+      "title": "For our office"
+    }
+  ],
+  "fields": [
+    {
+      "canonicalPath": "org.voicemail_ok",
+      "sectionId": "contact",
+      "type": "boolean",
+      "label": "May we leave a voicemail?",
+      "required": true,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "clinic-form",
+        "location": "Line 6"
+      }
+    },
+    {
+      "canonicalPath": "org.appointment_time",
+      "sectionId": "clinic",
+      "type": "choice",
+      "label": "Best time for appointments",
+      "required": false,
+      "choices": [
+        "Morning",
+        "Afternoon",
+        "Evening"
+      ],
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "clinic-form",
+        "location": "Line 14"
+      }
+    },
+    {
+      "canonicalPath": "org.heard_about_us",
+      "sectionId": "clinic",
+      "type": "string",
+      "label": "How did you hear about us?",
+      "required": false,
+      "maxLength": 200,
+      "attributedRole": "PATIENT",
+      "source": {
+        "sourceId": "clinic-form",
+        "location": "Line 15"
+      }
+    }
+  ],
+  "order": [
+    "visit",
+    "patient",
+    "contact",
+    "related",
+    "insurance",
+    "medicines",
+    "allergies",
+    "conditions",
+    "clinic"
+  ],
+  "syntheticFixtures": [
+    {
+      "fixtureName": "made_up_person",
+      "expectedValid": true,
+      "inputValues": {
+        "person.name.family": "Sample",
+        "person.name.given": "Alex",
+        "person.birth.date": "1980-01-02",
+        "person.contact.phone": "555-0100",
+        "org.voicemail_ok": false,
+        "health.visit.reason": "Made-up reason: yearly check-up"
+      }
+    },
+    {
+      "fixtureName": "missing_the_clinics_required_phone",
+      "expectedValid": false,
+      "inputValues": {
+        "person.name.family": "Sample",
+        "person.name.given": "Alex",
+        "person.birth.date": "1980-01-02",
+        "org.voicemail_ok": false,
+        "health.visit.reason": "Made-up reason: yearly check-up"
+      }
+    }
+  ]
+}
