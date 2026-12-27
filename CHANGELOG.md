@@ -8,6 +8,14 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
 
 ### Changed
 
+- **The product is now Foliocliq.** Docs, contract titles, .NET projects and namespaces
+  (`Foliocliq.CoreApi`, `Foliocliq.WorkflowApi`), container entry points, log categories, and tool output
+  carry the new name. The workflow contract digest moves with its title, and the app repository
+  carries the same bytes. Live names stay as they are: cloud resources and their Terraform display names,
+  database roles, `lapluma://` sign-in callback, problem type URNs, environment variables, and the
+  Entra application. SQL migrations are untouched because their checksums are recorded. The app
+  repository's ADR-020 lists what changing each would cause.
+
 - **Every live name is Foliocliq too.** Google Cloud resources (`lp-` is now `fc-`), projects,
   databases, roles, service accounts and the HCP workspace; the `foliocliq://` sign-in callback; the
   `urn:foliocliq:problem:` types; `FOLIOCLIQ_*` variables; and the `foliocliq-app-0.2` contract
@@ -22,14 +30,6 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
 
 - **The cleanup tool targets Foliocliq by default.** `--target lapluma` still removes the old
   environments. A test fails if Terraform names something the tool wouldn't find.
-
-- **The product is now Foliocliq.** Docs, contract titles, .NET projects and namespaces
-  (`Foliocliq.CoreApi`, `Foliocliq.WorkflowApi`), container entry points, log categories, and tool output
-  carry the new name. The workflow contract digest moves with its title, and the app repository
-  carries the same bytes. Live names stay as they are: cloud resources and their Terraform display names,
-  database roles, `lapluma://` sign-in callback, problem type URNs, environment variables, and the
-  Entra application. SQL migrations are untouched because their checksums are recorded. The app
-  repository's ADR-020 lists what changing each would cause.
 
 - **.NET packages brought up to date in one step.** `Npgsql` 9.0.5 to 11.0.0, `Microsoft.Data.SqlClient`
   7.1.1 to 8.0.0 with `System.Security.Cryptography.Pkcs` 10.0.16, and the minor and patch updates
