@@ -15,12 +15,6 @@ variable "environment" {
   default     = "dev"
 }
 
-variable "github_repository" {
-  description = "GitHub repository for Workload Identity Federation"
-  type        = string
-  default     = "HybridCloudWorks/PEN-lapluma_infra"
-}
-
 variable "session_token_issuer" {
   description = "Issuer of Foliocliq session tokens and this environment's public API base URL: https://<API Gateway hostname> (terraform output gateway_url) or the custom domain in front of it, no trailing slash"
   type        = string
@@ -29,7 +23,7 @@ variable "session_token_issuer" {
 variable "session_token_audience" {
   description = "Audience of Foliocliq session tokens, shared by both APIs and API Gateway"
   type        = string
-  default     = "lapluma-api-dev"
+  default     = "foliocliq-api-dev"
 }
 
 variable "session_token_jwks_uri" {

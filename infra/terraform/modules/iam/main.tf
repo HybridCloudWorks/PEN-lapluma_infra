@@ -33,15 +33,15 @@ resource "google_iam_workload_identity_pool_provider" "github_provider" {
 }
 
 resource "google_service_account" "deployment_sa" {
-  account_id   = "lp-deployer-${var.environment}"
-  display_name = "LaPluma Deployment SA (${var.environment})"
+  account_id   = "fc-deployer-${var.environment}"
+  display_name = "Foliocliq Deployment SA (${var.environment})"
   description  = "CI/CD deployment runner authenticated via GitHub OIDC federation"
 }
 
 resource "google_service_account_iam_member" "deployment_workload_identity_user" {
   service_account_id = google_service_account.deployment_sa.name
   role               = "roles/iam.workloadIdentityUser"
-  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github_pool.name}/attribute.repository/${var.github_repository}"
+  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github_pool.name}/attribute.repository_id/${var.github_repository_id}"
 }
 
 # ------------------------------------------------------------------------------
@@ -50,40 +50,40 @@ resource "google_service_account_iam_member" "deployment_workload_identity_user"
 
 # Core API Identity
 resource "google_service_account" "core_api_sa" {
-  account_id   = "lp-core-api-${var.environment}"
-  display_name = "LaPluma Core API SA (${var.environment})"
+  account_id   = "fc-core-api-${var.environment}"
+  display_name = "Foliocliq Core API SA (${var.environment})"
 }
 
 # Workflow API Identity
 resource "google_service_account" "workflow_api_sa" {
-  account_id   = "lp-wf-api-${var.environment}"
-  display_name = "LaPluma Workflow API SA (${var.environment})"
+  account_id   = "fc-wf-api-${var.environment}"
+  display_name = "Foliocliq Workflow API SA (${var.environment})"
 }
 
 # Document Processing Worker Identity (Strictly isolated from SQL)
 resource "google_service_account" "processing_worker_sa" {
-  account_id   = "lp-proc-worker-${var.environment}"
-  display_name = "LaPluma Processing Worker SA (${var.environment})"
+  account_id   = "fc-proc-worker-${var.environment}"
+  display_name = "Foliocliq Processing Worker SA (${var.environment})"
   description  = "Untrusted document processing worker. Denied direct database routes and credentials."
 }
 
 # Acquisition Job Identity
 resource "google_service_account" "acquisition_sa" {
-  account_id   = "lp-acq-runner-${var.environment}"
-  display_name = "LaPluma Official Form Acquisition SA (${var.environment})"
+  account_id   = "fc-acq-runner-${var.environment}"
+  display_name = "Foliocliq Official Form Acquisition SA (${var.environment})"
 }
 
 # API Gateway Identity (assumed by API Gateway to securely invoke backends)
 resource "google_service_account" "gateway_sa" {
-  account_id   = "lp-gw-${var.environment}"
-  display_name = "LaPluma API Gateway SA (${var.environment})"
+  account_id   = "fc-gw-${var.environment}"
+  display_name = "Foliocliq API Gateway SA (${var.environment})"
   description  = "Identity assumed by API Gateway to invoke backend Cloud Run services"
 }
 
 # Pub/Sub Push Invoker Identity
 resource "google_service_account" "pubsub_invoker_sa" {
-  account_id   = "lp-ps-invoker-${var.environment}"
-  display_name = "LaPluma Pub/Sub Push Invoker SA (${var.environment})"
+  account_id   = "fc-ps-invoker-${var.environment}"
+  display_name = "Foliocliq Pub/Sub Push Invoker SA (${var.environment})"
   description  = "Service account used by Cloud Pub/Sub push subscriptions to invoke Cloud Run worker endpoints"
 }
 

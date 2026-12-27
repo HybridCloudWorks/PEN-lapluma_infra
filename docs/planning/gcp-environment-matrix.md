@@ -12,12 +12,12 @@ Foliocliq provisions three completely isolated Google Cloud Platform (GCP) envir
 
 | Attribute | Dev (`dev`) | Staging (`staging`) | Pilot (`pilot`) |
 | :--- | :--- | :--- | :--- |
-| **GCP Project ID** | `lapluma-dev-gcp` | `lapluma-staging-gcp` | `lapluma-pilot-gcp` |
+| **GCP Project ID** | `foliocliq-dev` | `foliocliq-staging` | `foliocliq-pilot` |
 | **Project Number** | Assigned at creation | Assigned at creation | Assigned at creation |
 | **Primary Region** | `us-central1` | `us-central1` | `us-central1` |
 | **Environment Role** | Rapid developer sandbox & unit verification | Pre-production integration & release validation | Production customer pilot (<$100/mo hard cap) |
 | **Data Classification** | **Synthetic Only** (Strict prohibition of PII) | **Synthetic Only** (Reconciled test fixtures) | **Production Pilot PII** (Encrypted & isolated) |
-| **VPC Network** | `vpc-lapluma-dev` (`10.10.0.0/20`) | `vpc-lapluma-staging` (`10.20.0.0/20`) | `vpc-lapluma-pilot` (`10.30.0.0/20`) |
+| **VPC Network** | `vpc-foliocliq-dev` (`10.10.0.0/20`) | `vpc-foliocliq-staging` (`10.20.0.0/20`) | `vpc-foliocliq-pilot` (`10.30.0.0/20`) |
 | **Cross-Project Peering** | **None** (Disallowed) | **None** (Disallowed) | **None** (Disallowed) |
 | **Database Engine** | Cloud SQL PostgreSQL 16 | Cloud SQL PostgreSQL 16 | Cloud SQL PostgreSQL 16 |
 | **Database Tier** | `db-g1-small` (1 vCPU, 1.7 GB RAM) | `db-g1-small` (1 vCPU, 1.7 GB RAM) | `db-g1-small` (1 vCPU, 1.7 GB RAM) |
@@ -26,10 +26,10 @@ Foliocliq provisions three completely isolated Google Cloud Platform (GCP) envir
 | **Automated DB Backups** | Disabled (Ephemeral) | Enabled (7-day retention) | Enabled (14-day retention + PITR) |
 | **Compute Engine** | Cloud Run v2 (Scale-to-zero) | Cloud Run v2 (Scale-to-zero) | Cloud Run v2 (Scale-to-zero, max 1 instance) |
 | **Cloud Run Ingress** | Internal + Cloud Load Balancing/Gateway | Internal + Cloud Load Balancing/Gateway | Internal + Cloud Load Balancing/Gateway |
-| **Cloud Run Invoker IAM** | Restricted to `lp-gw-dev` SA | Restricted to `lp-gw-staging` SA | Restricted to `lp-gw-pilot` SA |
-| **API Gateway** | `gw-lapluma-dev` | `gw-lapluma-staging` | `gw-lapluma-pilot` |
-| **OIDC Audience** | `api://lapluma-workforce-dev` | `api://lapluma-workforce-staging` | `api://lapluma-workforce-pilot` |
-| **Storage Buckets** | `gs://lapluma-dev-*` | `gs://lapluma-staging-*` | `gs://lapluma-pilot-*` |
+| **Cloud Run Invoker IAM** | Restricted to `fc-gw-dev` SA | Restricted to `fc-gw-staging` SA | Restricted to `fc-gw-pilot` SA |
+| **API Gateway** | `gw-foliocliq-dev` | `gw-foliocliq-staging` | `gw-foliocliq-pilot` |
+| **OIDC Audience** | `api://foliocliq-workforce-dev` | `api://foliocliq-workforce-staging` | `api://foliocliq-workforce-pilot` |
+| **Storage Buckets** | `gs://foliocliq-dev-*` | `gs://foliocliq-staging-*` | `gs://foliocliq-pilot-*` |
 | **Bucket Access Control** | Uniform Bucket-Level Access (UBLA) | Uniform Bucket-Level Access (UBLA) | Uniform Bucket-Level Access (UBLA) |
 | **Public Access Prevention** | `enforced` | `enforced` | `enforced` |
 | **Soft Delete Policy** | 7 days | 7 days | 7 days |
@@ -42,14 +42,14 @@ Foliocliq provisions three completely isolated Google Cloud Platform (GCP) envir
 ## 2. Security Boundaries & Invariants
 
 ### 2.1 Complete Project Separation
-- **No Shared IAM Roles:** Service accounts in `lapluma-dev-gcp` have zero permissions in `lapluma-staging-gcp` or `lapluma-pilot-gcp`.
+- **No Shared IAM Roles:** Service accounts in `foliocliq-dev` have zero permissions in `foliocliq-staging` or `foliocliq-pilot`.
 - **Workload Identity Federation:** GitHub Actions authenticates via project-specific Workload Identity Pools (`pool-github-${env}`). Tokens are strictly scoped to the repository's immutable `repository_id` and `repository_owner_id` and to `refs/heads/main` (`infra/terraform/modules/iam`; applied to the live provider by `infra/scripts/setup-deploy-identity.ps1`).
 - **No Network Bridges:** Inter-project VPC peering is prohibited. Microservices communicate solely across API Gateway with verified cryptographic assertions.
 
 ### 2.2 Strict Synthetic Data Boundaries (Dev & Staging)
 - **Zero Real PII:** Developers and automated tests must never upload real applicant names, Alien Registration Numbers, Social Security Numbers, or scanned identifying documents to Dev or Staging.
 - **Fixture Enforcement:** Automated tests and seeds must use the standardized synthetic fixtures (`tests/fixtures/`, synthetic blueprints, and deterministic fake identities).
-- **Audit Requirement:** Any introduction of live applicant data outside `lapluma-pilot-gcp` constitutes an immediate security incident requiring project-level crypto-shredding.
+- **Audit Requirement:** Any introduction of live applicant data outside `foliocliq-pilot` constitutes an immediate security incident requiring project-level crypto-shredding.
 
 ### 2.3 Lean Pilot Budget & Scale-to-Zero Architecture
 - The pilot environment is engineered to operate strictly beneath the **$100/mo** budget ceiling:
@@ -70,7 +70,7 @@ Every pull request in `PEN-lapluma_infra` and `PEN-lapluma_app` must execute:
 3. Contract synchronization tests (`tools/validate_foundation.py`, `tools/run_test_suites.py`).
 
 ### 3.2 Human Authorization Gate for Pilot Apply
-- **Automated Apply Prohibited on Pilot:** CI pipelines are never granted permissions to execute `terraform apply` against `lapluma-pilot-gcp` unattended.
+- **Automated Apply Prohibited on Pilot:** CI pipelines are never granted permissions to execute `terraform apply` against `foliocliq-pilot` unattended.
 - **Dual-Custody Sign-Off:**
   1. A speculative `terraform plan -out=pilot.tfplan` is generated by CI or an authorized engineer.
   2. The plan is reviewed by an independent reviewer (`reviewer != author`).

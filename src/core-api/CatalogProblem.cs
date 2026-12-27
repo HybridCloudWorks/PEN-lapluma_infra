@@ -43,7 +43,7 @@ public static class CatalogProblem
                 status,
                 correlationId);
 
-        return new($"urn:lapluma:problem:{type}", title, status, null, correlationId);
+        return new($"urn:foliocliq:problem:{type}", title, status, null, correlationId);
     }
 
     public static IResult Result(HttpContext context, string type, string title, int status) =>

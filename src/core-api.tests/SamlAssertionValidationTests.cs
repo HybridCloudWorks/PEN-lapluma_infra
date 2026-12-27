@@ -32,7 +32,7 @@ public sealed class SamlAssertionValidationTests : IDisposable
         var xml = _provider.GenerateSpMetadataXml(_provider.SpEntityId, _provider.SpAcsBaseUrl);
 
         Assert.Contains("md:EntityDescriptor", xml);
-        Assert.Contains("entityID=\"https://api.lapluma.app/auth/saml/metadata\"", xml);
+        Assert.Contains("entityID=\"https://api.foliocliq.example/auth/saml/metadata\"", xml);
         Assert.Contains("md:AssertionConsumerService", xml);
         Assert.Contains("WantAssertionsSigned=\"true\"", xml);
         Assert.Contains("urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST", xml);
@@ -47,7 +47,7 @@ public sealed class SamlAssertionValidationTests : IDisposable
         Assert.NotNull(request);
         Assert.StartsWith("_", request.Id);
         Assert.StartsWith($"{TestIdentityProvider.GoogleEntityId}/sso?SAMLRequest=", request.RedirectUrl);
-        Assert.Equal("https://api.lapluma.app/auth/saml/acs/tenant_hybridcloudworks", request.AssertionConsumerServiceUrl);
+        Assert.Equal("https://api.foliocliq.example/auth/saml/acs/tenant_hybridcloudworks", request.AssertionConsumerServiceUrl);
     }
 
     [Theory]

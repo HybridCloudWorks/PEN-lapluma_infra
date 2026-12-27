@@ -101,7 +101,7 @@ public sealed class WorkflowApiTests : IClassFixture<AuthenticatedFactory>
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal(
-            "urn:lapluma:problem:clients-query-invalid",
+            "urn:foliocliq:problem:clients-query-invalid",
             (await ReadJson(response)).GetProperty("type").GetString());
     }
 
@@ -127,7 +127,7 @@ public sealed class WorkflowApiTests : IClassFixture<AuthenticatedFactory>
             HttpMethod.Post, "/v1/clients", new { displayLabel = "A Different Label" }, key));
         Assert.Equal(HttpStatusCode.Conflict, conflict.StatusCode);
         Assert.Equal(
-            "urn:lapluma:problem:idempotency-key-conflict",
+            "urn:foliocliq:problem:idempotency-key-conflict",
             (await ReadJson(conflict)).GetProperty("type").GetString());
     }
 
@@ -139,7 +139,7 @@ public sealed class WorkflowApiTests : IClassFixture<AuthenticatedFactory>
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal(
-            "urn:lapluma:problem:idempotency-key-required",
+            "urn:foliocliq:problem:idempotency-key-required",
             (await ReadJson(response)).GetProperty("type").GetString());
     }
 
@@ -151,7 +151,7 @@ public sealed class WorkflowApiTests : IClassFixture<AuthenticatedFactory>
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal(
-            "urn:lapluma:problem:idempotency-key-required",
+            "urn:foliocliq:problem:idempotency-key-required",
             (await ReadJson(response)).GetProperty("type").GetString());
     }
 
@@ -177,7 +177,7 @@ public sealed class WorkflowApiTests : IClassFixture<AuthenticatedFactory>
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         var body = await ReadJson(response);
-        Assert.Equal("urn:lapluma:problem:not-found", body.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:not-found", body.GetProperty("type").GetString());
         Assert.NotEqual(Guid.Empty, body.GetProperty("correlationId").GetGuid());
     }
 
@@ -272,7 +272,7 @@ public sealed class WorkflowApiTests : IClassFixture<AuthenticatedFactory>
 
         Assert.Equal(HttpStatusCode.NotImplemented, response.StatusCode);
         Assert.Equal(
-            "urn:lapluma:problem:not-implemented",
+            "urn:foliocliq:problem:not-implemented",
             (await ReadJson(response)).GetProperty("type").GetString());
     }
 

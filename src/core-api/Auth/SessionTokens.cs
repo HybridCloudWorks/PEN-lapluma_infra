@@ -24,7 +24,7 @@ public sealed class SessionTokenKeys
     public const string SigningKeySetting = "SessionTokens:SigningKeyPem";
     public const int MinimumKeySizeBits = 2048;
 
-    private static readonly byte[] DerivationSalt = Encoding.UTF8.GetBytes("lapluma session signing key derivation v1");
+    private static readonly byte[] DerivationSalt = Encoding.UTF8.GetBytes("foliocliq session signing key derivation v1");
 
     // HKDF pseudorandom key extracted from the private key, so purpose-specific symmetric keys
     // can be derived without keeping a second copy of the key material around.

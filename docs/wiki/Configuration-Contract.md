@@ -4,7 +4,7 @@ title: "Configuration contract"
 
 # Configuration contract
 
-Every non-secret configuration input the `lapluma-infra-0.0` foundation consumes, its expected
+Every non-secret configuration input the `foliocliq-infra-0.0` foundation consumes, its expected
 format, the role that owns the value, and the component that consumes it.
 
 This page is the **contract**. It does not track whether a value has been supplied or approved:
@@ -64,20 +64,20 @@ parameters into the `network`, `observability`, `security`, `messaging`, and `da
 | `AZURE_SQL_ENTRA_ADMIN_OBJECT_ID` | Entra group GUID | Data and platform | SQL Entra-only administrator |
 | `AZURE_SQL_ENTRA_ADMIN_DISPLAY_NAME` | Entra group display name | Data and platform | SQL administrator metadata |
 | `AZURE_HSM_INITIAL_ADMIN_OBJECT_ID` | Entra principal GUID | CISO and platform | Managed HSM bootstrap; the PIM-versus-group decision is still open |
-| `LAPLUMA_VNET_ADDRESS_PREFIX` | Ratified `10.42.0.0/16` | Network | VNet address space |
-| `LAPLUMA_CORE_SUBNET_PREFIX` | Ratified `10.42.0.0/23` | Network | Core ACA environment |
-| `LAPLUMA_PROCESSING_SUBNET_PREFIX` | Ratified `10.42.2.0/23` | Network | Processing ACA environment |
-| `LAPLUMA_AI_SUBNET_PREFIX` | Ratified `10.42.4.0/23` | Network | AI ACA environment |
-| `LAPLUMA_FUNCTIONS_SUBNET_PREFIX` | Ratified `10.42.6.0/24` | Network | Functions integration |
-| `LAPLUMA_PRIVATE_ENDPOINTS_SUBNET_PREFIX` | Ratified `10.42.7.0/24` | Network | Private endpoints |
-| `LAPLUMA_APIM_SUBNET_PREFIX` | Ratified `10.42.8.0/24` | Network | API Management edge; reserved ahead of the APIM resource |
+| `FOLIOCLIQ_VNET_ADDRESS_PREFIX` | Ratified `10.42.0.0/16` | Network | VNet address space |
+| `FOLIOCLIQ_CORE_SUBNET_PREFIX` | Ratified `10.42.0.0/23` | Network | Core ACA environment |
+| `FOLIOCLIQ_PROCESSING_SUBNET_PREFIX` | Ratified `10.42.2.0/23` | Network | Processing ACA environment |
+| `FOLIOCLIQ_AI_SUBNET_PREFIX` | Ratified `10.42.4.0/23` | Network | AI ACA environment |
+| `FOLIOCLIQ_FUNCTIONS_SUBNET_PREFIX` | Ratified `10.42.6.0/24` | Network | Functions integration |
+| `FOLIOCLIQ_PRIVATE_ENDPOINTS_SUBNET_PREFIX` | Ratified `10.42.7.0/24` | Network | Private endpoints |
+| `FOLIOCLIQ_APIM_SUBNET_PREFIX` | Ratified `10.42.8.0/24` | Network | API Management edge; reserved ahead of the APIM resource |
 | `ASPNETCORE_URLS` | Container default `http://+:8080` | Backend | Core API and Workflow API listen address, set in each service's Dockerfile |
 | `Catalog__Source` | `sql` or `fixture` | Backend | Which catalog the Core API serves; set to `sql` in `infra/modules/compute.bicep`, and an unrecognised value refuses to start |
 | `Catalog__SqlServer` / `Catalog__SqlDatabase` | Generated server FQDN and database name | Platform | Core API catalog connection, assembled with `ActiveDirectoryDefault`; never a connection string |
 | `Catalog__CosmosEndpoint` | Generated account endpoint URI | Platform | Rebuildable projection writer |
 | `Workflow__Source` | `fixture` | Backend | Which workflow store the Workflow API serves. It has no default: unset refuses to start, so a deployment always states what it serves. The durable store is backlog item **5.8** |
 | `Workflow__QuarantineBlobEndpoint` | Generated blob endpoint URI, or empty | Platform | Account the Workflow API mints write-only upload SAS against. Empty leaves upload issuing fail-closed, answering 503 rather than a URL that cannot work |
-| `Workflow__GcsQuarantineBucket` | `lp-quarantine-<env>-<project>`, or empty | Platform | GCP: the bucket the Workflow API issues V4 signed `PUT` URLs for, set by `modules/compute`. Empty leaves upload issuing fail-closed (503) |
+| `Workflow__GcsQuarantineBucket` | `fc-quarantine-<env>-<project>`, or empty | Platform | GCP: the bucket the Workflow API issues V4 signed `PUT` URLs for, set by `modules/compute`. Empty leaves upload issuing fail-closed (503) |
 | `Workflow__GcsSignerServiceAccount` | The Workflow API's runtime service account email | Platform | GCP: the account whose Google-managed key signs upload URLs through IAM `signBlob`. Required when the bucket is set; the service refuses to start without it. Terraform grants that account `roles/iam.serviceAccountTokenCreator` on itself only |
 | `Database__ConnectionString` | Npgsql connection string to the instance's private IP | Platform | Core API and Workflow API, when their source is `postgres`. `SslMode` defaults to `Require`; `Disable` and `Allow` stop the service at startup. Cloud SQL has no public address and accepts encrypted connections only |
 | `PORT` | Container default `8080` | Backend | Processing health listener, read by `src/document-processing/worker.py` |
@@ -124,30 +124,30 @@ and allowed-value constraints. Leaving a variable unset substitutes an empty str
 
 | Variable | Default | Accepted | Gated by |
 |----------|---------|----------|----------|
-| `LAPLUMA_LOG_ANALYTICS_RETENTION_DAYS` | `365` | 30–730 | Ratified |
-| `LAPLUMA_BLOB_SOFT_DELETE_DAYS` | `7` | 1–365 | Ratified |
-| `LAPLUMA_CONTAINER_SOFT_DELETE_DAYS` | `7` | 1–365 | Ratified |
-| `LAPLUMA_KEY_VAULT_SOFT_DELETE_DAYS` | `90` | 7–90 | Ratified |
-| `LAPLUMA_HSM_SOFT_DELETE_DAYS` | `90` | 7–90 | Ratified |
-| `LAPLUMA_BLOB_VERSION_DAYS` | `7` | 1–365 | Ratified |
-| `LAPLUMA_ERASURE_SLA_DAYS` | `30` | 1–365 | Ratified |
-| `LAPLUMA_SQL_SKU_NAME` | `GP_S_Gen5` | any SKU name | R-03 |
-| `LAPLUMA_SQL_SKU_CAPACITY` | `2` | ≥ 1 vCores | R-03 |
-| `LAPLUMA_SQL_MIN_CAPACITY` | `0.5` | decimal vCores | R-03 |
-| `LAPLUMA_SQL_AUTO_PAUSE_MINUTES` | `60` | ≥ -1; -1 disables | TODO 3.1 |
-| `LAPLUMA_COSMOS_MAX_THROUGHPUT` | `1000` | 1000–1000000 RU/s | R-03 |
-| `LAPLUMA_SERVICE_BUS_CAPACITY` | `1` | 1, 2, 4, 8, 16 | R-03 |
-| `LAPLUMA_SERVICE_BUS_PARTITIONS` | `1` | 1–4 | R-03 |
-| `LAPLUMA_HSM_SKU_NAME` | `Standard_B1` | `Standard_B1`, `Custom_B32` | R-03 |
-| `LAPLUMA_SQL_ZONE_REDUNDANT` | `false` | `true`, `false` | TODO 3.1 |
-| `LAPLUMA_COSMOS_ZONE_REDUNDANT` | `false` | `true`, `false` | TODO 3.1 |
-| `LAPLUMA_AUDIT_STORAGE_SKU` | `Standard_ZRS` | LRS, ZRS, GRS, GZRS | TODO 3.1 |
-| `LAPLUMA_DEFAULT_STORAGE_SKU` | `Standard_LRS` | LRS, ZRS, GRS, GZRS | TODO 3.1 |
-| `LAPLUMA_DUPLICATE_DETECTION_WINDOW` | `PT1H` | ISO 8601 duration | — |
-| `LAPLUMA_QUEUE_MESSAGE_TTL` | `P7D` | ISO 8601 duration | Ratified |
-| `LAPLUMA_QUEUE_LOCK_DURATION` | `PT5M` | ISO 8601 duration, max `PT5M` | — |
-| `LAPLUMA_QUEUE_MAX_DELIVERY_COUNT` | `5` | 1–2000 | — |
-| `LAPLUMA_TOPIC_MESSAGE_TTL` | `P14D` | ISO 8601 duration | Ratified |
+| `FOLIOCLIQ_LOG_ANALYTICS_RETENTION_DAYS` | `365` | 30–730 | Ratified |
+| `FOLIOCLIQ_BLOB_SOFT_DELETE_DAYS` | `7` | 1–365 | Ratified |
+| `FOLIOCLIQ_CONTAINER_SOFT_DELETE_DAYS` | `7` | 1–365 | Ratified |
+| `FOLIOCLIQ_KEY_VAULT_SOFT_DELETE_DAYS` | `90` | 7–90 | Ratified |
+| `FOLIOCLIQ_HSM_SOFT_DELETE_DAYS` | `90` | 7–90 | Ratified |
+| `FOLIOCLIQ_BLOB_VERSION_DAYS` | `7` | 1–365 | Ratified |
+| `FOLIOCLIQ_ERASURE_SLA_DAYS` | `30` | 1–365 | Ratified |
+| `FOLIOCLIQ_SQL_SKU_NAME` | `GP_S_Gen5` | any SKU name | R-03 |
+| `FOLIOCLIQ_SQL_SKU_CAPACITY` | `2` | ≥ 1 vCores | R-03 |
+| `FOLIOCLIQ_SQL_MIN_CAPACITY` | `0.5` | decimal vCores | R-03 |
+| `FOLIOCLIQ_SQL_AUTO_PAUSE_MINUTES` | `60` | ≥ -1; -1 disables | TODO 3.1 |
+| `FOLIOCLIQ_COSMOS_MAX_THROUGHPUT` | `1000` | 1000–1000000 RU/s | R-03 |
+| `FOLIOCLIQ_SERVICE_BUS_CAPACITY` | `1` | 1, 2, 4, 8, 16 | R-03 |
+| `FOLIOCLIQ_SERVICE_BUS_PARTITIONS` | `1` | 1–4 | R-03 |
+| `FOLIOCLIQ_HSM_SKU_NAME` | `Standard_B1` | `Standard_B1`, `Custom_B32` | R-03 |
+| `FOLIOCLIQ_SQL_ZONE_REDUNDANT` | `false` | `true`, `false` | TODO 3.1 |
+| `FOLIOCLIQ_COSMOS_ZONE_REDUNDANT` | `false` | `true`, `false` | TODO 3.1 |
+| `FOLIOCLIQ_AUDIT_STORAGE_SKU` | `Standard_ZRS` | LRS, ZRS, GRS, GZRS | TODO 3.1 |
+| `FOLIOCLIQ_DEFAULT_STORAGE_SKU` | `Standard_LRS` | LRS, ZRS, GRS, GZRS | TODO 3.1 |
+| `FOLIOCLIQ_DUPLICATE_DETECTION_WINDOW` | `PT1H` | ISO 8601 duration | — |
+| `FOLIOCLIQ_QUEUE_MESSAGE_TTL` | `P7D` | ISO 8601 duration | Ratified |
+| `FOLIOCLIQ_QUEUE_LOCK_DURATION` | `PT5M` | ISO 8601 duration, max `PT5M` | — |
+| `FOLIOCLIQ_QUEUE_MAX_DELIVERY_COUNT` | `5` | 1–2000 | — |
+| `FOLIOCLIQ_TOPIC_MESSAGE_TTL` | `P14D` | ISO 8601 duration | Ratified |
 
 ### Deliberately not parameters
 

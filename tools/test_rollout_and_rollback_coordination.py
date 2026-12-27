@@ -98,8 +98,8 @@ class RolloutAndRollbackCoordinationTests(unittest.TestCase):
 
         # Simulate container rollback from v1.2.0 to v1.1.0
         deployment_rollback = {
-            "previousImage": "us-central1-docker.pkg.dev/lapluma/core-api:1.2.0",
-            "targetImage": "us-central1-docker.pkg.dev/lapluma/core-api:1.1.0",
+            "previousImage": "us-central1-docker.pkg.dev/foliocliq/core-api:1.2.0",
+            "targetImage": "us-central1-docker.pkg.dev/foliocliq/core-api:1.1.0",
             "databaseRollbackRequired": False,
             "auditDataPreserved": True,
         }

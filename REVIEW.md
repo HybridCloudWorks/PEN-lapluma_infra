@@ -236,12 +236,12 @@ named individual, with the groups created empty and populated afterwards.
 
 | Role | Approves | Group name | Object ID recorded as |
 |------|----------|------------|-----------------------|
-| Deployment approver | Provisioning into `staging` and `pilot`; the expansion checkpoint | `sg-lapluma-deployment-approvers` | — (approval is recorded, not deployed) |
-| Security owner | Security review board decision; penetration-test scope (**R-15**) | `sg-lapluma-security` | `AZURE_SECURITY_GROUP_OBJECT_ID` |
-| Privacy owner | DPIA; participant notice; future changes to the ratified retention contract | `sg-lapluma-privacy` | `AZURE_PRIVACY_GROUP_OBJECT_ID` |
-| Compliance owner | UPL gate (**R-13**); form activation (**R-14**); counsel boundary | `sg-lapluma-compliance` | — |
-| Operations and on-call owner | Incident plan; restore and deletion drills; the role mailbox in **R-07** | `sg-lapluma-operations` | `AZURE_OPERATIONS_GROUP_OBJECT_ID` |
-| Finance owner | Cost approval (**R-03**); HSM recurring cost (**R-10**) | `sg-lapluma-finance` | — |
+| Deployment approver | Provisioning into `staging` and `pilot`; the expansion checkpoint | `sg-foliocliq-deployment-approvers` | — (approval is recorded, not deployed) |
+| Security owner | Security review board decision; penetration-test scope (**R-15**) | `sg-foliocliq-security` | `AZURE_SECURITY_GROUP_OBJECT_ID` |
+| Privacy owner | DPIA; participant notice; future changes to the ratified retention contract | `sg-foliocliq-privacy` | `AZURE_PRIVACY_GROUP_OBJECT_ID` |
+| Compliance owner | UPL gate (**R-13**); form activation (**R-14**); counsel boundary | `sg-foliocliq-compliance` | — |
+| Operations and on-call owner | Incident plan; restore and deletion drills; the role mailbox in **R-07** | `sg-foliocliq-operations` | `AZURE_OPERATIONS_GROUP_OBJECT_ID` |
+| Finance owner | Cost approval (**R-03**); HSM recurring cost (**R-10**) | `sg-foliocliq-finance` | — |
 
 Groups rather than people, for two reasons that are worth stating because the alternative is
 tempting. A named individual is a single point of failure for a gate that must be exercisable on the
@@ -285,14 +285,14 @@ reporting.
 **References.** Azure context table on the Configuration Contract wiki page; resource tagging on the
 Environments and Release Path wiki page.
 
-**Proposed answer.** `AZURE_RESOURCE_NAME_PREFIX` = `lapluma`.
+**Proposed answer.** `AZURE_RESOURCE_NAME_PREFIX` = `foliocliq`.
 
-Seven lowercase alphanumeric characters, inside the 3–12 constraint, and already the fixed stem the
+Nine lowercase alphanumeric characters, inside the 3–12 constraint, and already the fixed stem the
 templates use for globally scoped names (`compactName` in `infra/modules/data.bicep`, and the
 Service Bus namespace in `infra/modules/messaging.bicep`). Ratifying it means no code change;
 choosing anything else means the stem and the prefix disagree, which is survivable but is a
-diff nobody needs. The generated names it produces are of the form `st` + `lapluma` + a
-three-letter purpose + a six-character `uniqueString` hash, which is 21 characters against the
+diff nobody needs. The generated names it produces are of the form `st` + `foliocliq` + a
+three-letter purpose + a six-character `uniqueString` hash, which is 20 characters against the
 storage account limit of 24 — the prefix has headroom, and a longer one would not.
 
 `AZURE_RESOURCE_TAGS` is proposed as exactly four tags supplied by the operator, since
@@ -350,12 +350,12 @@ whether it validates at all; until then no catalog request can succeed. Backlog 
 
 | Registration | Type | Purpose |
 |--------------|------|---------|
-| `lapluma-applicant-ios` | Public client, no secret, authorization code with PKCE | The iOS app. A public client cannot hold a secret, so no secret is issued for it |
-| `lapluma-core-api` | API, exposing the scopes below | The audience. This registration's Application ID URI is `ENTRA_API_AUDIENCE` |
-| `lapluma-staff-api` | API, workforce tenant | Staff surfaces. Separate registration so staff Conditional Access can be strict without affecting applicants |
+| `foliocliq-applicant-ios` | Public client, no secret, authorization code with PKCE | The iOS app. A public client cannot hold a secret, so no secret is issued for it |
+| `foliocliq-core-api` | API, exposing the scopes below | The audience. This registration's Application ID URI is `ENTRA_API_AUDIENCE` |
+| `foliocliq-staff-api` | API, workforce tenant | Staff surfaces. Separate registration so staff Conditional Access can be strict without affecting applicants |
 
-`ENTRA_API_AUDIENCE` is proposed to be the Application ID URI of `lapluma-core-api`, in the form
-`api://<verified-domain>/lapluma-core`, where `<verified-domain>` is a domain already verified in
+`ENTRA_API_AUDIENCE` is proposed to be the Application ID URI of `foliocliq-core-api`, in the form
+`api://<verified-domain>/foliocliq-core`, where `<verified-domain>` is a domain already verified in
 the tenant confirmed under **R-01**. The default `api://<client-id>` form works and is proposed
 against: a GUID audience is unreadable in a token trace and gives no signal when the wrong one is
 configured, whereas a wrong domain-based audience is obvious on sight.
@@ -378,9 +378,9 @@ workforce tenant is defensible but adds cross-tenant token validation to a pilot
 surface built yet; if the organization already operates a separate workforce tenant, that fact wins
 over this proposal.
 
-Conditional Access on `lapluma-staff-api` is proposed as: phishing-resistant MFA required, no
+Conditional Access on `foliocliq-staff-api` is proposed as: phishing-resistant MFA required, no
 exclusions, no legacy authentication, and compliant-device required. Applicant access via
-`lapluma-applicant-ios` carries no device requirement — the equivalent control there is App Attest
+`foliocliq-applicant-ios` carries no device requirement — the equivalent control there is App Attest
 (**R-08**), applied at the edge.
 
 **Recommended next step.** Identity owner approves or amends the registration design above, then
@@ -466,7 +466,7 @@ Related to **R-07**.
 `pilot`.
 
 `IOS_BUNDLE_IDENTIFIER` is proposed to be a single reverse-DNS identifier of the form
-`<org-reverse-dns>.lapluma`, shared across all three environments, with the environments
+`<org-reverse-dns>.foliocliq`, shared across all three environments, with the environments
 distinguished by the hostname from **R-07** rather than by the identifier. Per-environment bundle
 identifiers are the common alternative and are proposed against here for one reason: App Attest keys
 are bound to the bundle identifier, so three identifiers means three attestation configurations to
@@ -523,7 +523,7 @@ Security and Data Protection wiki page. Blocks backlog item **2.1**.
 security-domain quorum recorded before any key exists. The object IDs themselves are not proposed —
 they are facts, and this page does not invent GUIDs.
 
-**SQL administration.** `AZURE_SQL_ENTRA_ADMIN_DISPLAY_NAME` = `sg-lapluma-sql-admins`, a group
+**SQL administration.** `AZURE_SQL_ENTRA_ADMIN_DISPLAY_NAME` = `sg-foliocliq-sql-admins`, a group
 created empty and populated only through PIM activation.
 `AZURE_SQL_ENTRA_ADMIN_OBJECT_ID` is that group's object ID, supplied by the identity owner. The
 server already sets `azureADOnlyAuthentication`, so this group is the sole administrative path;
@@ -993,7 +993,7 @@ repository, and this repository now carries the adopted workflow contract
 the catalog compatibility contract (`contracts/catalog-package-compatibility.json`, whose seven
 packages the app's `ContractCompatibilityTests` asserts exactly). Nothing mechanical keeps the two
 repositories' copies identical: this repository's CI cannot read the app repository, the app
-repository's CI cannot read this one, and the app ledger's `LAPLUMA_CONTRACT_REVISION` — the value
+repository's CI cannot read this one, and the app ledger's `FOLIOCLIQ_CONTRACT_REVISION` — the value
 meant to pin the app to one immutable contract revision — is still recorded as *format agreed
 only*. The four-versus-seven package divergence this increment corrected existed for exactly this
 reason, under the same `lapluma-app-0.2` version label on both sides.
@@ -1011,7 +1011,7 @@ mobile lead (app-side ledger and checks).
 **Required action.** Decide the pinning mechanism and grant what it needs. Two workable shapes:
 either grant this repository's CI read access to `PEN-lapluma_app` so a workflow job compares the
 two contract directories on every pull request, or ratify that the app repository consumes
-contracts from this repository at a pinned commit SHA recorded in `LAPLUMA_CONTRACT_REVISION`, with
+contracts from this repository at a pinned commit SHA recorded in `FOLIOCLIQ_CONTRACT_REVISION`, with
 an app-side check that its local copies match that revision.
 
 **Impact if unresolved.** The two repositories will drift again, and the failure mode is the bad
@@ -1019,17 +1019,17 @@ one: both sides pass their own CI while the generated client and the service dis
 contract they both claim to implement.
 
 **References.** App repository `docs/wiki/adr/ADR-015` (repository boundary), app
-`docs/project/MOBILE_IMPLEMENTATION_LEDGER.md` (`LAPLUMA_CONTRACT_REVISION`, `LAPLUMA_INFRA_REPOSITORY`),
+`docs/project/MOBILE_IMPLEMENTATION_LEDGER.md` (`FOLIOCLIQ_CONTRACT_REVISION`, `FOLIOCLIQ_INFRA_REPOSITORY`),
 `tools/validate_foundation.py::validate_workflow_contract`, backlog item **5.8**.
 
 **Proposed answer.** The second shape. Contracts live here (per ADR-015); the app repository
-records `LAPLUMA_CONTRACT_REVISION` as a full commit SHA of this repository and carries a CI check
+records `FOLIOCLIQ_CONTRACT_REVISION` as a full commit SHA of this repository and carries a CI check
 that its `contracts/` copies are byte-identical to that revision's. No cross-repository credential
 is needed for public reads, and the pin is an ordinary reviewed change in the app repository —
 which is where a contract adoption should be visible anyway.
 
 **Recommended next step.** The mobile lead confirms the shape, records the first
-`LAPLUMA_CONTRACT_REVISION` against this branch's merge commit, and adds the app-side check; this
+`FOLIOCLIQ_CONTRACT_REVISION` against this branch's merge commit, and adds the app-side check; this
 repository's `WORKFORCE_WORKFLOW_SHA256` constant then guards the same revision from this side.
 
 ### R-20 — Tenant session service ownership and the canonical problem host
@@ -1050,7 +1050,7 @@ item describes remain undecided.
 
 Relatedly, no owner has picked the canonical host for problem-type URIs and the API base: the app's
 stub emits `https://api.aperture.app/problems/*`, the app ledger names `lapluma.ai` as the product
-domain, and this repository mints `urn:lapluma:problem:*` (host-free by design). **R-07** owns
+domain, and this repository mints `urn:foliocliq:problem:*` (host-free by design). **R-07** owns
 hostnames; the problem-type namespace should be settled with it.
 
 **Why it blocks progress.** The iOS app cannot leave its local stub for authenticated flows until a
@@ -1077,7 +1077,7 @@ staff/service-token only.
 **Proposed answer.** Keep Entra JWT validation as the permanent service-to-service second lock, and
 build the tenant session service as a separate core-zone service that exchanges a completed
 passkey-plus-attestation ceremony for an opaque session reference validated at APIM (introspection)
-with the services continuing to require a signed token behind it. Adopt `urn:lapluma:problem:*` as
+with the services continuing to require a signed token behind it. Adopt `urn:foliocliq:problem:*` as
 the canonical problem-type namespace — it needs no hostname decision and survives any future domain
 move — and record under R-07 that only the API base URL, not the problem namespace, awaits a
 hostname.

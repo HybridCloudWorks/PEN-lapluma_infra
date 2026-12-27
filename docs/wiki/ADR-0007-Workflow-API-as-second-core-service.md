@@ -12,7 +12,7 @@ Accepted, partly gated. The scaffold is implemented in `src/workflow-api` and
 
 ## Context
 
-The iOS app codes against the LaPluma Workflow API (`contracts/openapi/workforce-workflow.yaml`):
+The iOS app codes against the Foliocliq Workflow API (`contracts/openapi/workforce-workflow.yaml`):
 session context, a client directory, case workspaces, canonical-section commits, evidence relays,
 review and approval, and direct-to-storage document uploads. ADR-015 in the app repository assigns
 contract and backend ownership to this repository, where until now the only API was the Core API —

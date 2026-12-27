@@ -129,7 +129,7 @@ public sealed class PubSubWorkflowStateTests : IDisposable
         var downloadResp = await client.GetAsync($"/v1/cases/{caseId}/packages/{packageId}/download");
         Assert.Equal(HttpStatusCode.Conflict, downloadResp.StatusCode);
         var body = await ReadJson(downloadResp);
-        Assert.Equal("urn:lapluma:problem:approval-invalidated", body.GetProperty("type").GetString());
+        Assert.Equal("urn:foliocliq:problem:approval-invalidated", body.GetProperty("type").GetString());
     }
 
     [Fact]

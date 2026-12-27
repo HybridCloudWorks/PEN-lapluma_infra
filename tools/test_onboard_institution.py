@@ -29,8 +29,8 @@ class TestInstitutionOnboarding(unittest.TestCase):
             "tenantId": "clinic-sf-01",
             "displayName": "San Francisco Immigrant Legal Clinic",
             "contactEmail": "admin@sfclinic.org",
-            "author": "engineer_alice@lapluma.io",
-            "reviewer": "engineer_bob@lapluma.io",
+            "author": "engineer_alice@foliocliq.example",
+            "reviewer": "engineer_bob@foliocliq.example",
             "assignedCollections": [
                 {
                     "namespace": "official",
@@ -51,8 +51,8 @@ class TestInstitutionOnboarding(unittest.TestCase):
 
     def test_self_approval_prohibited(self) -> None:
         req = dict(self.valid_request)
-        req["author"] = "engineer_alice@lapluma.io"
-        req["reviewer"] = "engineer_alice@lapluma.io"
+        req["author"] = "engineer_alice@foliocliq.example"
+        req["reviewer"] = "engineer_alice@foliocliq.example"
 
         errors = self.manager.validate_request(req)
         self.assertTrue(
@@ -62,8 +62,8 @@ class TestInstitutionOnboarding(unittest.TestCase):
 
     def test_self_approval_case_insensitive(self) -> None:
         req = dict(self.valid_request)
-        req["author"] = "Engineer_Alice@LaPluma.io"
-        req["reviewer"] = "engineer_alice@lapluma.io"
+        req["author"] = "Engineer_Alice@foliocliq.example"
+        req["reviewer"] = "engineer_alice@foliocliq.example"
 
         errors = self.manager.validate_request(req)
         self.assertTrue(

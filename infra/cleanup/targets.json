@@ -1,6 +1,27 @@
 {
   "$comment": "What tools/cleanup_cloud.py may touch. Anything not matched here is never deleted. Azure subscription IDs are not written down (the repository holds none); they are passed on the command line and end up in the plan the owner confirms.",
   "targets": {
+    "foliocliq": {
+      "gcp": {
+        "projects": ["foliocliq-dev", "foliocliq-staging", "foliocliq-pilot"],
+        "resourceNames": ["^fc-", "^foliocliq[-_]"],
+        "deployIdentityNames": ["^fc-deployer-", "^tfc-deployer$", "^gh-pool-(dev|staging|pilot)$", "^pool-github-(dev|staging|pilot)$", "^tfc-pool$"],
+        "alertNames": ["^Cloud Run 5xx Errors Spike \\((dev|staging|pilot)\\)$", "^Cloud Run Memory Saturation Risk \\((dev|staging|pilot)\\)$"]
+      },
+      "azure": {
+        "tag": { "name": "system", "value": "foliocliq" },
+        "resourceGroupNames": ["^rg-[a-z0-9]{3,12}-(dev|staging|pilot)$"],
+        "softDeletedNames": ["^kv-foliocliq-", "^hsmfoliocliq"]
+      },
+      "ownerChecklist": [
+        "HCP Terraform (organization hcw): the workspace for each deleted environment, such as foliocliq-staging, its state and variables. Delete it after the project it describes is gone, never before.",
+        "GitHub repository variables GCP_PROJECT_*, GCP_REGION_*, GCP_WIF_PROVIDER_* and GCP_DEPLOYER_SA_* for each deleted environment.",
+        "Microsoft Entra, only these: the Foliocliq Staging enterprise application, its app registration if it has one, the Foliocliq App Review group, and the reviewer test user. The tenant, its hybridcloudworks.com domain and every other application stay.",
+        "Google Workspace admin console: the SAML app for the deleted gateway, if one was made.",
+        "DNS records and certificates that point at the deleted gateway, if a custom domain was set up.",
+        "Google Cloud billing budgets and alerts named for the deleted projects. They live on the billing account, not in the project."
+      ]
+    },
     "lapluma": {
       "gcp": {
         "projects": [

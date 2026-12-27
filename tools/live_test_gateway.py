@@ -17,12 +17,11 @@ import urllib.error
 import urllib.request
 import uuid
 
-GATEWAY_BASE_URL = os.environ.get(
-    "LAPLUMA_GATEWAY_URL",
-    "https://lp-gateway-staging-am9yq93d.uc.gateway.dev"
-).rstrip("/")
+# The gateway's address is generated when it is created, so there is no default to keep up to date:
+# terraform output gateway_url prints it.
+GATEWAY_BASE_URL = os.environ.get("FOLIOCLIQ_GATEWAY_URL", "").rstrip("/")
 
-AUTH_TOKEN = os.environ.get("LAPLUMA_AUTH_TOKEN", "")
+AUTH_TOKEN = os.environ.get("FOLIOCLIQ_AUTH_TOKEN", "")
 
 
 def make_request(method: str, path: str, body: dict | None = None, headers: dict | None = None):

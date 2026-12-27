@@ -30,10 +30,10 @@ param diagnosticsWorkspaceId string = ''
 
 var suffix = take(uniqueString(subscription().id, resourceGroup().id, name), 6)
 // Globally scoped names use only a fixed safe stem plus uniqueString output.
-var compactName = 'lapluma'
+var compactName = 'foliocliq'
 
 resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {
-  name: 'kv-lapluma-${suffix}'
+  name: 'kv-foliocliq-${suffix}'
   location: location
   tags: tags
   properties: {

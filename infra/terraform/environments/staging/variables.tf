@@ -15,10 +15,10 @@ variable "environment" {
   default     = "staging"
 }
 
-variable "github_repository" {
-  description = "GitHub repository for Workload Identity Federation"
-  type        = string
-  default     = "HybridCloudWorks/PEN-lapluma_infra"
+variable "first_build" {
+  description = "True only for the first apply in a new project: the image repository is still empty, so the services start on a placeholder until the deploy workflow has pushed the real images"
+  type        = bool
+  default     = false
 }
 
 variable "session_token_issuer" {
@@ -29,7 +29,7 @@ variable "session_token_issuer" {
 variable "session_token_audience" {
   description = "Audience of Foliocliq session tokens, shared by both APIs and API Gateway"
   type        = string
-  default     = "lapluma-api-staging"
+  default     = "foliocliq-api-staging"
 }
 
 variable "session_token_jwks_uri" {

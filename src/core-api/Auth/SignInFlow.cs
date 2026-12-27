@@ -42,7 +42,7 @@ public sealed partial class SignInFlow
     public const string RedirectUrisSetting = "SignIn:RedirectUris";
 
     /// <summary>The iOS app's ASWebAuthenticationSession callback.</summary>
-    public const string DefaultRedirectUri = "lapluma://auth/callback";
+    public const string DefaultRedirectUri = "foliocliq://auth/callback";
 
     public const string ChallengeMethod = "S256";
 
@@ -54,7 +54,7 @@ public sealed partial class SignInFlow
 
     private const byte RelayStateVersion = 1;
     private const int CodeVersion = 1;
-    private const string CodePrefix = "lpc1.";
+    private const string CodePrefix = "fcc1.";
     private const int MaxRelayStateCharacters = 1024;
     private const int MaxCodeCharacters = 8192;
     private const int MaxRedirectUriLength = 200;
@@ -62,7 +62,7 @@ public sealed partial class SignInFlow
     private const int TagSize = 16;
     private const int ReplayCachePruneThreshold = 1024;
 
-    private static readonly byte[] CodeAssociatedData = Encoding.ASCII.GetBytes("lapluma authorization code v1");
+    private static readonly byte[] CodeAssociatedData = Encoding.ASCII.GetBytes("foliocliq authorization code v1");
 
     private static readonly HashSet<string> ForbiddenRedirectSchemes = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -83,8 +83,8 @@ public sealed partial class SignInFlow
     /// </summary>
     public SignInFlow(SessionTokenKeys keys, IConfiguration configuration, TimeProvider clock)
     {
-        _relayKey = keys.DeriveKey("lapluma sign-in relay state v1");
-        _codeKey = keys.DeriveKey("lapluma sign-in authorization code v1");
+        _relayKey = keys.DeriveKey("foliocliq sign-in relay state v1");
+        _codeKey = keys.DeriveKey("foliocliq sign-in authorization code v1");
         _clock = clock;
         _redirectUris = ReadRedirectUris(configuration);
     }
@@ -406,7 +406,7 @@ public sealed partial class SignInFlow
 
     private static byte[] RelayTag(byte[] relayKey, string tenantId, byte[] payload)
     {
-        var context = Encoding.UTF8.GetBytes($"lapluma relay state|{tenantId.ToLowerInvariant()}|");
+        var context = Encoding.UTF8.GetBytes($"foliocliq relay state|{tenantId.ToLowerInvariant()}|");
         var input = new byte[context.Length + payload.Length];
         context.CopyTo(input, 0);
         payload.CopyTo(input, context.Length);

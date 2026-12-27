@@ -65,7 +65,7 @@ class PostgresSchemaMigrationTests(unittest.TestCase):
         content = compute_tf.read_text(encoding="utf-8")
 
         self.assertIn('resource "google_cloud_run_v2_job" "db_migration"', content)
-        self.assertIn('lp-db-migration-${var.environment}', content)
+        self.assertIn('fc-db-migration-${var.environment}', content)
         self.assertIn('POSTGRES_DB_CATALOG', content)
         self.assertIn('POSTGRES_DB_WORKFLOW', content)
 

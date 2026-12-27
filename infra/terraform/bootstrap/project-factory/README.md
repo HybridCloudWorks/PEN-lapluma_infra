@@ -6,11 +6,11 @@ This module provisions a completely isolated Google Cloud Platform (GCP) project
 
 1. **GCP Project**: Creates the project under Organization `42574862375` and binds Billing Account `01AEE9-772C7A-9720CC`.
 2. **Google Cloud APIs**: Enables the 13 required services (Cloud Run, Cloud SQL, Artifact Registry, API Gateway, Pub/Sub, IAM, STS, Secret Manager, etc.).
-3. **Artifact Registry**: Establishes `lapluma-services-<env>` Docker registry in `us-central1`.
+3. **Artifact Registry**: Establishes `foliocliq-services-<env>` Docker registry in `us-central1`.
 4. **GitHub Actions Workload Identity Federation**:
    - Identity Pool: `pool-github-<env>`
    - Provider: `provider-github`
-   - Service Account: `lp-deployer-<env>` with `roles/run.admin`, `roles/artifactregistry.writer`, and `roles/iam.serviceAccountUser`.
+   - Service Account: `fc-deployer-<env>` with `roles/run.admin`, `roles/artifactregistry.writer`, and `roles/iam.serviceAccountUser`.
 5. **HCP Terraform Cloud Workload Identity Federation**:
    - Identity Pool: `tfc-pool`
    - Provider: `tfc-provider` (scoped to organization `hcw`)
@@ -44,4 +44,4 @@ terraform apply bootstrap.tfplan
 
 ### 3. Immediate Results
 * **GitHub Actions**: `.github/workflows/deploy-gcp.yml` can now authenticate and deploy without any static keys.
-* **HCP Terraform**: Configure the three output variables in your workspace (`hcw/lapluma-<env>`) to enable automatic plan and apply.
+* **HCP Terraform**: Configure the three output variables in your workspace (`hcw/foliocliq-<env>`) to enable automatic plan and apply.

@@ -29,11 +29,11 @@ Erasure must reach every one of these tiers, and the drill fails if any single t
 | Store | Technology | Verification |
 |-------|------------|--------------|
 | Authoritative Cases & Sections | Cloud SQL PostgreSQL (`workflow` schema) | No row keyed to participant/case in `case_workspace`, `case_section_value`, `case_evidence_link`, `case_approval`, `outbox_event` |
-| Working & Output Objects | Cloud Storage (`lp-documents-{env}`) | No live object matching case ID or participant ID |
-| Noncurrent Versions & Soft-Delete | Cloud Storage (`lp-documents-{env}`) | Noncurrent versions purged by 7-day lifecycle; soft-delete window expires within 7 days |
-| Upload Quarantine & Staging | Cloud Storage (`lp-quarantine-{env}`) | No pending or completed upload session objects surviving past 24-hour auto-expire lifecycle |
-| Ephemeral Processing Scratch | Cloud Storage (`lp-scratch-{env}`) & Cloud Run `/tmp` | 1-day auto-delete lifecycle on scratch bucket; Cloud Run worker instances process in memory or purge `/tmp` on exit |
-| Event Streams & Dead-Letters | Google Cloud Pub/Sub (`lp-workflow-events-dlq`) | No unacknowledged dead-letter messages referencing the participant |
+| Working & Output Objects | Cloud Storage (`fc-documents-{env}`) | No live object matching case ID or participant ID |
+| Noncurrent Versions & Soft-Delete | Cloud Storage (`fc-documents-{env}`) | Noncurrent versions purged by 7-day lifecycle; soft-delete window expires within 7 days |
+| Upload Quarantine & Staging | Cloud Storage (`fc-quarantine-{env}`) | No pending or completed upload session objects surviving past 24-hour auto-expire lifecycle |
+| Ephemeral Processing Scratch | Cloud Storage (`fc-scratch-{env}`) & Cloud Run `/tmp` | 1-day auto-delete lifecycle on scratch bucket; Cloud Run worker instances process in memory or purge `/tmp` on exit |
+| Event Streams & Dead-Letters | Google Cloud Pub/Sub (`fc-workflow-events-dlq`) | No unacknowledged dead-letter messages referencing the participant |
 | Pseudonymized Audit Trail | Cloud SQL PostgreSQL (`workflow.case_history`) | Records **remain**, content-free and pseudonymized; zero plaintext PII (no names, unhashed emails, or SSNs) |
 | Local Client Data | Mobile / Desktop App (`ApertureApp`) | `deleteAllLocalData()` wipes `PendingCaptureQueue`, `ExportScratch`, user defaults, and in-memory caches |
 | Database Backups & PITR | Cloud SQL Automated Backups | Point-in-time recovery logs and automated backups expire within the 30-day backup retention window |
@@ -46,11 +46,11 @@ The audit row is the only one that inverts. Audit records survive erasure by des
 
 Create a synthetic participant and drive it through the full workflow:
 - A case in `workflow.case_workspace` with canonical section values in `workflow.case_section_value`.
-- At least one uploaded evidence document in `lp-quarantine` promoted to `lp-documents`.
-- A watermarked draft preview in `lp-scratch`.
+- At least one uploaded evidence document in `fc-quarantine` promoted to `fc-documents`.
+- A watermarked draft preview in `fc-scratch`.
 - A completed review decision and step-up approval in `workflow.case_approval`.
-- A generated AcroForm package in `lp-documents` and an issued signed download grant.
-- At least one dead-lettered Pub/Sub message deliberately generated in `lp-workflow-events-dlq`.
+- A generated AcroForm package in `fc-documents` and an issued signed download grant.
+- At least one dead-lettered Pub/Sub message deliberately generated in `fc-workflow-events-dlq`.
 
 Record every generated identifier (`case_id`, `person_id`, `document_id`, `package_id`, `message_id`).
 
@@ -72,13 +72,13 @@ Work the scope table systematically using native GCP tools:
 ```bash
 # 1. Cloud Storage: verify current objects, noncurrent versions, and soft-deleted items
 gcloud storage objects list \
-  --bucket="lp-documents-${ENVIRONMENT}-${PROJECT_ID}" \
+  --bucket="fc-documents-${ENVIRONMENT}-${PROJECT_ID}" \
   --filter="name:${CASE_ID}" \
   --raw \
   --include-deleted
 
 # 2. Cloud SQL PostgreSQL: verify cascading deletion across workflow tables
-psql "host=${DB_HOST} dbname=lapluma user=lapluma_app_workflow sslmode=verify-full" -c \
+psql "host=${DB_HOST} dbname=foliocliq user=foliocliq_app_workflow sslmode=verify-full" -c \
   "SELECT 'case_workspace', count(*) FROM workflow.case_workspace WHERE case_id = '${CASE_ID}'
    UNION ALL
    SELECT 'case_section_value', count(*) FROM workflow.case_section_value WHERE case_id = '${CASE_ID}'
@@ -89,14 +89,14 @@ psql "host=${DB_HOST} dbname=lapluma user=lapluma_app_workflow sslmode=verify-fu
 
 # 3. Pub/Sub: inspect dead-letter queue for surviving messages
 gcloud pubsub subscriptions pull \
-  "lp-workflow-events-dlq-sub" \
+  "fc-workflow-events-dlq-sub" \
   --project="${PROJECT_ID}" \
   --auto-ack=false \
   --limit=10 \
   --format="json"
 
 # 4. Audit Trail: verify pseudonymized history survives without PII
-psql "host=${DB_HOST} dbname=lapluma user=lapluma_app_workflow sslmode=verify-full" -c \
+psql "host=${DB_HOST} dbname=foliocliq user=foliocliq_app_workflow sslmode=verify-full" -c \
   "SELECT event_type, pseudonymized_subject, created_at \
    FROM workflow.case_history \
    WHERE case_id = '${CASE_ID}';"

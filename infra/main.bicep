@@ -193,7 +193,7 @@ is a privacy incident dressed as diligence.
 
 Through AZD this parameter is **required in practice**, and that is deliberate rather than an
 oversight in the default. `infra/main.parameters.json` always supplies a value, so an unset
-`LAPLUMA_DATA_CLASSIFICATION` substitutes an empty string, which ARM treats as supplied and the
+`FOLIOCLIQ_DATA_CLASSIFICATION` substitutes an empty string, which ARM treats as supplied and the
 allowed list then rejects — the deployment fails at submission naming this parameter. That is the
 same fail-closed convention every other parameter in that file uses, and it is the right one here:
 an environment's data classification should be stated by whoever authorizes it, not inherited from
@@ -296,9 +296,9 @@ var blobPrivateZone = 'privatelink.blob.${environment().suffixes.storage}'
 
 var commonTags = union(tags, {
   'azd-env-name': environmentName
-  system: 'lapluma'
-  release: 'lapluma-infra-0.0'
-  'correlated-app-release': 'lapluma-app-0.2'
+  system: 'foliocliq'
+  release: 'foliocliq-infra-0.0'
+  'correlated-app-release': 'foliocliq-app-0.2'
   'data-residency': 'us'
   'data-classification': dataClassification
 })

@@ -38,7 +38,7 @@ internal static class TestHost
     // Values that are obviously not real. login.example.invalid cannot resolve, which is the point:
     // if a test ever causes the JWT handler to fetch OIDC metadata, it fails loudly here rather
     // than reaching something.
-    public const string Audience = "api://lapluma-tests";
+    public const string Audience = "api://foliocliq-tests";
     public const string Issuer = "https://login.example.invalid/tenant/v2.0";
 
     /// <summary>

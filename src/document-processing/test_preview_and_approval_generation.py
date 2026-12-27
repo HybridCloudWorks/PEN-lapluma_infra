@@ -225,7 +225,7 @@ class PreviewAndApprovalGenerationTests(unittest.TestCase):
     def test_pubsub_handles_valid_quarantine_notification(self) -> None:
         event = {
             "name": "uploads/doc-123/passport.pdf",
-            "bucket": "lapluma-quarantine-pilot",
+            "bucket": "foliocliq-quarantine-pilot",
             "contentType": "application/pdf",
             "size": 10240,
         }
@@ -240,12 +240,12 @@ class PreviewAndApprovalGenerationTests(unittest.TestCase):
 
         self.assertEqual(status, 200)
         self.assertEqual(body["action"], "promoted_to_documents_bucket")
-        self.assertIn("gs://lapluma-documents-pilot/uploads/doc-123/passport.pdf", body["destination"])
+        self.assertIn("gs://foliocliq-documents-pilot/uploads/doc-123/passport.pdf", body["destination"])
 
     def test_pubsub_safely_quarantines_traversal_path(self) -> None:
         event = {
             "name": "../../../etc/passwd",
-            "bucket": "lapluma-quarantine-pilot",
+            "bucket": "foliocliq-quarantine-pilot",
             "contentType": "application/pdf",
             "size": 1024,
         }
@@ -259,7 +259,7 @@ class PreviewAndApprovalGenerationTests(unittest.TestCase):
     def test_pubsub_safely_quarantines_unsupported_content_type(self) -> None:
         event = {
             "name": "script.sh",
-            "bucket": "lapluma-quarantine-pilot",
+            "bucket": "foliocliq-quarantine-pilot",
             "contentType": "application/x-sh",
             "size": 1024,
         }

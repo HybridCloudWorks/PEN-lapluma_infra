@@ -1,11 +1,11 @@
 resource "google_compute_network" "vpc" {
-  name                    = "lp-vpc-${var.environment}"
+  name                    = "fc-vpc-${var.environment}"
   auto_create_subnetworks = false
-  description             = "VPC for LaPluma ${var.environment}"
+  description             = "VPC for Foliocliq ${var.environment}"
 }
 
 resource "google_compute_subnetwork" "app_subnet" {
-  name                     = "lp-snet-${var.environment}"
+  name                     = "fc-snet-${var.environment}"
   ip_cidr_range            = var.subnet_cidr
   region                   = var.region
   network                  = google_compute_network.vpc.id
@@ -14,7 +14,7 @@ resource "google_compute_subnetwork" "app_subnet" {
 
 # Private Service Access for Cloud SQL (Private IP)
 resource "google_compute_global_address" "private_ip_alloc" {
-  name          = "lp-sql-range-${var.environment}"
+  name          = "fc-sql-range-${var.environment}"
   purpose       = "VPC_PEERING"
   address_type  = "INTERNAL"
   prefix_length = 20

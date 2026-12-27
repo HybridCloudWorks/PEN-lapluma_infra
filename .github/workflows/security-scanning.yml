@@ -100,11 +100,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Build the image
-        run: docker build --tag lapluma-${{ matrix.image.name }}:scan ${{ matrix.image.context }}
+        run: docker build --tag foliocliq-${{ matrix.image.name }}:scan ${{ matrix.image.context }}
 
       - name: Export the image for scanning
         # Scanning a tarball keeps the Docker socket out of the scanner's reach.
-        run: docker save lapluma-${{ matrix.image.name }}:scan --output image.tar
+        run: docker save foliocliq-${{ matrix.image.name }}:scan --output image.tar
 
       - name: Scan the image
         # Trivy runs from its own digest-pinned image rather than the marketplace action, whose

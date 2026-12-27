@@ -43,8 +43,8 @@ Create an onboarding request manifest JSON file (e.g. `onboard-clinic-sf.json`):
   "tenantId": "clinic-sf-01",
   "displayName": "San Francisco Immigrant Legal Clinic",
   "contactEmail": "admin@sfclinic.org",
-  "author": "engineer_alice@lapluma.io",
-  "reviewer": "engineer_bob@lapluma.io",
+  "author": "engineer_alice@foliocliq.example",
+  "reviewer": "engineer_bob@foliocliq.example",
   "assignedCollections": [
     {
       "namespace": "official",
@@ -75,8 +75,8 @@ Expected output:
 ```text
 PASS: Onboarding manifest 'onboard-clinic-sf.json' passed all governance and safety invariants.
   Tenant:    clinic-sf-01 (San Francisco Immigrant Legal Clinic)
-  Author:    engineer_alice@lapluma.io
-  Reviewer:  engineer_bob@lapluma.io (Independent check passed)
+  Author:    engineer_alice@foliocliq.example
+  Reviewer:  engineer_bob@foliocliq.example (Independent check passed)
   Collections (2):
     - official/family-reunification-i130@1
     - official/adjustment-of-status-i485@1
@@ -108,7 +108,7 @@ This creates:
 
 ### Step 5: Execute Provisioning in Target Database
 
-Connect to the target PostgreSQL database using the authorized `lapluma_library_admin` role (never an app role with case access):
+Connect to the target PostgreSQL database using the authorized `foliocliq_library_admin` role (never an app role with case access):
 
 ```bash
 # Example execution via psql or Cloud SQL Auth Proxy:

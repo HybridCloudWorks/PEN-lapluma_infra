@@ -118,7 +118,7 @@ class PubSubIngestionTests(unittest.TestCase):
         import base64
         event = {
             "name": "cases/case-101/passport.pdf",
-            "bucket": "lp-quarantine-dev",
+            "bucket": "fc-quarantine-dev",
             "contentType": "application/pdf",
             "size": 524288,
         }
@@ -135,7 +135,7 @@ class PubSubIngestionTests(unittest.TestCase):
         import base64
         event = {
             "name": "../../../etc/passwd",
-            "bucket": "lp-quarantine-dev",
+            "bucket": "fc-quarantine-dev",
             "contentType": "application/pdf",
             "size": 1024,
         }
@@ -151,7 +151,7 @@ class PubSubIngestionTests(unittest.TestCase):
         import base64
         event = {
             "name": "cases/case-101/malicious.exe",
-            "bucket": "lp-quarantine-dev",
+            "bucket": "fc-quarantine-dev",
             "contentType": "application/x-msdownload",
             "size": 1024,
         }

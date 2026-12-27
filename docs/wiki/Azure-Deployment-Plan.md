@@ -15,7 +15,7 @@ the private Foliocliq project boards, and decisions that require a human owner i
 
 ## Goal
 
-Build the Azure backend, service contracts, and infrastructure for the Foliocliq `lapluma-app-0.2`
+Build the Azure backend, service contracts, and infrastructure for the Foliocliq `foliocliq-app-0.2`
 supervised pilot. The pilot begins with approximately 40 real cases and is hard-capped below 1,000
 enrolled users.
 
@@ -31,7 +31,7 @@ This repository owns backend services, API and event contracts, Azure infrastruc
 deployment configuration, operational controls, and evidence-producing tests. The native iOS client
 remains in its own application repository. The versioned package identity and composition handshake
 shared with the iOS repository is `contracts/catalog-package-compatibility.json`
-(`contractVersion: lapluma-app-0.2`).
+(`contractVersion: foliocliq-app-0.2`).
 
 ## Requirements
 
@@ -136,7 +136,7 @@ the status to `Deployed` only after evidence is recorded.
 
 ## Generated foundation inventory
 
-The `lapluma-infra-0.0` foundation generated on 2026-08-02 consists of:
+The `foliocliq-infra-0.0` foundation generated on 2026-08-02 consists of:
 
 | Artifact | Purpose |
 |----------|---------|

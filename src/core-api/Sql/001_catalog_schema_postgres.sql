@@ -1,5 +1,5 @@
 -- ==============================================================================
--- LaPluma Catalog Relational Schema (PostgreSQL 16 / ADR-019)
+-- Foliocliq Catalog Relational Schema (PostgreSQL 16 / ADR-019)
 -- Migration: 001_catalog_schema_postgres.sql
 -- Conforms to: contracts/catalog.openapi.json
 -- ==============================================================================

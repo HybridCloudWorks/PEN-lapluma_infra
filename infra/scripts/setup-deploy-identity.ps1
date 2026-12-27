@@ -23,15 +23,15 @@
        so the script updates them in place but refuses to create them: apply Terraform first. In dev
        they came from bootstrap/project-factory, which has no state in use, so missing ones are created.
 
-    3. The deployer service account (lp-deployer-<env>), and roles/iam.workloadIdentityUser on it for
-       this repository's identities in the pool. A binding by repository name (what Terraform grants)
-       or by repository_id is accepted; if neither exists, the repository_id one is added.
+    3. The deployer service account (fc-deployer-<env>), and roles/iam.workloadIdentityUser on it for
+       this repository's identities in the pool. A binding by repository_id (what Terraform grants)
+       or by repository name is accepted; if neither exists, the repository_id one is added.
 
     4. Least-privilege roles for exactly what deploy-gcp.yml runs:
-         docker push <region>-docker.pkg.dev/<project>/lapluma-services-<env>/...
+         docker push <region>-docker.pkg.dev/<project>/foliocliq-services-<env>/...
            roles/artifactregistry.writer on that repository only.
            https://docs.cloud.google.com/artifact-registry/docs/docker/pushing-and-pulling
-         gcloud run deploy lp-core-api-<env> / lp-wf-api-<env> / lp-proc-worker-<env>
+         gcloud run deploy fc-core-api-<env> / fc-wf-api-<env> / fc-proc-worker-<env>
            roles/run.developer on each of those three services only (not the project).
            roles/iam.serviceAccountUser on the runtime service account each service runs as, and on
            nothing else. A revision always runs as its service's identity, so deploying one needs
@@ -55,7 +55,7 @@
     dev, staging or pilot.
 
 .PARAMETER ProjectId
-    The environment's GCP project ID (not its number). Staging: project-27d49bcd-4a1d-4d7a-8a7.
+    The environment's GCP project ID (not its number). Staging: foliocliq-staging.
 
 .PARAMETER GcloudAccount
     gcloud account to run as, when it is not the active one. It needs to administer IAM in the
@@ -64,8 +64,8 @@
     roles/serviceusage.serviceUsageAdmin).
 
 .EXAMPLE
-    ./infra/scripts/setup-deploy-identity.ps1 -Environment staging -ProjectId project-27d49bcd-4a1d-4d7a-8a7 -WhatIf
-    ./infra/scripts/setup-deploy-identity.ps1 -Environment staging -ProjectId project-27d49bcd-4a1d-4d7a-8a7
+    ./infra/scripts/setup-deploy-identity.ps1 -Environment staging -ProjectId foliocliq-staging -WhatIf
+    ./infra/scripts/setup-deploy-identity.ps1 -Environment staging -ProjectId foliocliq-staging
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
@@ -114,15 +114,15 @@ $TerraformOwned = $Environment -ne 'dev'
 if (-not $PoolId) { $PoolId = if ($TerraformOwned) { "gh-pool-$Environment" } else { "pool-github-$Environment" } }
 if (-not $ProviderId) { $ProviderId = if ($TerraformOwned) { "gh-provider-$Environment" } else { 'provider-github' } }
 $OwnerRoot = if ($TerraformOwned) { 'infra/terraform/modules/iam (module.iam)' } else { 'infra/terraform/bootstrap/project-factory' }
-$DeployerAccountId = "lp-deployer-$Environment"
+$DeployerAccountId = "fc-deployer-$Environment"
 $Deployer = "$DeployerAccountId@$ProjectId.iam.gserviceaccount.com"
 $DeployerMember = "serviceAccount:$Deployer"
-$ArtifactRepository = "lapluma-services-$Environment"
+$ArtifactRepository = "foliocliq-services-$Environment"
 # The three services deploy-gcp.yml deploys, and the runtime account modules/iam gives each.
 $Services = [ordered]@{
-    "lp-core-api-$Environment"    = "lp-core-api-$Environment@$ProjectId.iam.gserviceaccount.com"
-    "lp-wf-api-$Environment"      = "lp-wf-api-$Environment@$ProjectId.iam.gserviceaccount.com"
-    "lp-proc-worker-$Environment" = "lp-proc-worker-$Environment@$ProjectId.iam.gserviceaccount.com"
+    "fc-core-api-$Environment"    = "fc-core-api-$Environment@$ProjectId.iam.gserviceaccount.com"
+    "fc-wf-api-$Environment"      = "fc-wf-api-$Environment@$ProjectId.iam.gserviceaccount.com"
+    "fc-proc-worker-$Environment" = "fc-proc-worker-$Environment@$ProjectId.iam.gserviceaccount.com"
 }
 $RequiredApis = @('iam.googleapis.com', 'iamcredentials.googleapis.com', 'sts.googleapis.com', 'run.googleapis.com', 'artifactregistry.googleapis.com')
 
@@ -382,7 +382,7 @@ try {
         if ($TerraformOwned) { Add-Problem $Deployer "not found. Terraform declares it ($OwnerRoot); apply Terraform first, then rerun." }
         elseif ($Cmdlet.ShouldProcess($Deployer, 'Create service account')) {
             Invoke-Gcloud @('iam', 'service-accounts', 'create', $DeployerAccountId, "--project=$ProjectId",
-                "--display-name=LaPluma Deployment SA ($Environment)", '--description=CI/CD deployment runner authenticated via GitHub OIDC federation') | Out-Null
+                "--display-name=Foliocliq Deployment SA ($Environment)", '--description=CI/CD deployment runner authenticated via GitHub OIDC federation') | Out-Null
             Add-Result $Deployer 'created'
             $saReady = $true
         }

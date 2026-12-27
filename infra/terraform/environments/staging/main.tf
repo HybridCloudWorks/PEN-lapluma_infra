@@ -4,7 +4,7 @@ terraform {
   cloud {
     organization = "hcw"
     workspaces {
-      name = "lapluma-staging"
+      name = "foliocliq-staging"
     }
   }
 
@@ -34,11 +34,15 @@ provider "google-beta" {
   region  = var.region
 }
 
+locals {
+  # Google's public sample, which answers on every path. Same default as modules/compute.
+  placeholder_image = "us-docker.pkg.dev/cloudrun/container/hello"
+}
+
 module "iam" {
-  source            = "../../modules/iam"
-  project_id        = var.project_id
-  environment       = var.environment
-  github_repository = var.github_repository
+  source      = "../../modules/iam"
+  project_id  = var.project_id
+  environment = var.environment
 }
 
 module "network" {
@@ -85,9 +89,9 @@ module "compute" {
   project_id                 = var.project_id
   environment                = var.environment
   region                     = var.region
-  core_api_image             = "us-central1-docker.pkg.dev/${var.project_id}/lapluma-services-${var.environment}/core-api:latest"
-  workflow_api_image         = "us-central1-docker.pkg.dev/${var.project_id}/lapluma-services-${var.environment}/workflow-api:latest"
-  processing_worker_image    = "us-central1-docker.pkg.dev/${var.project_id}/lapluma-services-${var.environment}/processing-worker:latest"
+  core_api_image             = var.first_build ? local.placeholder_image : "${var.region}-docker.pkg.dev/${var.project_id}/foliocliq-services-${var.environment}/core-api:latest"
+  workflow_api_image         = var.first_build ? local.placeholder_image : "${var.region}-docker.pkg.dev/${var.project_id}/foliocliq-services-${var.environment}/workflow-api:latest"
+  processing_worker_image    = var.first_build ? local.placeholder_image : "${var.region}-docker.pkg.dev/${var.project_id}/foliocliq-services-${var.environment}/processing-worker:latest"
   core_api_sa_email          = module.iam.core_api_sa_email
   workflow_api_sa_email      = module.iam.workflow_api_sa_email
   processing_worker_sa_email = module.iam.processing_worker_sa_email
@@ -115,4 +119,3 @@ module "gateway" {
   session_token_audience = var.session_token_audience
   session_token_jwks_uri = var.session_token_jwks_uri
 }
-

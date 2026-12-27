@@ -1,6 +1,6 @@
-name: lapluma-infra
+name: foliocliq-infra
 metadata:
-  template: lapluma-infra-0.0
+  template: foliocliq-infra-0.0
 
 services:
   core-api:

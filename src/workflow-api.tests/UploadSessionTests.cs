@@ -82,7 +82,7 @@ public sealed class UploadSessionTests
 
         Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode);
         Assert.Equal(
-            "urn:lapluma:problem:upload-session-invalid",
+            "urn:foliocliq:problem:upload-session-invalid",
             (await ReadJson(response)).GetProperty("type").GetString());
     }
 
@@ -130,7 +130,7 @@ public sealed class UploadSessionTests
         var conflict = await client.SendAsync(Complete(sessionId, Guid.NewGuid().ToString()));
         Assert.Equal(HttpStatusCode.Conflict, conflict.StatusCode);
         Assert.Equal(
-            "urn:lapluma:problem:upload-session-consumed",
+            "urn:foliocliq:problem:upload-session-consumed",
             (await ReadJson(conflict)).GetProperty("type").GetString());
     }
 
@@ -148,7 +148,7 @@ public sealed class UploadSessionTests
         var response = await client.SendAsync(Complete(sessionId, Guid.NewGuid().ToString()));
         Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode);
         Assert.Equal(
-            "urn:lapluma:problem:upload-session-expired",
+            "urn:foliocliq:problem:upload-session-expired",
             (await ReadJson(response)).GetProperty("type").GetString());
     }
 
@@ -162,7 +162,7 @@ public sealed class UploadSessionTests
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         Assert.Equal(
-            "urn:lapluma:problem:not-found",
+            "urn:foliocliq:problem:not-found",
             (await ReadJson(response)).GetProperty("type").GetString());
     }
 
@@ -178,7 +178,7 @@ public sealed class UploadSessionTests
 
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         Assert.Equal(
-            "urn:lapluma:problem:upload-not-configured",
+            "urn:foliocliq:problem:upload-not-configured",
             (await ReadJson(response)).GetProperty("type").GetString());
     }
 

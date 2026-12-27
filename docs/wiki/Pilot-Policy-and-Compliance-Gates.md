@@ -11,12 +11,12 @@ and fill modes remain explicit: official PDF versus online application, and auto
 reference-only.
 
 **Catalog listing is not pilot priority, and priority does not imply activation.** The catalog
-*listing* tracks the app's `lapluma-app-0.2` contract snapshot, which carries seven packages; only
+*listing* tracks the app's `foliocliq-app-0.2` contract snapshot, which carries seven packages; only
 the four priority forms are in the acquisition scope, and every edition remains fail-closed until
 its source, encoding, field map or external-workflow boundary, and approvals are verified.
 
 The package composition is pinned in `contracts/catalog-package-compatibility.json` under
-`contractVersion: lapluma-app-0.2` and enforced by `tools/validate_foundation.py`:
+`contractVersion: foliocliq-app-0.2` and enforced by `tools/validate_foundation.py`:
 
 | Package code | Forms |
 |--------------|-------|

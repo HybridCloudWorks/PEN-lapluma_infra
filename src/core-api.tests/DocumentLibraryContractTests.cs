@@ -26,7 +26,7 @@ public sealed class DocumentLibraryContractTests
             ValidationRules: emptyArray,
             EvidenceRequirements: emptyArray,
             PublicationState: PublicationState.Published,
-            ReviewedBy: "architect@lapluma.internal",
+            ReviewedBy: "architect@foliocliq.internal",
             ReviewedAt: DateTimeOffset.UtcNow,
             PublishedAt: DateTimeOffset.UtcNow,
             IsLatest: true,

@@ -163,7 +163,7 @@ class LibraryCoverageAndReadinessTests(unittest.TestCase):
         """Verifies operational readiness for Pub/Sub Dead-Letter Queue (DLQ) after 5 delivery attempts."""
         subscription_config = {
             "deadLetterPolicy": {
-                "deadLetterTopic": "projects/lapluma-prod/topics/dead-letter-workflow",
+                "deadLetterTopic": "projects/foliocliq-prod/topics/dead-letter-workflow",
                 "maxDeliveryAttempts": 5,
             },
             "ackDeadlineSeconds": 60,

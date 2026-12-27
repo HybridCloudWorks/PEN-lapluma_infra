@@ -12,8 +12,8 @@ namespace Foliocliq.WorkflowApi.Tests;
 /// </summary>
 public sealed class PostgresFactAttribute : FactAttribute
 {
-    public const string ConnectionSetting = "LAPLUMA_TEST_POSTGRES";
-    public const string RequireSetting = "LAPLUMA_REQUIRE_POSTGRES_TESTS";
+    public const string ConnectionSetting = "FOLIOCLIQ_TEST_POSTGRES";
+    public const string RequireSetting = "FOLIOCLIQ_REQUIRE_POSTGRES_TESTS";
 
     public PostgresFactAttribute()
     {
@@ -59,7 +59,7 @@ public sealed class PostgresWorkflowDatabase : IAsyncLifetime
             return;
         }
 
-        databaseName = $"lapluma_wf_test_{Guid.NewGuid():N}";
+        databaseName = $"foliocliq_wf_test_{Guid.NewGuid():N}";
         await using (var admin = NpgsqlDataSource.Create(adminConnectionString))
         {
             await using var create = admin.CreateCommand($"CREATE DATABASE \"{databaseName}\";");

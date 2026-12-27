@@ -8,14 +8,8 @@ variable "environment" {
   type        = string
 }
 
-variable "github_repository" {
-  description = "The GitHub repository authorized for deployment federation"
-  type        = string
-  default     = "HybridCloudWorks/PEN-lapluma_infra"
-}
-
 variable "github_repository_id" {
-  description = "Immutable numeric ID of github_repository (gh api repos/<owner>/<repo> --jq .id)"
+  description = "Immutable numeric ID of the GitHub repository allowed to deploy; a rename keeps it (gh api repos/<owner>/<repo> --jq .id)"
   type        = string
   default     = "1321114423"
 

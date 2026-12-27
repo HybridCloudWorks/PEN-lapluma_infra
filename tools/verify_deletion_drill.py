@@ -52,17 +52,17 @@ def check_retention_ordering() -> list[str]:
             errors.append(f"Noncurrent version retention {v_days} days is not strictly less than {ERASURE_SLA_DAYS}-day erasure SLA")
 
     # 3. Scratch and Quarantine auto-deletion
-    scratch_match = re.search(r'name\s*=\s*"lp-scratch-.*?lifecycle_rule\s*\{.*?age\s*=\s*(\d+)', text, re.DOTALL)
+    scratch_match = re.search(r'name\s*=\s*"fc-scratch-.*?lifecycle_rule\s*\{.*?age\s*=\s*(\d+)', text, re.DOTALL)
     if not scratch_match:
-        errors.append("lp-scratch bucket missing auto-deletion lifecycle rule")
+        errors.append("fc-scratch bucket missing auto-deletion lifecycle rule")
     else:
         s_days = int(scratch_match.group(1))
         if s_days >= ERASURE_SLA_DAYS:
             errors.append(f"Scratch bucket auto-delete {s_days} days is not strictly less than {ERASURE_SLA_DAYS}-day erasure SLA")
 
-    quarantine_match = re.search(r'name\s*=\s*"lp-quarantine-.*?lifecycle_rule\s*\{.*?age\s*=\s*(\d+)', text, re.DOTALL)
+    quarantine_match = re.search(r'name\s*=\s*"fc-quarantine-.*?lifecycle_rule\s*\{.*?age\s*=\s*(\d+)', text, re.DOTALL)
     if not quarantine_match:
-        errors.append("lp-quarantine bucket missing auto-deletion lifecycle rule")
+        errors.append("fc-quarantine bucket missing auto-deletion lifecycle rule")
     else:
         q_days = int(quarantine_match.group(1))
         if q_days >= ERASURE_SLA_DAYS:

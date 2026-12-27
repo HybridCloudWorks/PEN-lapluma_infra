@@ -32,7 +32,7 @@ public sealed class PostgresWorkflowPersistenceTests
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
                 { WorkflowSourceRegistration.SourceSetting, WorkflowSourceRegistration.PostgresSource },
-                { WorkflowSourceRegistration.PostgresConnectionStringSetting, "Host=localhost;Database=lapluma;Username=test;Password=test" }
+                { WorkflowSourceRegistration.PostgresConnectionStringSetting, "Host=localhost;Database=foliocliq;Username=test;Password=test" }
             })
             .Build();
 
@@ -76,7 +76,7 @@ public sealed class PostgresWorkflowPersistenceTests
 /// </summary>
 public sealed class PostgresConnectionSecurityTests
 {
-    private const string PrivateIpConnection = "Host=10.247.80.3;Port=5432;Database=lapluma;Username=lapluma_app;Password=not-a-real-password";
+    private const string PrivateIpConnection = "Host=10.247.80.3;Port=5432;Database=foliocliq;Username=foliocliq_app;Password=not-a-real-password";
 
     [Theory]
     [InlineData("")]

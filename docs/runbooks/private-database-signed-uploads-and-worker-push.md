@@ -1,5 +1,10 @@
 # Runbook: Private Cloud SQL, Signed Uploads, and Worker Push (INF-25 to INF-28)
 
+> **Kept as a record of the old staging project.** It uses that project's names on purpose. An
+> environment built with [Wipe and Redeploy](wipe-and-redeploy.md) starts with everything below
+> already in place, so none of these steps apply to it; the checks in [section 7](#7-verify) still do,
+> with `fc-` in place of `lp-`.
+
 How to apply the four P0 fixes to staging (`project-27d49bcd-4a1d-4d7a-8a7`, HCP Terraform
 workspace `lapluma-staging`), what the plan must show, the order that keeps the database
 unreachable from the internet the whole time, and how to verify each fix from outside.

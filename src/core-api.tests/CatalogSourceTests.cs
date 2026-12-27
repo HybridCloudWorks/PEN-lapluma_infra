@@ -32,7 +32,7 @@ public sealed class CatalogSourceTests
         // because nothing in the response says so.
         var provider = Build(
             (CatalogSourceRegistration.SqlServerSetting, "sql-example.database.windows.net"),
-            (CatalogSourceRegistration.SqlDatabaseSetting, "lapluma"));
+            (CatalogSourceRegistration.SqlDatabaseSetting, "foliocliq"));
 
         Assert.IsType<SqlCatalogSource>(provider.GetRequiredService<ICatalogSource>());
     }
@@ -72,7 +72,7 @@ public sealed class CatalogSourceTests
             new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
             {
                 [CatalogSourceRegistration.SqlServerSetting] = "sql-example.database.windows.net",
-                [CatalogSourceRegistration.SqlDatabaseSetting] = "lapluma",
+                [CatalogSourceRegistration.SqlDatabaseSetting] = "foliocliq",
             }).Build());
 
         // The server sets azureADOnlyAuthentication, so a password would be refused anyway — but a
@@ -97,7 +97,7 @@ public sealed class CatalogSourceTests
             new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
             {
                 [CatalogSourceRegistration.SqlServerSetting] = "sql-example.database.windows.net",
-                [CatalogSourceRegistration.SqlDatabaseSetting] = "lapluma",
+                [CatalogSourceRegistration.SqlDatabaseSetting] = "foliocliq",
                 [CatalogSourceRegistration.ManagedIdentityClientIdSetting] = "11111111-2222-3333-4444-555555555555",
             }).Build());
 

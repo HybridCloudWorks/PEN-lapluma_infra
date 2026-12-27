@@ -69,9 +69,9 @@ dotnet test src/workflow-api.tests/Foliocliq.WorkflowApi.Tests.csproj --configur
 az bicep build --file infra/main.bicep
 
 # Container images
-docker build --tag lapluma-core-api:validation src/core-api
-docker build --tag lapluma-workflow-api:validation src/workflow-api
-docker build --tag lapluma-processing-worker:validation src/document-processing
+docker build --tag foliocliq-core-api:validation src/core-api
+docker build --tag foliocliq-workflow-api:validation src/workflow-api
+docker build --tag foliocliq-processing-worker:validation src/document-processing
 ```
 
 The same steps run in CI via `.github/workflows/foundation-validation.yml`.
@@ -90,10 +90,8 @@ expected format, owning role, and consuming component is documented on the
 
 ### Authentication
 
-> **Staging and dev are offline** (Cloud SQL stopped, Cloud Run ingress internal) until the
-> authentication fix below is deployed. Bring an environment back only by following
-> [the session-token runbook](docs/runbooks/session-tokens-and-saml-identity-providers.md#4-bringing-staging-and-dev-back-online),
-> in order.
+> **Nothing runs under the Foliocliq names yet.** The old LaPluma environments are offline. Build
+> staging, and remove the old ones, by following [Wipe and Redeploy](docs/runbooks/wipe-and-redeploy.md).
 
 Clinic users sign in through SAML with their institution's Google Workspace or Microsoft Entra ID.
 The core API verifies the Assertion's XML signature against the IdP certificate pinned in
@@ -106,8 +104,8 @@ or unsigned credential is accepted in any environment.
 |---------|---------|--------|
 | `Authentication__Issuer`, `Authentication__Audience` | both | Terraform `session_token_issuer`, `session_token_audience` |
 | `Authentication__JwksUri` | workflow | Terraform, defaults to `<issuer>/.well-known/jwks.json` |
-| `SessionTokens__SigningKeyPem` | core | Secret Manager `lp-session-signing-key-<env>` |
-| `Saml__IdentityProvidersJson` | core | Secret Manager `lp-saml-idps-<env>` |
+| `SessionTokens__SigningKeyPem` | core | Secret Manager `fc-session-signing-key-<env>` |
+| `Saml__IdentityProvidersJson` | core | Secret Manager `fc-saml-idps-<env>` |
 
 Missing values fail closed; malformed ones stop the service at startup. The runbook covers
 generating the signing key, the IdP JSON format, registering Foliocliq with an IdP, and rotation.

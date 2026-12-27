@@ -15,6 +15,21 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
 
 ### Changed
 
+- **Every live name is Foliocliq too.** Google Cloud resources (`lp-` is now `fc-`), projects,
+  databases, roles, service accounts and the HCP workspace; the `foliocliq://` sign-in callback; the
+  `urn:foliocliq:problem:` types; `FOLIOCLIQ_*` variables; and the `foliocliq-app-0.2` contract
+  version. Google Cloud can't rename most of these, and there are no users, so staging is rebuilt in a
+  new project instead of migrated: `docs/runbooks/wipe-and-redeploy.md`. SQL migrations changed too,
+  so their checksums only match a new database. The app repository changes with this one.
+
+- **A new environment can be built from an empty project.** `first_build` starts staging on a
+  placeholder until its images exist, and the HCP deploy account gets the roles the environment needs.
+  Generated addresses and instance names are no longer written into scripts or workflows. The deploy
+  identity is granted by repository ID alone, so renaming the repository doesn't break deploys.
+
+- **The cleanup tool targets Foliocliq by default.** `--target lapluma` still removes the old
+  environments. A test fails if Terraform names something the tool wouldn't find.
+
 - **The product is now Foliocliq.** Docs, contract titles, .NET projects and namespaces
   (`Foliocliq.CoreApi`, `Foliocliq.WorkflowApi`), container entry points, log categories, and tool output
   carry the new name. The workflow contract digest moves with its title, and the app repository

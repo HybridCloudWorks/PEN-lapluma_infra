@@ -52,7 +52,7 @@ needs one.
 
 It is expressed as the `dataClassification` parameter, constrained by an `@allowed` list to
 `synthetic` or `production-sensitive-pii`. Through AZD it is effectively **required**: the parameter
-file always supplies a value, so leaving `LAPLUMA_DATA_CLASSIFICATION` unset substitutes an empty
+file always supplies a value, so leaving `FOLIOCLIQ_DATA_CLASSIFICATION` unset substitutes an empty
 string and the deployment fails at submission naming the parameter. That is the same fail-closed
 convention every other variable uses, and it is the right one here — an environment's data
 classification should be stated by whoever authorizes it, not inherited from a template default.
@@ -114,13 +114,13 @@ Every resource carries the common tag set applied by `infra/main.bicep`:
 | Tag | Source |
 |-----|--------|
 | `azd-env-name` | AZD environment name parameter |
-| `system` | Fixed value `lapluma` |
-| `release` | Fixed value `lapluma-infra-0.0` |
-| `correlated-app-release` | Fixed value `lapluma-app-0.2` |
+| `system` | Fixed value `foliocliq` |
+| `release` | Fixed value `foliocliq-infra-0.0` |
+| `correlated-app-release` | Fixed value `foliocliq-app-0.2` |
 | `data-residency` | Fixed value `us` |
 | `owner` | `AZURE_RESOURCE_OWNER` |
 | `cost-center` | `AZURE_COST_CENTER` |
-| `data-classification` | `LAPLUMA_DATA_CLASSIFICATION`: `synthetic` in `dev`, `production-sensitive-pii` in `staging` and `pilot` |
+| `data-classification` | `FOLIOCLIQ_DATA_CLASSIFICATION`: `synthetic` in `dev`, `production-sensitive-pii` in `staging` and `pilot` |
 
 Storage accounts additionally carry a `purpose` tag of `quarantine`, `documents`, `packages`, or
 `audit`.
