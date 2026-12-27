@@ -1,0 +1,784 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "immigration",
+  "revision": 1,
+  "title": {
+    "en": "Immigration",
+    "es": "Inmigración"
+  },
+  "status": "ACTIVE",
+  "dataClass": "PERSONAL",
+  "namespaces": [
+    "uscis"
+  ],
+  "sources": [
+    {
+      "sourceId": "i-130",
+      "authority": "USCIS",
+      "title": "Instructions for Form I-130",
+      "url": "https://www.uscis.gov/i-130",
+      "reuse": "US_GOVERNMENT_WORK"
+    },
+    {
+      "sourceId": "n-400",
+      "authority": "USCIS",
+      "title": "Instructions for Application for Naturalization (Form N-400)",
+      "url": "https://www.uscis.gov/n-400",
+      "reuse": "US_GOVERNMENT_WORK"
+    },
+    {
+      "sourceId": "i-765",
+      "authority": "USCIS",
+      "title": "Instructions for Application for Employment Authorization (Form I-765)",
+      "url": "https://www.uscis.gov/i-765",
+      "reuse": "US_GOVERNMENT_WORK"
+    },
+    {
+      "sourceId": "i-131",
+      "authority": "USCIS",
+      "title": "Instructions for Application for Travel Documents (Form I-131)",
+      "url": "https://www.uscis.gov/i-131",
+      "reuse": "US_GOVERNMENT_WORK"
+    }
+  ],
+  "roles": [
+    {
+      "code": "APPLICANT",
+      "label": {
+        "en": "Applicant",
+        "es": "Solicitante"
+      },
+      "matchesRelationship": "BENEFICIARY_OF",
+      "whenUnclear": "FIRST_PERSON"
+    },
+    {
+      "code": "PETITIONER",
+      "label": {
+        "en": "Petitioner",
+        "es": "Peticionario"
+      },
+      "matchesRelationship": "PETITIONER_FOR",
+      "whenUnclear": "ASK"
+    },
+    {
+      "code": "BENEFICIARY",
+      "label": {
+        "en": "Beneficiary",
+        "es": "Beneficiario"
+      },
+      "matchesRelationship": "BENEFICIARY_OF",
+      "whenUnclear": "ASK"
+    },
+    {
+      "code": "SPONSOR",
+      "label": {
+        "en": "Sponsor",
+        "es": "Patrocinador"
+      },
+      "matchesRelationship": "SPONSOR_FOR",
+      "whenUnclear": "ASK"
+    }
+  ],
+  "relationships": [
+    {
+      "code": "PETITIONER_FOR",
+      "label": {
+        "en": "Petitioner for",
+        "es": "Peticionario para"
+      },
+      "inverse": "BENEFICIARY_OF"
+    },
+    {
+      "code": "BENEFICIARY_OF",
+      "label": {
+        "en": "Beneficiary of",
+        "es": "Beneficiario de"
+      },
+      "inverse": "PETITIONER_FOR"
+    },
+    {
+      "code": "SPONSOR_FOR",
+      "label": {
+        "en": "Sponsor for",
+        "es": "Patrocinador de"
+      }
+    },
+    {
+      "code": "DERIVATIVE_OF",
+      "label": {
+        "en": "Derivative of",
+        "es": "Derivado de"
+      }
+    }
+  ],
+  "documentTypes": [
+    {
+      "code": "IMMIGRATION_ISSUED",
+      "label": {
+        "en": "Immigration-issued document",
+        "es": "Documento emitido por inmigración"
+      },
+      "handling": "READ"
+    },
+    {
+      "code": "OPENED_MEDICAL_EXAM",
+      "label": {
+        "en": "Opened I-693 medical exam",
+        "es": "Examen médico I-693 abierto"
+      },
+      "handling": "DO_NOT_READ",
+      "notice": {
+        "en": "This appears to be an opened I-693. We will not read or extract it. Ask the civil surgeon what to do next.",
+        "es": "Parece ser un I-693 abierto. No lo leeremos ni extraeremos información. Pregunte al cirujano civil qué debe hacer."
+      }
+    },
+    {
+      "code": "SEALED_MEDICAL",
+      "label": {
+        "en": "Sealed medical exam",
+        "es": "Examen médico sellado"
+      },
+      "handling": "SEALED",
+      "notice": {
+        "en": "This looks like a sealed medical exam. We store it but we never open, read, or analyse it. Do not open the envelope — the agency requires it to arrive sealed.",
+        "es": "Esto parece un examen médico sellado. Lo guardamos pero nunca lo abrimos, leemos ni analizamos. No abra el sobre — la agencia lo requiere sellado."
+      }
+    }
+  ],
+  "identifiers": [
+    {
+      "code": "A_NUMBER",
+      "label": "A-Number",
+      "pattern": "\\b(?:A|USCIS#?)[- ]?(\\d{8,9})\\b",
+      "ignoresCase": true,
+      "masked": {
+        "prefix": "A••••",
+        "keepLast": 4
+      }
+    },
+    {
+      "code": "USCIS_RECEIPT",
+      "label": "USCIS receipt number",
+      "pattern": "\\b([A-Z]{3})[- ]?(\\d{10})\\b",
+      "ignoresCase": false
+    }
+  ],
+  "recognizers": [
+    {
+      "recognizerId": "uscis-notice",
+      "documentType": "IMMIGRATION_ISSUED",
+      "title": {
+        "en": "I-797 Notice of Action",
+        "es": "Aviso de acción I-797"
+      },
+      "anyText": [
+        "I-797",
+        "USCIS"
+      ],
+      "anyIdentifier": [
+        "USCIS_RECEIPT"
+      ],
+      "score": 0.92
+    },
+    {
+      "recognizerId": "permanent-resident-card",
+      "documentType": "IMMIGRATION_ISSUED",
+      "title": {
+        "en": "Permanent Resident Card (I-551)",
+        "es": "Tarjeta de residente permanente (I-551)"
+      },
+      "anyIdentifier": [
+        "A_NUMBER"
+      ],
+      "mrzDocumentCodes": [
+        "C",
+        "I"
+      ],
+      "score": 0.88
+    }
+  ],
+  "packages": [
+    {
+      "packageCode": "FAMILY_I130",
+      "starter": {
+        "sourceId": "i-130",
+        "requiredRoles": [
+          "PETITIONER",
+          "BENEFICIARY"
+        ],
+        "evidenceFallbackRole": "PETITIONER",
+        "fields": [
+          {
+            "role": "PETITIONER",
+            "canonicalPath": "person.name.family",
+            "label": {
+              "en": "Family Name (Last Name)",
+              "es": "Apellido"
+            },
+            "formReference": "I-130 Part 1, Item 4.a"
+          },
+          {
+            "role": "BENEFICIARY",
+            "canonicalPath": "person.name.family",
+            "label": {
+              "en": "Family Name (Last Name)",
+              "es": "Apellido"
+            },
+            "formReference": "I-130 Part 2, Item 1.a"
+          },
+          {
+            "role": "BENEFICIARY",
+            "canonicalPath": "person.birth.date",
+            "label": {
+              "en": "Date of Birth",
+              "es": "Fecha de nacimiento"
+            },
+            "formReference": "I-130 Part 2, Item 8"
+          },
+          {
+            "role": "BENEFICIARY",
+            "canonicalPath": "person.birth.city",
+            "label": {
+              "en": "City/Town/Village of Birth",
+              "es": "Ciudad de nacimiento"
+            },
+            "formReference": "I-130 Part 2, Item 9"
+          },
+          {
+            "role": "BENEFICIARY",
+            "canonicalPath": "person.document.passportNumber",
+            "label": {
+              "en": "Passport Number",
+              "es": "Número de pasaporte"
+            },
+            "formReference": "I-130 Part 2, Item 22"
+          },
+          {
+            "role": "BENEFICIARY",
+            "canonicalPath": "person.entry.lastDate",
+            "label": {
+              "en": "Date of Last Arrival",
+              "es": "Fecha de última entrada"
+            },
+            "formReference": "I-130 Part 4, Item 46.a"
+          }
+        ],
+        "questions": [
+          {
+            "questionId": "q_birth_city",
+            "canonicalPath": "person.birth.city",
+            "inputKind": "TEXT",
+            "maxLength": 40,
+            "prompt": {
+              "en": "In what city was {person} born?",
+              "es": "¿En qué ciudad nació {person}?"
+            }
+          },
+          {
+            "questionId": "q_family_name",
+            "canonicalPath": "person.name.family",
+            "inputKind": "TEXT",
+            "maxLength": 40,
+            "prompt": {
+              "en": "What is {person}'s family name?",
+              "es": "¿Cuál es el apellido de {person}?"
+            }
+          },
+          {
+            "questionId": "q_last_entry_date",
+            "canonicalPath": "person.entry.lastDate",
+            "inputKind": "DATE",
+            "maxLength": 20,
+            "prompt": {
+              "en": "On what date did {person} last enter the United States?",
+              "es": "¿En qué fecha entró {person} por última vez a los Estados Unidos?"
+            }
+          },
+          {
+            "questionId": "q_birth_date",
+            "canonicalPath": "person.birth.date",
+            "inputKind": "DATE",
+            "maxLength": 20,
+            "prompt": {
+              "en": "On what date was {person} born?",
+              "es": "¿En qué fecha nació {person}?"
+            }
+          },
+          {
+            "questionId": "q_passport_number",
+            "canonicalPath": "person.document.passportNumber",
+            "inputKind": "TEXT",
+            "maxLength": 20,
+            "prompt": {
+              "en": "What is {person}'s passport number?",
+              "es": "¿Cuál es el número de pasaporte de {person}?"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "packageCode": "NATURALIZATION_N400",
+      "starter": {
+        "sourceId": "n-400",
+        "requiredRoles": [
+          "APPLICANT"
+        ],
+        "evidenceFallbackRole": "APPLICANT",
+        "fields": [
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.name.family",
+            "label": {
+              "en": "Current Legal Family Name (Last Name)",
+              "es": "Apellido"
+            },
+            "formReference": "N-400 Part 2, Item 1.a"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.name.given",
+            "label": {
+              "en": "Current Legal Given Name (First Name)",
+              "es": "Primer nombre"
+            },
+            "formReference": "N-400 Part 2, Item 1.b"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.document.alienNumber",
+            "label": {
+              "en": "USCIS Alien Registration Number (A-Number)",
+              "es": "Número de registro de extranjero (A-Number)"
+            },
+            "formReference": "N-400 Part 1, Item 1"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.birth.date",
+            "label": {
+              "en": "Date of Birth",
+              "es": "Fecha de nacimiento"
+            },
+            "formReference": "N-400 Part 2, Item 6"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.birth.country",
+            "label": {
+              "en": "Country of Birth",
+              "es": "País de nacimiento"
+            },
+            "formReference": "N-400 Part 2, Item 8"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.residence.prDate",
+            "label": {
+              "en": "Date You Became a Lawful Permanent Resident",
+              "es": "Fecha de residencia permanente"
+            },
+            "formReference": "N-400 Part 2, Item 11"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.address.physical",
+            "label": {
+              "en": "Current Physical Address",
+              "es": "Dirección física actual"
+            },
+            "formReference": "N-400 Part 4, Item 1"
+          }
+        ],
+        "questions": [
+          {
+            "questionId": "q_family_name",
+            "canonicalPath": "person.name.family",
+            "inputKind": "TEXT",
+            "maxLength": 40,
+            "prompt": {
+              "en": "What is {person}'s family name?",
+              "es": "¿Cuál es el apellido de {person}?"
+            }
+          },
+          {
+            "questionId": "q_given_name",
+            "canonicalPath": "person.name.given",
+            "inputKind": "TEXT",
+            "maxLength": 40,
+            "prompt": {
+              "en": "What is {person}'s given name?",
+              "es": "¿Cuál es el primer nombre de {person}?"
+            }
+          },
+          {
+            "questionId": "q_alien_number",
+            "canonicalPath": "person.document.alienNumber",
+            "inputKind": "TEXT",
+            "maxLength": 12,
+            "prompt": {
+              "en": "What is {person}'s A-Number?",
+              "es": "¿Cuál es el número A de {person}?"
+            }
+          },
+          {
+            "questionId": "q_birth_date",
+            "canonicalPath": "person.birth.date",
+            "inputKind": "DATE",
+            "maxLength": 20,
+            "prompt": {
+              "en": "On what date was {person} born?",
+              "es": "¿En qué fecha nació {person}?"
+            }
+          },
+          {
+            "questionId": "q_birth_country",
+            "canonicalPath": "person.birth.country",
+            "inputKind": "TEXT",
+            "maxLength": 40,
+            "prompt": {
+              "en": "In what country was {person} born?",
+              "es": "¿En qué país nació {person}?"
+            }
+          },
+          {
+            "questionId": "q_resident_since",
+            "canonicalPath": "person.residence.prDate",
+            "inputKind": "DATE",
+            "maxLength": 20,
+            "prompt": {
+              "en": "On what date did {person} become a lawful permanent resident?",
+              "es": "¿En qué fecha obtuvo {person} la residencia permanente?"
+            }
+          },
+          {
+            "questionId": "q_physical_address",
+            "canonicalPath": "person.address.physical",
+            "inputKind": "ADDRESS",
+            "maxLength": 120,
+            "prompt": {
+              "en": "What is {person}'s current physical address?",
+              "es": "¿Cuál es la dirección física actual de {person}?"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "packageCode": "ADJUSTMENT_I485_I864"
+    },
+    {
+      "packageCode": "EAD_I765",
+      "starter": {
+        "sourceId": "i-765",
+        "requiredRoles": [
+          "APPLICANT"
+        ],
+        "evidenceFallbackRole": "APPLICANT",
+        "fields": [
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.name.family",
+            "label": {
+              "en": "Family Name (Last Name)",
+              "es": "Apellido"
+            },
+            "formReference": "I-765 Part 2, Item 1.a"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.name.given",
+            "label": {
+              "en": "Given Name (First Name)",
+              "es": "Primer nombre"
+            },
+            "formReference": "I-765 Part 2, Item 1.b"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.document.alienNumber",
+            "label": {
+              "en": "Alien Registration Number (A-Number)",
+              "es": "Número de registro de extranjero (A-Number)"
+            },
+            "formReference": "I-765 Part 2, Item 8"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.document.ssn",
+            "label": {
+              "en": "U.S. Social Security Number",
+              "es": "Número de Seguro Social (SSN)"
+            },
+            "formReference": "I-765 Part 2, Item 13.b"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.birth.date",
+            "label": {
+              "en": "Date of Birth",
+              "es": "Fecha de nacimiento"
+            },
+            "formReference": "I-765 Part 2, Item 19"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.birth.country",
+            "label": {
+              "en": "Country of Birth",
+              "es": "País de nacimiento"
+            },
+            "formReference": "I-765 Part 2, Item 20"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.eligibility.category",
+            "label": {
+              "en": "Eligibility Category",
+              "es": "Categoría de elegibilidad"
+            },
+            "formReference": "I-765 Part 2, Item 27"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.address.physical",
+            "label": {
+              "en": "U.S. Physical Address",
+              "es": "Dirección física actual"
+            },
+            "formReference": "I-765 Part 2, Item 5"
+          }
+        ],
+        "questions": [
+          {
+            "questionId": "q_family_name",
+            "canonicalPath": "person.name.family",
+            "inputKind": "TEXT",
+            "maxLength": 40,
+            "prompt": {
+              "en": "What is {person}'s family name?",
+              "es": "¿Cuál es el apellido de {person}?"
+            }
+          },
+          {
+            "questionId": "q_given_name",
+            "canonicalPath": "person.name.given",
+            "inputKind": "TEXT",
+            "maxLength": 40,
+            "prompt": {
+              "en": "What is {person}'s given name?",
+              "es": "¿Cuál es el primer nombre de {person}?"
+            }
+          },
+          {
+            "questionId": "q_alien_number",
+            "canonicalPath": "person.document.alienNumber",
+            "inputKind": "TEXT",
+            "maxLength": 12,
+            "prompt": {
+              "en": "What is {person}'s A-Number?",
+              "es": "¿Cuál es el número A de {person}?"
+            }
+          },
+          {
+            "questionId": "q_ssn",
+            "canonicalPath": "person.document.ssn",
+            "inputKind": "TEXT",
+            "maxLength": 11,
+            "prompt": {
+              "en": "What is {person}'s Social Security number?",
+              "es": "¿Cuál es el número de Seguro Social de {person}?"
+            }
+          },
+          {
+            "questionId": "q_birth_date",
+            "canonicalPath": "person.birth.date",
+            "inputKind": "DATE",
+            "maxLength": 20,
+            "prompt": {
+              "en": "On what date was {person} born?",
+              "es": "¿En qué fecha nació {person}?"
+            }
+          },
+          {
+            "questionId": "q_birth_country",
+            "canonicalPath": "person.birth.country",
+            "inputKind": "TEXT",
+            "maxLength": 40,
+            "prompt": {
+              "en": "In what country was {person} born?",
+              "es": "¿En qué país nació {person}?"
+            }
+          },
+          {
+            "questionId": "q_eligibility_category",
+            "canonicalPath": "person.eligibility.category",
+            "inputKind": "TEXT",
+            "maxLength": 12,
+            "prompt": {
+              "en": "Which eligibility category did {person} choose from the form's instructions?",
+              "es": "¿Qué categoría de elegibilidad eligió {person} en las instrucciones del formulario?"
+            }
+          },
+          {
+            "questionId": "q_physical_address",
+            "canonicalPath": "person.address.physical",
+            "inputKind": "ADDRESS",
+            "maxLength": 120,
+            "prompt": {
+              "en": "What is {person}'s current physical address?",
+              "es": "¿Cuál es la dirección física actual de {person}?"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "packageCode": "TRAVEL_I131",
+      "starter": {
+        "sourceId": "i-131",
+        "requiredRoles": [
+          "APPLICANT"
+        ],
+        "evidenceFallbackRole": "APPLICANT",
+        "fields": [
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.name.family",
+            "label": {
+              "en": "Family Name (Last Name)",
+              "es": "Apellido"
+            },
+            "formReference": "I-131 Part 1, Item 1.a"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.name.given",
+            "label": {
+              "en": "Given Name (First Name)",
+              "es": "Primer nombre"
+            },
+            "formReference": "I-131 Part 1, Item 1.b"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.document.alienNumber",
+            "label": {
+              "en": "Alien Registration Number (A-Number)",
+              "es": "Número de registro de extranjero (A-Number)"
+            },
+            "formReference": "I-131 Part 1, Item 3"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.birth.date",
+            "label": {
+              "en": "Date of Birth",
+              "es": "Fecha de nacimiento"
+            },
+            "formReference": "I-131 Part 1, Item 5"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.birth.country",
+            "label": {
+              "en": "Country of Birth",
+              "es": "País de nacimiento"
+            },
+            "formReference": "I-131 Part 1, Item 6"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.travel.purpose",
+            "label": {
+              "en": "Purpose of Trip",
+              "es": "Propósito del viaje"
+            },
+            "formReference": "I-131 Part 7, Item 1"
+          },
+          {
+            "role": "APPLICANT",
+            "canonicalPath": "person.address.physical",
+            "label": {
+              "en": "Current Physical Address",
+              "es": "Dirección física actual"
+            },
+            "formReference": "I-131 Part 1, Item 2"
+          }
+        ],
+        "questions": [
+          {
+            "questionId": "q_family_name",
+            "canonicalPath": "person.name.family",
+            "inputKind": "TEXT",
+            "maxLength": 40,
+            "prompt": {
+              "en": "What is {person}'s family name?",
+              "es": "¿Cuál es el apellido de {person}?"
+            }
+          },
+          {
+            "questionId": "q_given_name",
+            "canonicalPath": "person.name.given",
+            "inputKind": "TEXT",
+            "maxLength": 40,
+            "prompt": {
+              "en": "What is {person}'s given name?",
+              "es": "¿Cuál es el primer nombre de {person}?"
+            }
+          },
+          {
+            "questionId": "q_alien_number",
+            "canonicalPath": "person.document.alienNumber",
+            "inputKind": "TEXT",
+            "maxLength": 12,
+            "prompt": {
+              "en": "What is {person}'s A-Number?",
+              "es": "¿Cuál es el número A de {person}?"
+            }
+          },
+          {
+            "questionId": "q_birth_date",
+            "canonicalPath": "person.birth.date",
+            "inputKind": "DATE",
+            "maxLength": 20,
+            "prompt": {
+              "en": "On what date was {person} born?",
+              "es": "¿En qué fecha nació {person}?"
+            }
+          },
+          {
+            "questionId": "q_birth_country",
+            "canonicalPath": "person.birth.country",
+            "inputKind": "TEXT",
+            "maxLength": 40,
+            "prompt": {
+              "en": "In what country was {person} born?",
+              "es": "¿En qué país nació {person}?"
+            }
+          },
+          {
+            "questionId": "q_travel_purpose",
+            "canonicalPath": "person.travel.purpose",
+            "inputKind": "TEXT",
+            "maxLength": 120,
+            "prompt": {
+              "en": "What is the purpose of {person}'s trip?",
+              "es": "¿Cuál es el propósito del viaje de {person}?"
+            }
+          },
+          {
+            "questionId": "q_physical_address",
+            "canonicalPath": "person.address.physical",
+            "inputKind": "ADDRESS",
+            "maxLength": 120,
+            "prompt": {
+              "en": "What is {person}'s current physical address?",
+              "es": "¿Cuál es la dirección física actual de {person}?"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
