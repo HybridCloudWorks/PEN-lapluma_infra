@@ -51,7 +51,8 @@ which Git ignores, and never in this repository.
 **Check:** read *Would be deleted* line by line. Every line should be a demo you can lose. If the
 last lines say it couldn't look inside a project, sign in with an account that can and run it again.
 A project it can't read may be gone already, or may belong to another account: Google answers both
-the same way.
+the same way. The last note names the account that looked and how many projects it can see. A quota
+project set in your gcloud configuration can't get in the way: the tool ignores it.
 
 | You want | Add |
 |---|---|

@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -116,8 +117,14 @@ def execute(command: list[str]) -> tuple[int, str, str]:
     program = shutil.which(command[0])
     if program is None:
         return 127, "", f"{command[0]} is not installed or not on PATH"
-    done = subprocess.run([program, *command[1:]], capture_output=True, text=True, encoding="utf-8", check=False)
+    done = subprocess.run([program, *command[1:]], capture_output=True, text=True, encoding="utf-8", check=False, env=environment())
     return done.returncode, done.stdout, done.stderr
+
+
+def environment() -> dict[str, str]:
+    """gcloud can be set to charge every call to one project (billing/quota_project). If this account
+    can't use that project, every other project looks unreachable too, so the setting is ignored here."""
+    return {**os.environ, "CLOUDSDK_BILLING_QUOTA_PROJECT": "LEGACY"}
 
 
 class Cloud:
@@ -203,10 +210,12 @@ class Inventory:
     lingering: list[str] = field(default_factory=list)  # survives a delete, or already deleted
     notes: list[str] = field(default_factory=list)
     unreadable: list[str] = field(default_factory=list)  # projects or subscriptions we could not look into
+    asked: int = 0  # how many projects and subscriptions we tried
 
     def merge(self, other: "Inventory") -> None:
         for name in ("delete", "keep", "foreign", "lingering", "notes", "unreadable"):
             getattr(self, name).extend(getattr(other, name))
+        self.asked += other.asked
 
 
 def matches(patterns: Iterable[str], name: str) -> bool:
@@ -241,7 +250,19 @@ class Google:
             if project not in self.projects:
                 raise CleanupError(f"refused: project {project} is not in {TARGETS_FILE.name}")
             result.merge(self.project(project))
+            result.asked += 1
+        if result.unreadable:
+            result.notes.append(self.who())
         return result
+
+    def who(self) -> str:
+        """Which account looked, and how much it can see: the first thing to check when a project is missing."""
+        active = [entry["account"] for entry in self.cloud.read(["gcloud", "auth", "list"]) or [] if entry.get("status") == "ACTIVE"]
+        try:
+            seen = len(self.cloud.read(["gcloud", "projects", "list"]) or [])
+        except CleanupError:
+            return f"Signed in to Google Cloud as {', '.join(active) or 'an unknown account'}, which can't list projects."
+        return f"Signed in to Google Cloud as {', '.join(active) or 'an unknown account'}, which can see {seen} project{'' if seen == 1 else 's'}."
 
     def project(self, project: str) -> Inventory:
         found = Inventory()
@@ -427,6 +448,7 @@ class Azure:
 
     def inventory(self, subscriptions: list[str]) -> Inventory:
         found = Inventory()
+        found.asked = len(subscriptions)
         for subscription in subscriptions:
             flag = ["--subscription", subscription]
             account = self.cloud.read(["az", "account", "show", *flag])
@@ -542,6 +564,9 @@ def preview(cloud: Cloud, options: dict[str, Any], plan_path: Path) -> int:
     found, target = take_inventory(cloud, options)
     print(render("Cleanup preview: nothing was changed", options, found, target))
     plan_path.write_text(json.dumps({"version": PLAN_VERSION, "options": options, "delete": [asdict(item) for item in found.delete]}, indent=2) + "\n", encoding="utf-8")
+    if found.unreadable and len(found.unreadable) == found.asked:
+        print(f"Couldn't look inside any of the {found.asked} places named above, so this says nothing about what exists. Sign in with the account that owns them and run it again.")
+        return 3
     if found.unreadable:
         print(f"Couldn't look inside {len(found.unreadable)} of the places named above, so this list may be incomplete: {', '.join(found.unreadable)}.")
     if not found.delete:

@@ -12,13 +12,14 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 import cleanup_cloud
-from cleanup_cloud import AZURE_ORDER, GCP_ORDER, Azure, CleanupError, Cloud, Google, Item, load_target, main
+from cleanup_cloud import AZURE_ORDER, GCP_ORDER, Azure, CleanupError, Cloud, Google, Item, environment, load_target, main
 
 STAGING = "project-27d49bcd-4a1d-4d7a-8a7"
 SUBSCRIPTION = "00000000-0000-0000-0000-000000000001"
@@ -33,6 +34,8 @@ class FakeClouds:
         self.state = "ACTIVE"
         self.gone: set[str] = set()
         self.lists = {
+            "auth list": [{"account": "owner@example.com", "status": "ACTIVE"}, {"account": "other@example.com", "status": ""}],
+            "projects list": [{"projectId": STAGING}],
             "api-gateway gateways list": [{"name": "projects/p/locations/us-central1/gateways/lp-gateway-staging"}],
             "api-gateway apis list": [{"name": "projects/p/locations/global/apis/lp-gateway-api-staging"}],
             "api-gateway api-configs list": [{"name": "projects/p/locations/global/apis/a/configs/lp-cfg-staging-1"}],
@@ -117,7 +120,7 @@ class FakeClouds:
 
     @staticmethod
     def name_of(entry: dict) -> str:
-        name = entry.get("name") or entry.get("email") or entry.get("service") or entry["metadata"]["name"]
+        name = entry.get("name") or entry.get("email") or entry.get("service") or entry.get("account") or entry.get("projectId") or entry["metadata"]["name"]
         return name if "@" in name else name.rsplit("/", 1)[-1]
 
     def az(self, command: list[str], text: str) -> tuple[int, str, str]:
@@ -255,9 +258,18 @@ class PreviewTests(CleanupTestCase):
         self.assertIn("gcloud auth login", output)
 
     def test_unreadable_places_are_not_called_empty(self) -> None:
+        code, output = self.run_tool("preview", "--target", "lapluma", "--plan", str(self.plan))
+        self.assertEqual(code, 0)
+        self.assertIn("may be incomplete", output)
+        self.assertIn("Signed in to Google Cloud as owner@example.com, which can see 1 project.", output)
+
+    def test_seeing_nothing_is_not_called_finding_nothing(self) -> None:
+        self.fake.fail["projects list"] = "PERMISSION_DENIED"
         code, output = self.run_tool("preview", "--target", "lapluma", "--project", "lapluma-dev-gcp", "--plan", str(self.plan))
         self.assertEqual(code, 3)
-        self.assertIn("may be incomplete", output)
+        self.assertIn("says nothing about what exists", output)
+        self.assertNotIn("Found nothing", output)
+        self.assertIn("which can't list projects", output)
 
     def test_a_failed_listing_stops_the_preview(self) -> None:
         self.fake.fail["sql instances list"] = "PERMISSION_DENIED"
@@ -383,6 +395,10 @@ class AzureTests(CleanupTestCase):
 
 
 class GuardTests(unittest.TestCase):
+    def test_a_quota_project_set_on_this_computer_is_ignored(self) -> None:
+        with patch.dict("os.environ", {"CLOUDSDK_BILLING_QUOTA_PROJECT": "some-other-project"}):
+            self.assertEqual(environment()["CLOUDSDK_BILLING_QUOTA_PROJECT"], "LEGACY")
+
     def test_nothing_changes_before_arming(self) -> None:
         fake = FakeClouds()
         with self.assertRaises(CleanupError):

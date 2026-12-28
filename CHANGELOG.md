@@ -63,7 +63,9 @@ human decision live in `REVIEW.md`. Older entries cite "backlog item" numbers fr
 - **A cleanup tool for the demo cloud resources** (`tools/cleanup_cloud.py`, runbook
   `docs/runbooks/clean-up-cloud-demos.md`). It lists what this product has in the Google Cloud
   projects and Azure subscriptions it is allowed to look in, and deletes only the exact list the owner
-  confirms. It never touches Microsoft Entra, and reports what outlives a delete.
+  confirms. It never touches Microsoft Entra, and reports what outlives a delete. It ignores a
+  quota project set in gcloud on that computer, and says which account looked when it couldn't open
+  a project.
 
 ### Security
 
