@@ -289,19 +289,26 @@ class ProjectScopeTests(CleanupTestCase):
         self.assertEqual(self.planned(), {STAGING})
 
     def test_one_foreign_thing_blocks_it(self) -> None:
-        for noun in ("storage buckets list", "compute instances list", "monitoring policies list"):
+        for noun in ("storage buckets list", "compute instances list", "monitoring policies list", "iam workload-identity-pools list"):
             with self.subTest(noun=noun):
                 self.fake = FakeClouds()
                 self.fake.lists[noun].append({"name": "not-ours"})
                 _, output = self.preview("--scope", "project")
                 self.assertEqual(self.planned(), set())
                 self.assertIn("NOT offered", output)
+                self.assertIn("aren't ours", output)
 
     def test_an_unexpected_service_blocks_it(self) -> None:
         self.fake.services.append("aiplatform.googleapis.com")
         _, output = self.preview("--scope", "project")
         self.assertEqual(self.planned(), set())
         self.assertIn("aiplatform", output)
+        self.assertIn("can't look inside", output)
+
+    def test_the_trace_intake_service_does_not_block_it(self) -> None:
+        self.fake.services.append("telemetry.googleapis.com")
+        self.preview("--scope", "project")
+        self.assertEqual(self.planned(), {STAGING})
 
     def test_delete_whole_project(self) -> None:
         _, output = self.preview("--scope", "project")

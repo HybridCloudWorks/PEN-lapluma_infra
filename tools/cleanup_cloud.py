@@ -88,7 +88,7 @@ EXPECTED_SERVICES = frozenset(
         "cloudasset cloudresourcemanager cloudtrace compute containerregistry dataform dataplex "
         "datastore iam iamcredentials logging monitoring oslogin pubsub run secretmanager "
         "servicecontrol servicemanagement servicenetworking serviceusage sql-component sqladmin "
-        "storage storage-api storage-component sts vpcaccess"
+        "storage storage-api storage-component sts telemetry vpcaccess"
     ).split()
 )
 
@@ -301,7 +301,8 @@ class Google:
         if self.scope == "project":
             if foreign or unknown:
                 found.keep.extend(ours)
-                found.notes.append(f"{project}: NOT offered for deletion as a whole, because it holds things that aren't ours. Use --scope resources.")
+                why = f"it holds {len(foreign)} thing{'' if len(foreign) == 1 else 's'} that aren't ours" if foreign else "it uses services this tool can't look inside"
+                found.notes.append(f"{project}: NOT offered for deletion as a whole, because {why}. Use --scope resources.")
                 return found
             found.delete.append(Item("gcp", project, "project", project, extra=number, note=f"Takes the {len(ours)} items below with it. Recoverable for 30 days; the ID can never be used again"))
             found.notes.append(f"{project}: BigQuery and Datastore contents aren't listed here. Look at the project's dashboard before you approve this.")

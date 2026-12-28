@@ -200,8 +200,14 @@ Only after step 7's check passes.
    Add `--azure-subscription <subscription ID>` for each Azure subscription you have. This repository
    never deployed to Azure as far as its records show, so expect nothing there.
 2. Read the list. `--scope project` takes a whole project, and refuses any that holds something this
-   product didn't make. For a refused project, run the preview again with
-   `--project <project ID> --include-identity` in place of `--scope project`.
+   product didn't make. **The old staging project is one: your website uses it too, so never delete
+   that project itself.** Its LaPluma parts have a preview of their own:
+
+   ```powershell
+   python tools/cleanup_cloud.py preview --target lapluma --project project-27d49bcd-4a1d-4d7a-8a7 --include-identity
+   ```
+
+   `lapluma-dev-gcp` holds nothing else, so it can go whole, and it doesn't have to wait for step 7.
 3. Delete with the command the preview printed. [Clean Up the Demo Cloud
    Resources](clean-up-cloud-demos.md) explains the report, and what outlives a delete.
 4. By hand, from the end of that report: the HCP workspace `lapluma-staging`, and in Entra **LaPluma
