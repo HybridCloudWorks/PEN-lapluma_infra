@@ -137,7 +137,7 @@ jobs:
           echo "Deploying $TARGET_ENVIRONMENT to project $project ($region) as $deployer."
 
       - name: Authenticate to Google Cloud via Workload Identity Federation
-        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
         with:
           project_id: ${{ steps.target.outputs.project_id }}
           workload_identity_provider: ${{ steps.target.outputs.workload_identity_provider }}
