@@ -45,14 +45,19 @@ to Google Cloud. It does republish both documentation sites.
 
 ```powershell
 gcloud auth login
-gcloud auth application-default login
-gcloud projects create foliocliq-staging --name="Foliocliq Staging" --organization=<organization ID>
-gcloud billing projects link foliocliq-staging --billing-account=<billing account ID>
+gcloud projects create foliocliq-staging --name="Foliocliq Staging"
+gcloud config set project foliocliq-staging
+$billing = (gcloud billing projects describe project-27d49bcd-4a1d-4d7a-8a7 --format="value(billingAccountName)") -replace "^billingAccounts/", ""
+gcloud billing projects link foliocliq-staging --billing-account=$billing
 gcloud services enable apigateway.googleapis.com artifactregistry.googleapis.com cloudresourcemanager.googleapis.com compute.googleapis.com iam.googleapis.com iamcredentials.googleapis.com monitoring.googleapis.com pubsub.googleapis.com run.googleapis.com secretmanager.googleapis.com servicecontrol.googleapis.com servicemanagement.googleapis.com servicenetworking.googleapis.com sqladmin.googleapis.com storage.googleapis.com sts.googleapis.com --project=foliocliq-staging
+gcloud components install beta --quiet
 gcloud beta services identity create --service=apigateway.googleapis.com --project=foliocliq-staging
 ```
 
-`gcloud organizations list` and `gcloud billing accounts list` show the two IDs.
+Sign in with the account that owns the old staging project, because `$billing` is
+read from it, so both projects use the same billing account. The owner is a Gmail account, so
+the project has no organization above it. If your account belongs to one, add
+`--organization=<ID>` from `gcloud organizations list`.
 
 Project IDs are unique across all of Google Cloud. If `foliocliq-staging` is taken, pick another ID and
 use it wherever this runbook says `foliocliq-staging` as a project. Then change it in
@@ -61,6 +66,7 @@ use it wherever this runbook says `foliocliq-staging` as a project. Then change 
 Then let HCP Terraform into the project:
 
 ```powershell
+gcloud auth application-default login
 terraform -chdir=infra/terraform/bootstrap/tfc-oidc init
 terraform -chdir=infra/terraform/bootstrap/tfc-oidc apply -var="project_id=foliocliq-staging"
 ```
@@ -86,6 +92,10 @@ printf '[]' | gcloud secrets create fc-saml-idps-staging --project=foliocliq-sta
 `fc-saml-idps-staging`.
 
 ## 4. First build
+
+> **Lock the workspace `lapluma-staging` first** (**Settings > Locking**). It reads the same folder on
+> `main`, so its next plan replaces the old environment with a Foliocliq one, inside the project your
+> website uses. Never apply that plan; discard it if one is waiting.
 
 In HCP Terraform, organization `hcw`, create the workspace **foliocliq-staging** with the same settings
 as `lapluma-staging`: this repository, working directory `infra/terraform/environments/staging`,
