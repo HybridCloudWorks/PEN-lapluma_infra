@@ -93,6 +93,10 @@ printf '[]' | gcloud secrets create fc-saml-idps-staging --project=foliocliq-sta
 
 ## 4. First build
 
+> **Lock the workspace `lapluma-staging` first** (**Settings > Locking**). It reads the same folder on
+> `main`, so its next plan replaces the old environment with a Foliocliq one, inside the project your
+> website uses. Never apply that plan; discard it if one is waiting.
+
 In HCP Terraform, organization `hcw`, create the workspace **foliocliq-staging** with the same settings
 as `lapluma-staging`: this repository, working directory `infra/terraform/environments/staging`,
 auto-apply off. Give it these variables:
